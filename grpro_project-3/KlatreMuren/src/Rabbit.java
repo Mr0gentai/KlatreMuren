@@ -6,7 +6,7 @@ import itumulator.world.World;
 import itumulator.world.Location;
 
 
-public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
+public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private int age;
     private int hunger;
     private int energy;
@@ -15,17 +15,16 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     private int viewDistance;
     private RabbitHole home;
     
-    public Rabbit(World world, Location location, boolean isRandom, int age, int hunger) {
-        super(world, location, isRandom);
+    public Rabbit(int age) {
         this.age = age;
-        this.hunger = hunger;
-        this.energy = (age < 1 || age > 8) ? 1 : 2;
+        this.hunger = 0;
         this.sleeping = false;
         this.viewDistance = 2;
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover
         det samme med lille kanin */
+
     @Override
     public DisplayInformation getInformation() {
         if (age > 1) {
@@ -74,10 +73,18 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             } else {
                 moveRandomly(world);
             }
+            
+        // kanin parrer hvis de står ved siden af hindanden og der er et tomt felt.
+        if (world.getSurroundingTiles().contains(Rabbit.class)) {
+            Rabbit otherRabbit = (Rabbit) world.getSurroundingTiles().get(Rabbit.class);
+             if (otherRabbit.getAge() > 1)  {
+                
+                breed(world);
+            }
         }
-        else {
-            sleep();
+
         }
+        
     }
 
     private boolean standingOnGrass(World world) {
@@ -87,9 +94,6 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
 
     private void moveTowardsGrass(World world) {
         Location current = world.getLocation(this);
-        if (world.containsNonBlocking(current) && world.getNonBlocking(current) instanceof Grass) {
-            return;
-        }
         Location target = null;
         int nearestDistance = Integer.MAX_VALUE;
         for (Location tile : world.getSurroundingTiles(current, viewDistance)) {
@@ -140,6 +144,19 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         if (home == null) {
             Location location = world.getLocation(this);
             home = new RabbitHole(world, location, false);
+        }
+    }
+
+    // kaniner parrer sig of formerer nye kaniner
+    public void breed(World world) {
+        if (age > 1 && hunger < 5) {
+            Location current = world.getLocation(this);
+            List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
+            if (!emptyTiles.isEmpty()) {
+                Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
+                Rabbit babyRabbit = new Rabbit(0);
+                world.setTile(availablespot, babyRabbit);
+            }
         }
     }
 

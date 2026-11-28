@@ -15,7 +15,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private int viewDistance;
     private RabbitHole home;
     
-    public Rabbit(int age) {
+    public Rabbit(Location location, int age, boolean isRandom) {
         this.age = age;
         this.hunger = 0;
         this.sleeping = false;

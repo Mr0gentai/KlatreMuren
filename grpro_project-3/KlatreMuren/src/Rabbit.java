@@ -15,9 +15,10 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private int viewDistance;
     private RabbitHole home;
     
-    public Rabbit(Location location, int age, boolean isRandom) {
+    public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger) {
         this.age = age;
-        this.hunger = 0;
+        this.hunger = hunger;
+        this.energy = 10; // Assuming a default energy level
         this.sleeping = false;
         this.viewDistance = 2;
     }
@@ -147,14 +148,14 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         }
     }
 
-    // kaniner parrer sig of formerer nye kaniner
+    // kaniner parrer sig og skaber nye kaniner
     public void breed(World world) {
         if (age > 1 && hunger < 5) {
             Location current = world.getLocation(this);
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(0);
+                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 5);
                 world.setTile(availablespot, babyRabbit);
             }
         }

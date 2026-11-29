@@ -27,7 +27,20 @@ public class FileReader {
 
         while(scanner.hasNext()) {
             String actor = scanner.next();
-            int amount = scanner.nextInt();
+            int amount;
+
+            if (scanner.hasNextInt()) {
+                amount = scanner.nextInt();
+                
+            } else {
+
+                String[] interval = scanner.next().split("-");
+                int min = Integer.parseInt(interval[0]);
+                int max = Integer.parseInt(interval[1]);
+
+                amount = random.nextInt(min, max + 1);
+            }
+        
 
             for(int i = 0; i < amount; i++) {
                 Object worldObject;

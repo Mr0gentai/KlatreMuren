@@ -75,12 +75,16 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
                 moveRandomly(world);
             }
             
-        // kanin parrer hvis de står ved siden af hindanden og der er et tomt felt.
-        if (world.getSurroundingTiles().contains(Rabbit.class)) {
-            Rabbit otherRabbit = (Rabbit) world.getSurroundingTiles().get(Rabbit.class);
-             if (otherRabbit.getAge() > 1)  {
-                
-                breed(world);
+        // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object neighbour = world.getTile(tile);
+            if (neighbour instanceof Rabbit) {
+                Rabbit otherRabbit = (Rabbit) neighbour;
+                if (otherRabbit.getAge() > 1) {
+                    breed(world);
+                }
+                break;
             }
         }
 

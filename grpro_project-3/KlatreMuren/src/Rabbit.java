@@ -15,6 +15,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private Random rn = new Random();
     private int viewDistance;
     private RabbitHole home;
+    private boolean inHole;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
         this.age = age;
@@ -23,6 +24,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         this.maxEnergy = 30-age; // Assuming a default energy level
         this.sleeping = false;
         this.viewDistance = 2;
+        this.inHole = false;
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover
@@ -50,6 +52,10 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     her i void act*/
     @Override
     public void act(World world) {
+        if (inHole == false) {
+            energy = energy - 1;
+        }
+    
         hungerGrows();
 
         if (world.getCurrentTime() == 0) {
@@ -78,7 +84,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
             if (hunger > 5) {
             if (standingOnGrass(world) == true) {
                 eatGrass(world);
-                energy = energy + 10;
+                energy = energy + 5;
                 if (energy > maxEnergy) {
                     energy = maxEnergy;
                 }
@@ -117,10 +123,12 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
 
         if (world.isNight()) {
             inHole(world);
+            inHole = true;
         }
 
         if (world.isDay()) {
             outofHole(world);
+            inHole = false;
             energy = energy + 10;
             if (energy > maxEnergy) {
                 energy = maxEnergy;

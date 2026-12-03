@@ -55,9 +55,12 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         if (world.getCurrentTime() == 0) {
             aging();
         }
+        // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
         if (age > 10) {
-            rabbitDie(world);
-            return;
+            for (int i = 0 ; i < rn.nextInt(age-10)+1; i++) {
+                rabbitDie(world);
+            }
+            
         }
 
         if (hunger > 12) {

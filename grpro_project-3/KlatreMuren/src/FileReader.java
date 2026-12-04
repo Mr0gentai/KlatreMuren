@@ -1,8 +1,6 @@
 import itumulator.executable.Program;
 import itumulator.world.World;
 import itumulator.world.Location;
-import itumulator.executable.DisplayInformation;
-import java.awt.Color;
 
 import java.util.Random;
 import java.util.Scanner;
@@ -46,7 +44,7 @@ public class FileReader {
                 Object worldObject;
 
                 if(actor.equals("rabbit")) {
-                    worldObject = new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,31));
+                    worldObject = new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {
                     worldObject = new RabbitHole(world, null, true);
                 } else if(actor.equals("grass")) {

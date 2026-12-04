@@ -6,7 +6,7 @@ import itumulator.world.World;
 import itumulator.world.Location;
 
 
-public class Rabbit implements Actor, DynamicDisplayInformationProvider {
+public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
     private int age;
     private int hunger;
     private int energy;
@@ -18,6 +18,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private boolean inHole;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
+        super(world, location, isRandom);
         this.age = age;
         this.hunger = hunger;
         this.energy = energy;

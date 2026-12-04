@@ -4,10 +4,10 @@ import itumulator.world.Location;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.Color;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 
 public class RabbitHole extends ObjectActor implements NonBlocking, DynamicDisplayInformationProvider {
-    ArrayList<Object> inhabitants = new ArrayList<Object>();
+    //ArrayList<Object> inhabitants = new ArrayList<Object>();
 
     public RabbitHole(World world, Location location, Boolean isRandom){
         super(world, location, isRandom);
@@ -25,6 +25,6 @@ public class RabbitHole extends ObjectActor implements NonBlocking, DynamicDispl
 
     public void addInhabitant(Object inhabitant) {
         // Add the inhabitant to the list of inhabitants
-        inhabitants.add(inhabitant);
+        //inhabitants.add(inhabitant);
     }
 }

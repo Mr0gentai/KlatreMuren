@@ -10,17 +10,21 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     private int age;
     private int hunger;
     private int energy;
+    private int maxEnergy;
     private boolean sleeping;
     private Random rn = new Random();
     private int viewDistance;
     private RabbitHole home;
+    private boolean inHole;
     
-    public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger) {
+    public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
         this.age = age;
         this.hunger = hunger;
-        this.energy = 10; // Assuming a default energy level
+        this.energy = energy;
+        this.maxEnergy = 30-age; // Assuming a default energy level
         this.sleeping = false;
         this.viewDistance = 2;
+        this.inHole = false;
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover
@@ -48,17 +52,29 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
     her i void act*/
     @Override
     public void act(World world) {
+        if (inHole == false) {
+            energy = energy - 1;
+        }
+    
         hungerGrows();
 
         if (world.getCurrentTime() == 0) {
             aging();
         }
+        // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
         if (age > 10) {
+            for (int i = 0 ; i < rn.nextInt(age-10)+1; i++) {
+                rabbitDie(world);
+            }
+            
+        }
+
+        if (hunger > 12) {
             rabbitDie(world);
             return;
         }
 
-        if (hunger > 12) {
+        if (energy <= 0) {
             rabbitDie(world);
             return;
         }
@@ -68,12 +84,17 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
             if (hunger > 5) {
             if (standingOnGrass(world) == true) {
                 eatGrass(world);
+                energy = energy + 5;
+                if (energy > maxEnergy) {
+                    energy = maxEnergy;
+                }
             } else {
                 moveTowardsGrass(world);
             }
             } else {
                 moveRandomly(world);
             }
+        }
 
         if (world.isNight() && sleeping == false) {
             Set<Location> surroundingTiles = world.getSurroundingTiles(3);
@@ -104,14 +125,44 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
             if (neighbour instanceof Rabbit) {
                 Rabbit otherRabbit = (Rabbit) neighbour;
                 if (otherRabbit.getAge() > 1) {
-                    breed(world);
+
+                    // 10% chance to breed
+
+                    if (rn.nextInt(100) < 10) { 
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
+                        breed(world);
+                        }
+                    }
                 }
                 break;
             }
         }
 
+        if (world.isNight()) {
+            moveToHole(world);
+            
         }
+
+        if (world.isNight()) {
+            inHole(world);
+            inHole = true;
+        }
+
+        if (world.isDay()) {
+            outofHole(world);
+            inHole = false;
+            energy = energy + 10;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+        }
+
+        if (world.isDay()) {
+            digsHole(world);
+        }
+
         
+
     }
 
     private boolean standingOnGrass(World world) {
@@ -192,7 +243,45 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
 
             world.move(this, available.get(this.rn.nextInt(available.size())));
         }
+
+    private void moveToHole(World world) {
+        if (home != null) {
+            Location current = world.getLocation(this);
+            Location holeLocation = world.getLocation(home);
+            List<Location> steps = new ArrayList<>();
+            for (Location tile : world.getEmptySurroundingTiles(current)) {
+                if (distance(tile, holeLocation) < distance(current, holeLocation)) {
+                    steps.add(tile);
+                }
+            }
+            if (!steps.isEmpty()) {
+                world.move(this, steps.get(rn.nextInt(steps.size())));
+            }
+        }
+    }
     
+    private void inHole(World world) {
+            Location current = world.getLocation(this);
+            Location holeLocation = world.getLocation(home);
+            if (current.equals(holeLocation)) {
+                world.delete(this);
+            }
+        
+    }
+
+    private void outofHole(World world) {
+    
+            Location current = world.getLocation(this);
+            Location holeLocation = world.getLocation(home);
+            if (current.equals(holeLocation)) {
+                List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
+                if (!available.isEmpty()) {
+                    world.move(this, available.get(rn.nextInt(available.size())));
+                }
+            
+        }
+    }
+
 
     private int distance(Location first, Location second) {
         return Math.max(
@@ -212,7 +301,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 5);
+                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 5, 10);
                 world.setTile(availablespot, babyRabbit);
             }
         }

@@ -41,23 +41,26 @@ public class FileReader {
         
 
             for(int i = 0; i < amount; i++) {
-                Object worldObject;
+                //Object worldObject;
 
                 if(actor.equals("rabbit")) {
-                    worldObject = new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
+                    //worldObject = 
+                    new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {
-                    worldObject = new RabbitHole(world, null, true);
+                    //worldObject = 
+                    new RabbitHole(world, null, true);
                 } else if(actor.equals("grass")) {
-                    worldObject = new Grass(world, null, true);
+                    //worldObject = 
+                    new Grass(world, null, true);
                 } else {
                     continue;
                 }
-                    int x = random.nextInt(size);
-                    int y = random.nextInt(size);
+                    //int x = random.nextInt(size);
+                    //int y = random.nextInt(size);
 
-                    Location location = new Location(x, y);
+                    //Location location = new Location(x, y);
 
-                    world.setTile(location, worldObject);
+                    //world.setTile(location, worldObject);
                 }
             }
             scanner.close();

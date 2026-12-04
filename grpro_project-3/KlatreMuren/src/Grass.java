@@ -11,7 +11,6 @@ import java.util.Random;
 
 public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
     private double spreadRate = 0.5; 
-    private World world;
 
     Grass(World world, Location location, Boolean isRandom){ 
         super(world, location, isRandom);

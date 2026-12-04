@@ -95,29 +95,7 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
                 moveRandomly(world);
             }
         }
-
-        if (world.isNight() && sleeping == false) {
-            Set<Location> surroundingTiles = world.getSurroundingTiles(3);
-            for (Location tile : surroundingTiles) {
-                Object neighbour = world.getTile(tile);
-                if (neighbour instanceof RabbitHole) {
-                    RabbitHole hole = (RabbitHole) neighbour;
-                    Location current = world.getLocation(this);
-                    if (world.getSurroundingTiles(current).contains(tile)) { //går i localt hul
-                        moveTowardRabbitHole(world);
-                        if (world.getSurroundingTiles(world.getLocation(this)).contains(tile)) {
-                            sleep();
-                        }
-                        break;
-                    } else { //laver eget hul og går derned
-                        digsHole(world);
-                        world.getCurrentLocation(this);
-                        break;
-                    }
-                }
-            }
-
-            
+ 
         // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -160,47 +138,11 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
         if (world.isDay()) {
             digsHole(world);
         }
-
-        
-
     }
 
     private boolean standingOnGrass(World world) {
         Location current = world.getLocation(this);
         return world.containsNonBlocking(current) && world.getNonBlocking(current) instanceof Grass;
-    }
-
-    private void moveTowardRabbitHole(World world) {
-        Location current = world.getLocation(this);
-        Location target = null;
-        int nearestDistance = Integer.MAX_VALUE;
-        for (Location tile : world.getSurroundingTiles(current, viewDistance)) {
-            if (world.containsNonBlocking(tile) && world.getNonBlocking(tile) instanceof RabbitHole) {
-                int distance = distance(tile, current);
-                if (distance < nearestDistance || (distance == nearestDistance && rn.nextBoolean())) {
-                    target = tile;
-                    nearestDistance = distance;
-                }
-            }
-        }
-
-        if (target == null) {
-            moveRandomly(world);
-            return;
-        }
-
-         List<Location> steps = new ArrayList<>();
-        for (Location tile : world.getEmptySurroundingTiles(current)) {
-            if (distance(tile, target) < distance(current, target)) {
-                steps.add(tile);
-            }
-        }
-
-        if (!steps.isEmpty()) {
-            world.move(this, steps.get(rn.nextInt(steps.size())));
-        } else {
-            moveRandomly(world);
-        }
     }
 
     private void moveTowardsGrass(World world) {
@@ -271,13 +213,13 @@ public class Rabbit implements Actor, DynamicDisplayInformationProvider {
 
     private void outofHole(World world) {
     
-            Location current = world.getLocation(this);
-            Location holeLocation = world.getLocation(home);
-            if (current.equals(holeLocation)) {
-                List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
-                if (!available.isEmpty()) {
-                    world.move(this, available.get(rn.nextInt(available.size())));
-                }
+        Location current = world.getLocation(this);
+        Location holeLocation = world.getLocation(home);
+        if (current.equals(holeLocation)) {
+            List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
+            if (!available.isEmpty()) {
+                world.move(this, available.get(rn.nextInt(available.size())));
+            }
             
         }
     }

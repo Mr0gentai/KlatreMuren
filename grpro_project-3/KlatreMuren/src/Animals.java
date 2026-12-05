@@ -1,7 +1,7 @@
 public abstract class Animals extends objectactor implements Actor, DynamicDisplayInformationProvider {
 
     private int age;
-    private int old;
+    private int old; // when the animal is considered old and have a chance to die
     private int hunger;
     private int energy;
     private int maxEnergy;

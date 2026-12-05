@@ -131,7 +131,10 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         if (world.isDay()) {
             digsHole(world);
         }
+        
     }
+
+    // her starter funcktions kald
 
     private boolean standingOnGrass(World world) {
         Location current = world.getLocation(this);

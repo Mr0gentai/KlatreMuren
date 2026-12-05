@@ -1,8 +1,67 @@
-public abstract class Animals {
-    //superklasse for alle dyr, som deler fælles egenskaber.
+public abstract class Animals extends objectactor implements Actor, DynamicDisplayInformationProvider {
 
-    /*
-    lav en metode der tillader dyr at stå på kaninhuller uden at der sker noget.
-    overvej at lav metoden i rabbitholes, efter hvad der ender med at give bedst mening
-    */
-}   // Brug nonblocking interface så er alt good(David)
+    private int age;
+    private int old;
+    private int hunger;
+    private int energy;
+    private int maxEnergy;
+    private boolean sleeping;
+    private Random rn = new Random();
+    private int viewDistance;
+    
+   public Animals(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
+        super(world, location, isRandom);
+        this.age = age;
+        this.hunger = hunger;
+        this.energy = energy;
+        this.sleeping = false;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public int getHunger() {
+        return hunger;
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
+
+    public int getMaxEnergy() {
+        return maxEnergy;
+    }
+
+    public boolean isSleeping() {
+        return sleeping;
+    }
+
+    public int getViewDistance() {
+        return viewDistance;
+    }
+
+    public void aging() {
+        age++;
+    }
+
+    public void hungerGrows() {
+        hunger++;
+    }
+
+    public void animalDie(World world) {
+        world.removeActor(this);
+    }
+
+    public void sleep() {
+        sleeping = true;
+    }
+
+    private void moveRandomly(World world) {
+        Location current = world.getLocation(this);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
+        available.add(current);
+
+            world.move(this, available.get(this.rn.nextInt(available.size())));
+        }
+}   

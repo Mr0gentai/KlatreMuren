@@ -6,26 +6,17 @@ import itumulator.world.World;
 import itumulator.world.Location;
 
 
-public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
-    private int age;
-    private int hunger;
-    private int energy;
-    private int maxEnergy;
-    private boolean sleeping;
-    private Random rn = new Random();
-    private int viewDistance;
+public class Rabbit extends Animals implements Actor, DynamicDisplayInformationProvider {
+    
     private RabbitHole home;
     private boolean inHole;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
-        super(world, location, isRandom);
-        this.age = age;
-        this.hunger = hunger;
-        this.energy = energy;
-        this.maxEnergy = 30-age; // Assuming a default energy level
-        this.sleeping = false;
-        this.viewDistance = 2;
+        super(world, location, isRandom, age, hunger, energy);
         this.inHole = false;
+        this.old = 10;
+        this.viewDistance = 2;
+        this.maxEnergy = 30-age; // Assuming a default energy level
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover
@@ -64,20 +55,20 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             aging();
         }
         // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
-        if (age > 10) {
-            for (int i = 0 ; i < rn.nextInt(age-10)+1; i++) {
-                rabbitDie(world);
+        if (age > old) {
+            for (int i = 0 ; i < rn.nextInt(age-old)+1; i++) {
+                animalDie(world);
             }
             
         }
 
         if (hunger > 12) {
-            rabbitDie(world);
+            animalDie(world);
             return;
         }
 
         if (energy <= 0) {
-            rabbitDie(world);
+            animalDie(world);
             return;
         }
     
@@ -162,7 +153,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         }
 
         if (target == null) {
-            moveRandomly(world);
+            super.moveRandomly(world);
             return;
         }
 
@@ -176,16 +167,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         if (!steps.isEmpty()) {
             world.move(this, steps.get(rn.nextInt(steps.size())));
         } else {
-            moveRandomly(world);
-        }
-    }
-
-    private void moveRandomly(World world) {
-        Location current = world.getLocation(this);
-        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
-        available.add(current);
-
-            world.move(this, available.get(this.rn.nextInt(available.size())));
+            super.moveRandomly(world);
         }
 
     private void moveToHole(World world) {
@@ -250,24 +232,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             }
         }
     }
-
-    private void aging() {
-        age++;
-    }
     
-    
-    public int getAge() {
-        return age;
-    }
-
-    private void hungerGrows() {
-        hunger++;
-    }
-
-    public int getHunger() {
-        return hunger;
-    }
-
     void eatGrass(World world) {
         hunger = hunger - 8;
         Location current = world.getLocation(this);
@@ -275,11 +240,6 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         if (grass instanceof Grass) {
             world.delete(grass);
         }
-    }
-
-    //rabbit die funktion
-    void rabbitDie(World world) {
-        world.delete(this);
     }
 
     // call funktions for hole 

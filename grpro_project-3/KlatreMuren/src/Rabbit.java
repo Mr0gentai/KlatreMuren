@@ -169,6 +169,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         } else {
             super.moveRandomly(world);
         }
+    }
 
     private void moveToHole(World world) {
         if (home != null) {

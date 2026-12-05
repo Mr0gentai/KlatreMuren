@@ -58,6 +58,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         }
     
         hungerGrows();
+        // hej det er test for T2-true
 
         if (world.getCurrentTime() == 0) {
             aging();

@@ -52,6 +52,9 @@ public class FileReader {
                 } else if(actor.equals("grass")) {
                     //worldObject = 
                     new Grass(world, null, true);
+                } else if(actor.equals("bear")) {
+                    //worldObject = 
+                    new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
                 } else {
                     continue;
                 }

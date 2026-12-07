@@ -1,7 +1,7 @@
 //import ... if needed
 import itumulator.world.World;
 
-public abstract class Organism {
+public abstract class Organism extends ObjectActor {
     protected World world;
     protected int age;
     protected int energy;

@@ -4,6 +4,7 @@ import itumulator.world.NonBlocking;
 import itumulator.world.World;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
+
 import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
@@ -13,7 +14,7 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
     private double spreadRate = 0.5; 
 
     Grass(World world, Location location, Boolean isRandom){ 
-        super(world, location, isRandom);
+        super(world, location, isRandom, true);
     }
 
     @Override
@@ -24,25 +25,6 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
     public void act(World world){
         if (new Random().nextDouble() < spreadRate) {
             spread(world);
-        }
-    }
-
-    public void randomPlace(World world){
-        //Græs placeres tilfældigt i verden
-        Set<Location> occupiedLocations = new HashSet<>();
-
-        for(int i = 0; i < world.getSize()*world.getSize(); i++){
-            int x = new Random().nextInt(world.getSize());
-            int y = new Random().nextInt(world.getSize());
-            Location l = new Location(x, y);
-            if (!occupiedLocations.contains(l)) {
-                if (world.containsNonBlocking(l)) {
-                    occupiedLocations.add(l);
-                } else {
-                    place(world, l, this);
-                    break;
-                }
-            }
         }
     }
 

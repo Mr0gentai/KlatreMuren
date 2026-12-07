@@ -12,6 +12,7 @@ import itumulator.world.World;
 public abstract class Animals extends Organism implements Actor, DynamicDisplayInformationProvider {
     protected int old;
     protected int viewDistance;
+    private Random random = new Random();
 
     public Animals(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, age, energy);
@@ -23,10 +24,16 @@ public abstract class Animals extends Organism implements Actor, DynamicDisplayI
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
         available.add(current);
 
-            world.move(this, available.get(this.rn.nextInt(available.size())));
+            world.move(this, available.get(this.random.nextInt(available.size())));
         }
     
-    public void act() {
+    public void act(World world) {
+        if (world.getCurrentTime() == 0) {
+            aging();
+            hungerGrows();
+        }
+
+
         
     }
 }

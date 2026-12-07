@@ -7,20 +7,18 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public abstract class Organism extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
-    protected int age;
-    protected int energy;
-    protected int maxEnergy;
+    protected int age = 1;
+    protected int energy = 100;
+    protected int maxEnergy = 100;
 
     public Organism(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, false);
         this.age = age;
         this.energy = energy;
-        this.maxEnergy = energy;
     }
 
-    public Organism(World world, int energy, int maxEnergy) {
-        this(world, null, false, 0, energy);
-        this.maxEnergy = maxEnergy;
+    public void aging() {
+        age++;
     }
 
     public int getAge() {

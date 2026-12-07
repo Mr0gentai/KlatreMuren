@@ -1,8 +1,15 @@
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Random;
 
-public abstract class Animals extends abstractOrganism implements Actor, DynamicDisplayInformationProvider {
+import itumulator.world.Location;
+import itumulator.world.World;
 
-public Animals(World world) {
+public abstract class Animals extends Organism implements Actor, DynamicDisplayInformationProvider {
+
+    private Random rn = new Random();
+
+    public Animals(World world) {
         super(world, 10, 20); // Call the superclass constructor with initial energy and maximum energy
     }
 

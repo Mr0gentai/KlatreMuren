@@ -36,6 +36,11 @@ public class Bear extends Animals {
         }
     }
 
+    @Override
+    public void eat() {
+
+    }
+
     public void hunt() {
         // Implement hunting logic for the bear
         

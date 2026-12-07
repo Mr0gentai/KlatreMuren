@@ -71,7 +71,7 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
     public void startPack(String packName) {
         if (hasPack == false) {
             for (Location tile : world.getSurroundingTiles) {
-                if (tile.Contains(abstractOrganism instanceof wolf) || Wolf.hasPack() == false) {
+                if (tile.Contains(abstractOrganism instanceof wolf) || !hasPack()) {
                     Wolfpack<Wolf> wolfpack = new Wolfpack<>();
                     add(wolf).wolfpack();
                     add(this).wolfpack();
@@ -84,10 +84,11 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
     public void moveTowardsPackemember(World world) {
 
     }
-}   
+  
     public void hunt() {
 
     
     }
 
+}
         

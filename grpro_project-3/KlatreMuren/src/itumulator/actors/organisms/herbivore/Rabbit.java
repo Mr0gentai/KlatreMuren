@@ -54,9 +54,6 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         if (inHole == false) {
             energy = energy - 1;
         }
-    
-        hungerGrows();
-        // hej det er test for T2-true
 
         if (world.getCurrentTime() == 0) {
             aging();
@@ -67,11 +64,6 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
                 animalDie(world);
             }
             
-        }
-
-        if (hunger > 12) {
-            animalDie(world);
-            return;
         }
 
         if (energy <= 0) {
@@ -201,7 +193,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
-                world.delete(this);
+                world.remove(this);
             }
         
     }

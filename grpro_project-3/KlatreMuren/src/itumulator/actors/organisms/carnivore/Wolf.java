@@ -1,3 +1,14 @@
+package itumulator.actors.organisms.carnivore;
+
+import java.awt.Color;
+import java.util.Random;
+
+import itumulator.actors.organisms.Animals;
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
+import itumulator.simulator.Actor;
+import itumulator.world.World;
+
 public class Wolf extends animals implements Actor, DynamicDisplayInformationProvider {
     private int old;
     private int viewDistance;

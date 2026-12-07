@@ -1,4 +1,6 @@
-//import ... if needed
+package itumulator.actors.organisms;
+
+import itumulator.actors.ObjectActor;
 import itumulator.world.World;
 
 public abstract class Organism extends ObjectActor {

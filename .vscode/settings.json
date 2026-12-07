@@ -1,9 +1,9 @@
 {
     "java.project.sourcePaths": [
-        "grpro_project-3\\KlatreMuren\\src"
+        "grpro_project-3/KlatreMuren/src"
     ],
-    "java.project.outputPath": "grpro_project-3\\KlatreMuren\\bin",
+    "java.project.outputPath": "grpro_project-3/KlatreMuren/bin",
     "java.project.referencedLibraries": [
-        "grpro_project-3\\KlatreMuren\\lib\\**\\*.jar"
+        "grpro_project-3/KlatreMuren/lib/**/*.jar"
     ]
 }

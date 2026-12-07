@@ -1,3 +1,13 @@
+package itumulator.actors.organisms.omnivore;
+
+import java.awt.Color;
+import java.util.Random;
+
+import itumulator.actors.organisms.Animals;
+import itumulator.executable.DisplayInformation;
+import itumulator.world.Location;
+import itumulator.world.World;
+
 public class Bear extends Animals {
     private int old = 20; // when the animal is considered old and have a chance to die
     private int hunger;

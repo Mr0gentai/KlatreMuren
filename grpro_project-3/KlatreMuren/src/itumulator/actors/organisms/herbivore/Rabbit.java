@@ -1,6 +1,11 @@
+package itumulator.actors.organisms.herbivore;
+
 import java.awt.Color;
 import java.util.*;
 import itumulator.executable.*;
+import itumulator.actors.organisms.Animals;
+import itumulator.actors.terrainObjects.Grass;
+import itumulator.actors.terrainObjects.RabbitHole;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
@@ -10,10 +15,12 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     
     private RabbitHole home;
     private boolean inHole;
+    private boolean sleeping;
     
-    public Rabbit(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
-        super(world, location, isRandom, age, hunger, energy);
+    public Rabbit(World world, Location location, Boolean isRandom, int age, int energy) {
+        super(world, location, isRandom, age, energy);
         this.inHole = false;
+        this.sleeping = false;
         this.old = 10;
         this.viewDistance = 2;
         this.maxEnergy = 30-age; // Assuming a default energy level
@@ -231,7 +238,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 5, 10);
+                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 10);
                 world.setTile(availablespot, babyRabbit);
             }
         }

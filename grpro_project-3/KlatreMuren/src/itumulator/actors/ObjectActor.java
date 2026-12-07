@@ -1,3 +1,5 @@
+package itumulator.actors;
+
 import itumulator.world.World;
 
 import java.util.HashSet;
@@ -10,7 +12,7 @@ public abstract class ObjectActor {
     //superklasse for alle objekter, som deler fælles egenskaber.
     World world;
 
-    ObjectActor(World world, Location location, Boolean isRandom, boolean isNonBlocking) {
+    protected ObjectActor(World world, Location location, Boolean isRandom, boolean isNonBlocking) {
         this.world = world;
         if (isRandom) {
             if (isNonBlocking) {

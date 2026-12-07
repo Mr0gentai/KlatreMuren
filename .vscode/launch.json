@@ -6,9 +6,9 @@
             "name": "KlatreMuren Main",
             "request": "launch",
             "mainClass": "Main",
-            "cwd": "${workspaceFolder}\\grpro_project-3\\KlatreMuren",
+            "cwd": "${workspaceFolder}/grpro_project-3/KlatreMuren",
             "classPaths": [
-                "${workspaceFolder}\\grpro_project-3\\KlatreMuren\\bin"
+                "${workspaceFolder}/grpro_project-3/KlatreMuren/bin"
             ]
         }
     ]

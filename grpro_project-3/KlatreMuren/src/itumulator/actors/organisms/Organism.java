@@ -11,15 +11,15 @@ public abstract class Organism extends ObjectActor implements Actor, DynamicDisp
     protected int energy;
     protected int maxEnergy;
 
-    public Organism(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, false);
+    public Organism(World world, Location location, Boolean isRandom, boolean isNonBlocking, int age, int energy)  {
+        super(world, location, isRandom, isNonBlocking);
         this.age = age;
         this.energy = energy;
         this.maxEnergy = energy;
     }
 
     public Organism(World world, int energy, int maxEnergy) {
-        this(world, null, false, 0, energy);
+        this(world, null, false, false, 0, energy);
         this.maxEnergy = maxEnergy;
     }
 

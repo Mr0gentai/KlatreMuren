@@ -9,23 +9,19 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Bear extends Animals {
-    private int old = 20; // when the animal is considered old and have a chance to die
-    private int hunger;
     private int energy;
     private int maxEnergy;
     private boolean sleeping;
     private Random rn = new Random();
-    private int viewDistance;
 
-    public Bear(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
-        super(world, location, isRandom, age, hunger, energy);
-        this.maxEnergy = 30;
-        this.viewDistance = 5;
+    public Bear(World world, Location location, Boolean isRandom, int age, int energy) {
+        super(world, location, isRandom, age, energy);
+
     }
     
     @Override
     public DisplayInformation getInformation() {
-        if (getAge() > 0) {
+        if (getAge() >= 0) {
             return new DisplayInformation(Color.black, "bear-large.png");
         } else {
             return new DisplayInformation(Color.black, "bear-small.png");

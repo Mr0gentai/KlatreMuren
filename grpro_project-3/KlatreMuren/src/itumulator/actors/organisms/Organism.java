@@ -4,14 +4,13 @@ import itumulator.actors.ObjectActor;
 import itumulator.world.World;
 
 public abstract class Organism extends ObjectActor {
-    protected World world;
     protected int age;
     protected int energy;
     protected int maxEnergy;
     //nutrition stat based on the type of organism (herbivore, carnivore, omnivore, etc.)
 
     public Organism(World world, int energy, int maxEnergy) {
-        this.world = world;
+        super(world, null, false, false);
         this.energy = energy;
         this.maxEnergy = maxEnergy;
         this.age = 0;

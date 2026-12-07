@@ -224,11 +224,12 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         }
 
         Location holeLocation = world.getLocation(home);
-        world.setTile(holeLocation, this);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
-        if (!available.isEmpty()) {
-            world.move(this, available.get(rn.nextInt(available.size())));
+        if (available.isEmpty()) {
+            return;
         }
+
+        world.setTile(available.get(rn.nextInt(available.size())), this);
         inHole = false;
     }
 
@@ -240,7 +241,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     }
 
     public void digsHole(World world) {
-        if (home == null) {
+        if (home == null && world.containsNonBlocking(world.getLocation(this)) == false) {
             Location location = world.getLocation(this);
             home = new RabbitHole(world, location, false);
         }

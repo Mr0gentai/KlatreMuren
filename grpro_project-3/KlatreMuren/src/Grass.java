@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.Random;
 
 public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
-    private double spreadRate = 0.5; 
+    private double spreadRate = 0.2; // 20% chance to spread each tick
 
     Grass(World world, Location location, Boolean isRandom){ 
         super(world, location, isRandom);
@@ -22,7 +22,7 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
     }
 
     public void act(World world){
-        if (new Random().nextDouble() < spreadRate) {
+        if (new Random().nextDouble() < spreadRate && world.isDay()) {
             spread(world);
         }
     }

@@ -10,10 +10,14 @@ public abstract class ObjectActor {
     //superklasse for alle objekter, som deler fælles egenskaber.
     World world;
 
-    ObjectActor(World world, Location location, Boolean isRandom) {
+    ObjectActor(World world, Location location, Boolean isRandom, boolean isNonBlocking) {
         this.world = world;
         if (isRandom) {
-            randomPlace(world);
+            if (isNonBlocking) {
+                randomPlaceNonBlocking(world);
+            } else {
+                randomPlace(world);
+            }
         } else if (location != null) {
             place(world, location, this);
         }
@@ -34,6 +38,26 @@ public abstract class ObjectActor {
             Location l = new Location(x, y);
             if (!occupiedLocations.contains(l)) {
                 if (world.isTileEmpty(l)) {
+                    occupiedLocations.add(l);
+                } else {
+                    place(world, l, this);
+                    break;
+                }
+            
+            }
+        }
+    }
+
+    public void randomPlaceNonBlocking(World world){
+        //Græs placeres tilfældigt i verden
+        Set<Location> occupiedLocations = new HashSet<>();
+
+        for(int i = 0; i < world.getSize()*world.getSize(); i++){
+            int x = new Random().nextInt(world.getSize());
+            int y = new Random().nextInt(world.getSize());
+            Location l = new Location(x, y);
+            if (!occupiedLocations.contains(l)) {
+                if (world.containsNonBlocking(l)) {
                     occupiedLocations.add(l);
                 } else {
                     place(world, l, this);

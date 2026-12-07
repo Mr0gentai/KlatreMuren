@@ -1,6 +1,12 @@
-public abstract class Animals extends abstractOrganism implements Actor, NonBlocking, DynamicDisplayInformationProvider {
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Random;
 
-public Animals(World world) {
+import itumulator.world.Location;
+import itumulator.world.World;
+
+public abstract class Animals extends Organism implements Actor, DynamicDisplayInformationProvider {
+    public Animals(World world) {
         super(world, 10, 20); // Call the superclass constructor with initial energy and maximum energy
     }
 
@@ -11,4 +17,8 @@ public Animals(World world) {
 
             world.move(this, available.get(this.rn.nextInt(available.size())));
         }
-}   
+    
+    public void act() {
+        
+    }
+}

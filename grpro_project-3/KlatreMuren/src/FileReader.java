@@ -44,17 +44,15 @@ public class FileReader {
                 //Object worldObject;
 
                 if(actor.equals("rabbit")) {
-                    //worldObject = 
-                    new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
+                    new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {
-                    //worldObject = 
                     new RabbitHole(world, null, true);
                 } else if(actor.equals("grass")) {
-                    //worldObject = 
                     new Grass(world, null, true);
                 } else if(actor.equals("bear")) {
-                    //worldObject = 
-                    new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
+                    new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
+                } else if (actor.equals("wolf")){
+                    new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else {
                     continue;
                 }

@@ -19,6 +19,6 @@ public abstract class Animals extends Organism implements Actor, DynamicDisplayI
         }
     
     public void act() {
-
+        
     }
 }

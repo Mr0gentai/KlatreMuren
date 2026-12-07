@@ -14,7 +14,8 @@ public abstract class Animals extends Organism implements Actor, DynamicDisplayI
     protected int viewDistance;
 
     public Animals(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, 10, 20); // Call the superclass constructor with initial energy and maximum energy
+        super(world, location, isRandom, age, energy);
+        
     }
 
     private void moveRandomly(World world) {

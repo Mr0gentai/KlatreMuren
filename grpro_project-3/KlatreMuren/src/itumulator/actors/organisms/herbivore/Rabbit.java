@@ -73,7 +73,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     
         if (world.isDay()) {
             awake();
-            if (hunger > 5) {
+            if (energy > 10) {
             if (standingOnGrass(world) == true) {
                 eatGrass(world);
                 energy = energy + 5;
@@ -84,7 +84,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
                 moveTowardsGrass(world);
             }
             } else {
-                moveRandomly(world);
+                super.moveRandomly(world);
             }
         }
  

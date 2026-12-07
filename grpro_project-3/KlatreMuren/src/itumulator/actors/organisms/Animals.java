@@ -16,8 +16,6 @@ public abstract class Animals extends Organism implements Actor, DynamicDisplayI
 
     public Animals(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, false, age, energy);
-        this.old = old;
-        this.viewDistance = viewDistance;
     }
 
     private void moveRandomly(World world) {
@@ -28,7 +26,13 @@ public abstract class Animals extends Organism implements Actor, DynamicDisplayI
             world.move(this, available.get(this.rn.nextInt(available.size())));
         }
     
-    public void act() {
+    public void act(World world) {
+        if (world.getCurrentTime() == 0) {
+            aging();
+            hungerGrows();
+        }
+
+
         
     }
 }

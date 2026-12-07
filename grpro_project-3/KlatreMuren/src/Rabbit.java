@@ -76,6 +76,13 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             rabbitDie(world);
             return;
         }
+
+        if (inHole) {
+            if (world.isNight()) {
+                return;
+            }
+            outofHole(world);
+        }
     
         if (world.isDay()) {
             awake();
@@ -114,19 +121,16 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             }
         }
 
-        if (world.isNight()) {
+        if (world.isNight() && inHole == false) {
             moveToHole(world);
             
         }
 
         if (world.isNight()) {
             inHole(world);
-            inHole = true;
         }
 
         if (world.isDay()) {
-            outofHole(world);
-            inHole = false;
             energy = energy + 10;
             if (energy > maxEnergy) {
                 energy = maxEnergy;
@@ -208,25 +212,24 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
-                world.delete(this);
+                world.remove(this);
+                inHole = true;
             }
         
     }
 
     private void outofHole(World world) {
-        if (home == null) {
+        if (home == null || !inHole) {
             return;
         }
 
-        Location current = world.getLocation(this);
         Location holeLocation = world.getLocation(home);
-        if (current.equals(holeLocation)) {
-            List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
-            if (!available.isEmpty()) {
-                world.move(this, available.get(rn.nextInt(available.size())));
-            }
-            
+        world.setTile(holeLocation, this);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
+        if (!available.isEmpty()) {
+            world.move(this, available.get(rn.nextInt(available.size())));
         }
+        inHole = false;
     }
 
 

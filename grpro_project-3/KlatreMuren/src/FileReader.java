@@ -45,7 +45,7 @@ public class FileReader {
 
                 if(actor.equals("rabbit")) {
                     //worldObject = 
-                    new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(0, 13), random.nextInt(15,21));
+                    new Rabbit(world, null, true, 1, random.nextInt(0, 6), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {
                     //worldObject = 
                     new RabbitHole(world, null, true);

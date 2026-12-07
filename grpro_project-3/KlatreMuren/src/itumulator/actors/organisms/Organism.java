@@ -1,19 +1,30 @@
 package itumulator.actors.organisms;
 
 import itumulator.actors.ObjectActor;
+import itumulator.executable.DynamicDisplayInformationProvider;
+import itumulator.simulator.Actor;
+import itumulator.world.Location;
 import itumulator.world.World;
 
-public abstract class Organism extends ObjectActor {
+public abstract class Organism extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
     protected int age;
     protected int energy;
     protected int maxEnergy;
-    //nutrition stat based on the type of organism (herbivore, carnivore, omnivore, etc.)
+
+    public Organism(World world, Location location, Boolean isRandom, int age, int energy) {
+        super(world, location, isRandom, false);
+        this.age = age;
+        this.energy = energy;
+        this.maxEnergy = energy;
+    }
 
     public Organism(World world, int energy, int maxEnergy) {
-        super(world, null, false, false);
-        this.energy = energy;
+        this(world, null, false, 0, energy);
         this.maxEnergy = maxEnergy;
-        this.age = 0;
+    }
+
+    public int getAge() {
+        return age;
     }
 
     public int getEnergy() {
@@ -24,22 +35,9 @@ public abstract class Organism extends ObjectActor {
         return maxEnergy;
     }
 
-    public void die() {
-        // Dies if energy is 0 or less
-        if (energy <= 0) {
-            // Removes the organism from the world
-            world.removeOrganism(this);
-        }
+    public void die(World world) {
+        world.delete(this);
     }
 
-    public void eat() {
-        // Checks whether the organism's energy is less than its maximum energy
-        if (getEnergy() <= getMaxEnergy()*0.75) {
-            // Make it search for fitting food in the world and consume it.
-        }
-        // Increase energy based on the food consumed
-        energy += 10;
-    }
+    public abstract void eat();
 }
-
-

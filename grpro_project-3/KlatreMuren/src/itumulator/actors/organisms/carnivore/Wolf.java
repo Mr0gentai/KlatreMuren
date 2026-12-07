@@ -36,9 +36,8 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
 
     @Override
     public void act(World world) {
-        // For example: hunting rabbits, moving randomly, etc.
+
         engergy -= 1; // Decrease energy each tick
-        // Aging and hunger logic similar to Rabbit class
         if (world.getCurrentTime() == 0) {
             aging();
         }
@@ -52,8 +51,6 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
                 animalDie(world);
             }
         }
-        
-        hungerGrows();
         
         // Wolf dies if it is older than 12 years, with a increasing random chance of dying
         if (age > old) {
@@ -71,7 +68,7 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
     public void startPack(String packName) {
         if (hasPack == false) {
             for (Location tile : world.getSurroundingTiles) {
-                if (tile.Contains(abstractOrganism instanceof wolf) || Wolf.hasPack() == false) {
+                if (tile.Contains(abstractOrganism instanceof wolf) || !hasPack()) {
                     Wolfpack<Wolf> wolfpack = new Wolfpack<>();
                     add(wolf).wolfpack();
                     add(this).wolfpack();
@@ -84,10 +81,9 @@ public class Wolf extends animals implements Actor, DynamicDisplayInformationPro
     public void moveTowardsPackemember(World world) {
 
     }
-}   
+
     public void hunt() {
 
-    
     }
-
+}
         

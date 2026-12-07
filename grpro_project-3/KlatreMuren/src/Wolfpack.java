@@ -1,15 +1,11 @@
 public class Wolfpack {
 
 String name;
-int size;
 
-
-Wolfpack(ArrayList<String> name, int size) {
-    
+public Wolfpack(String name) {
     this.name = name;
-    this.size = size;
 }
 
-
-
+public List<Wolf> getMembers() {
+    return members;
 }

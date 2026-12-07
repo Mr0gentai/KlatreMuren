@@ -18,7 +18,7 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
 
     @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.green, "grass.png");
+        return new DisplayInformation(Color.green, "grass");
     }
 
     public void act(World world){

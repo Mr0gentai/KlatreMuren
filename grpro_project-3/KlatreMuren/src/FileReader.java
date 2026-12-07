@@ -1,6 +1,6 @@
 import itumulator.executable.Program;
 import itumulator.world.World;
-import itumulator.world.Location;
+//import itumulator.world.Location;
 
 import java.util.Random;
 import java.util.Scanner;

@@ -5,7 +5,6 @@ import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
 
-
 public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformationProvider {
     private int age;
     private int hunger;
@@ -35,16 +34,16 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     public DisplayInformation getInformation() {
         if (age > 1) {
         if (sleeping == false) {
-            return new DisplayInformation(Color.gray, "rabbit-large.png"); }
+            return new DisplayInformation(Color.gray, "rabbit-large"); }
             else {
-                return new DisplayInformation(Color.gray, "rabbit-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-sleeping");
             }
     }
         else {
             if (sleeping == false)
-            return new DisplayInformation(Color.gray, "rabbit-small.png");
+            return new DisplayInformation(Color.gray, "rabbit-small");
             else {
-                return new DisplayInformation(Color.gray, "rabbit-small-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-small-sleeping");
             }
         }
     }
@@ -64,10 +63,8 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
         }
         // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
         if (age > 10) {
-            for (int i = 0 ; i < rn.nextInt(age-10)+1; i++) {
-                rabbitDie(world);
-            }
-            
+            rabbitDie(world);
+            return;
         }
 
         if (hunger > 12) {
@@ -204,6 +201,10 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     }
     
     private void inHole(World world) {
+            if (home == null) {
+                return;
+            }
+
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
@@ -213,7 +214,10 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     }
 
     private void outofHole(World world) {
-    
+        if (home == null) {
+            return;
+        }
+
         Location current = world.getLocation(this);
         Location holeLocation = world.getLocation(home);
         if (current.equals(holeLocation)) {
@@ -233,8 +237,10 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
     }
 
     public void digsHole(World world) {
-        Location location = world.getLocation(this);
-        home = new RabbitHole(world, location, false);
+        if (home == null) {
+            Location location = world.getLocation(this);
+            home = new RabbitHole(world, location, false);
+        }
     }
 
     // kaniner parrer sig og skaber nye kaniner
@@ -244,8 +250,7 @@ public class Rabbit extends ObjectActor implements Actor, DynamicDisplayInformat
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 5, 10);
-                world.setTile(availablespot, babyRabbit);
+                new Rabbit(world, availablespot, false, 0, 5, 10);
             }
         }
     }

@@ -39,6 +39,7 @@ public class ImageResourceCache {
 
         loadFolder("./resources/");
         loadFolder("../resources");
+        loadFolder("./grpro_project-3/KlatreMuren/resources/");
     }
 
     private void loadFolder(String folderPath){

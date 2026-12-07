@@ -10,7 +10,6 @@ import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
 
-
 public class Rabbit extends Animals implements Actor, DynamicDisplayInformationProvider {
     
     private RabbitHole home;
@@ -33,16 +32,16 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     public DisplayInformation getInformation() {
         if (age > 1) {
         if (sleeping == false) {
-            return new DisplayInformation(Color.gray, "rabbit-large.png"); }
+            return new DisplayInformation(Color.gray, "rabbit-large"); }
             else {
-                return new DisplayInformation(Color.gray, "rabbit-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-sleeping");
             }
     }
         else {
             if (sleeping == false)
-            return new DisplayInformation(Color.gray, "rabbit-small.png");
+            return new DisplayInformation(Color.gray, "rabbit-small");
             else {
-                return new DisplayInformation(Color.gray, "rabbit-small-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-small-sleeping");
             }
         }
     }
@@ -69,6 +68,13 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         if (energy <= 0) {
             animalDie(world);
             return;
+        }
+
+        if (inHole) {
+            if (world.isNight()) {
+                return;
+            }
+            outofHole(world);
         }
     
         if (world.isDay()) {
@@ -108,19 +114,16 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
             }
         }
 
-        if (world.isNight()) {
+        if (world.isNight() && inHole == false) {
             moveToHole(world);
             
         }
 
         if (world.isNight()) {
             inHole(world);
-            inHole = true;
         }
 
         if (world.isDay()) {
-            outofHole(world);
-            inHole = false;
             energy = energy + 10;
             if (energy > maxEnergy) {
                 energy = maxEnergy;
@@ -190,25 +193,32 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     }
     
     private void inHole(World world) {
+            if (home == null) {
+                return;
+            }
+
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
                 world.remove(this);
+                inHole = true;
             }
         
     }
 
     private void outofHole(World world) {
-    
-        Location current = world.getLocation(this);
-        Location holeLocation = world.getLocation(home);
-        if (current.equals(holeLocation)) {
-            List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
-            if (!available.isEmpty()) {
-                world.move(this, available.get(rn.nextInt(available.size())));
-            }
-            
+        if (home == null || !inHole) {
+            return;
         }
+
+        Location holeLocation = world.getLocation(home);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
+        if (available.isEmpty()) {
+            return;
+        }
+
+        world.setTile(available.get(rn.nextInt(available.size())), this);
+        inHole = false;
     }
 
 
@@ -219,8 +229,10 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     }
 
     public void digsHole(World world) {
-        Location location = world.getLocation(this);
-        home = new RabbitHole(world, location, false);
+        if (home == null && world.containsNonBlocking(world.getLocation(this)) == false) {
+            Location location = world.getLocation(this);
+            home = new RabbitHole(world, location, false);
+        }
     }
 
     // kaniner parrer sig og skaber nye kaniner

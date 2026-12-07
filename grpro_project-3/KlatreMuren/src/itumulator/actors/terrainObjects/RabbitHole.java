@@ -14,16 +14,11 @@ public class RabbitHole extends ObjectActor implements NonBlocking, DynamicDispl
 
     public RabbitHole(World world, Location location, Boolean isRandom){
         super(world, location, isRandom);
-        if (isRandom) {
-            randomPlace(world);
-        } else if (location != null) {
-            place(world, location, this);
-        }
     }
 
     @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.darkGray, "hole.png");
+        return new DisplayInformation(Color.darkGray, "hole");
     }
 
     public void addInhabitant(Object inhabitant) {

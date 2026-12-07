@@ -1,12 +1,10 @@
 package itumulator.actors;
 
 import itumulator.world.World;
-
+import itumulator.world.Location;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
-
-import itumulator.world.Location;
 
 public abstract class ObjectActor {
     //superklasse for alle objekter, som deler fælles egenskaber.
@@ -40,10 +38,10 @@ public abstract class ObjectActor {
             Location l = new Location(x, y);
             if (!occupiedLocations.contains(l)) {
                 if (world.isTileEmpty(l)) {
-                    occupiedLocations.add(l);
-                } else {
                     place(world, l, this);
                     break;
+                } else {
+                    occupiedLocations.add(l);
                 }
             
             }

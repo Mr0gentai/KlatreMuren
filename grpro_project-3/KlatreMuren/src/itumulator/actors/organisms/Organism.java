@@ -1,12 +1,13 @@
 //import ... if needed
+import itumulator.world.World;
 
-public class abstractOrganism {
+public abstract class Organism {
     protected World world;
     protected int age;
     protected int energy;
     protected int maxEnergy;
 
-    public abstractOrganism(World world, int energy, int maxEnergy) {
+    public Organism(World world, int energy, int maxEnergy) {
         this.world = world;
         this.energy = energy;
         this.maxEnergy = maxEnergy;

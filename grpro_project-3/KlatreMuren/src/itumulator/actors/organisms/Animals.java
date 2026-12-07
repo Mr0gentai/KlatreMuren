@@ -1,10 +1,7 @@
-public abstract class Animals extends abstractOrganism implements Actor, DynamicDisplayInformationProvider {
+public abstract class Animals extends abstractOrganism implements Actor, NonBlocking, DynamicDisplayInformationProvider {
 
 public Animals(World world) {
-        super(world);
-    }
-    public void animalDie(World world) {
-        world.removeActor(this);
+        super(world, 10, 20); // Call the superclass constructor with initial energy and maximum energy
     }
 
     private void moveRandomly(World world) {

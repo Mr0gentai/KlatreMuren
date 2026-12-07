@@ -1,11 +1,10 @@
 public class Wolf extends animals implements Actor, DynamicDisplayInformationProvider {
-    
     private int old;
     private int viewDistance;
     private int maxEnergy;
     
-    public Wolf(World world, Location location, Boolean isRandom, int age, int hunger, int energy) {
-        super(world, location, isRandom, age, hunger, energy);
+    public Wolf() {
+        super();
         this.old = 12;
         this.viewDistance = 3;
         this.maxEnergy = 50 - age;

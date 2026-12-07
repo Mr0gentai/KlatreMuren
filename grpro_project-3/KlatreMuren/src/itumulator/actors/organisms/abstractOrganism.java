@@ -6,8 +6,11 @@ public class abstractOrganism {
     protected int energy;
     protected int maxEnergy;
 
-    public abstractOrganism(World world) {
+    public abstractOrganism(World world, int energy, int maxEnergy) {
         this.world = world;
+        this.energy = energy;
+        this.maxEnergy = maxEnergy;
+        this.age = 0;
     }
 
     public int getEnergy() {
@@ -28,8 +31,8 @@ public class abstractOrganism {
 
     public void eat() {
         // Checks whether the organism's energy is less than its maximum energy
-        if (energy < maxEnergy) {
-            // Increase energy based on the food consumed
+        if (getEnergy() < getMaxEnergy()*0.75) {
+            // Make it search for fitting food in the world and consume it.
         }
         // Increase energy based on the food consumed
         energy += 10;

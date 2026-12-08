@@ -8,7 +8,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public abstract class Animals extends Organism {
-    private Random rn = new Random();
+    protected Random rn = new Random();
 
     protected int energy;
     protected int maxEnergy;
@@ -64,7 +64,6 @@ public abstract class Animals extends Organism {
         energy--;
     }
     
-    
     public Location animalBreed(World world) {
 
         if (age > 1 && energy > energyConsumption) {
@@ -80,12 +79,10 @@ public abstract class Animals extends Organism {
         return null;
     }
     
-    //world.setTile(availablespot, babyAnimal);
-    //Animals babyAnimal = new Animals(world, null, false, 0, energyConsumption, maxEnergy, viewDistance);
-    
     protected void increaseEnergy(int amount) {
         energy = Math.min(energy + amount, maxEnergy);
     }
     
+
 
 }

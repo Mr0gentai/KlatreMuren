@@ -6,7 +6,6 @@ import itumulator.executable.*;
 import itumulator.actors.organisms.Animals;
 import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
-import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
 
@@ -20,7 +19,6 @@ public class Rabbit extends Animals {
         super(world, location, isRandom, age, energy, 50, 3);
         this.inHole = false;
         this.sleeping = false;
-        this.old = 10;
         this.viewDistance = 2;
         this.maxEnergy = 30-age; // Assuming a default energy level
     }
@@ -50,6 +48,8 @@ public class Rabbit extends Animals {
     her i void act*/
     @Override
     public void act(World world) {
+        super.act(world);
+
         if (inHole == false) {
             energy = energy - 1;
         }
@@ -90,7 +90,7 @@ public class Rabbit extends Animals {
 
                     if (rn.nextInt(100) < 10) { 
                         for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
-                        breed(world);
+                        animalBreed(world);
                         }
                     }
                 }
@@ -222,11 +222,14 @@ public class Rabbit extends Animals {
     // kaniner parrer sig og skaber nye kaniner
     @Override 
     public Location animalBreed(World world) {
-
         Location availablespot = super.animalBreed(world);
-        Animals babyAnimal = new Rabbit(world, null, false, 0, energyConsumption);
+        if (availablespot == null) {
+            return null;
+        }
+
+        Animals babyAnimal = new Rabbit(world, availablespot, false, 0, energyConsumption);
         world.setTile(availablespot, babyAnimal);
-        return null;
+        return availablespot;
     }
     
     

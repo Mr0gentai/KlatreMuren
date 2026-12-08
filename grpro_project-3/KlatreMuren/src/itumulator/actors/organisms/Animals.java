@@ -61,7 +61,19 @@ public abstract class Animals extends Organism {
         aging();
         energy--;
     }
-
+    /*
+    public void breed(World world) {
+        if (age > 1 && hunger < 5) {
+            Location current = world.getLocation(this);
+            List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
+            if (!emptyTiles.isEmpty()) {
+                Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
+                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 10);
+                world.setTile(availablespot, babyRabbit);
+            }
+        }
+    }
+    */
 
 
 }

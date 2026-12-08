@@ -60,24 +60,7 @@ public class Rabbit extends Animals {
             }
             outofHole(world);
         }
-    
-        if (world.isDay()) {
-            awake();
-            if (energy > 10) {
-            if (standingOnGrass(world) == true) {
-                eatGrass(world);
-                energy = energy + 5;
-                if (energy > maxEnergy) {
-                    energy = maxEnergy;
-                }
-            } else {
-                moveTowardsGrass(world);
-            }
-            } else {
-                super.moveRandomly(world);
-            }
-        }
- 
+
         // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -97,27 +80,69 @@ public class Rabbit extends Animals {
                 break;
             }
         }
+    }
 
-        if (world.isNight() && inHole == false) {
-            moveToHole(world);
-            
-        }
+    protected void dayBehaviour(World world) {
 
-        if (world.isNight()) {
-            inHole(world);
+        // skal kun grave et hul hvis den ikke allerede ejer et hul.
+        if (world.isDay() && home == null) {
+            digsHole(world);
         }
 
         if (world.isDay()) {
-            energy = energy + 10;
+            energy = energy + 25;
             if (energy > maxEnergy) {
                 energy = maxEnergy;
             }
         }
 
         if (world.isDay()) {
-            digsHole(world);
+            awake();
+            if (energy > 10) {
+            if (standingOnGrass(world) == true) {
+                eatGrass(world);
+                energy = energy + 5;
+                if (energy > maxEnergy) {
+                    energy = maxEnergy;
+                }
+            } else {
+                moveTowardsGrass(world);
+            }
+            } else {
+                super.moveRandomly(world);
+            }
         }
-        
+
+        if (world.isDay()) {
+            awake();
+            if (energy > 10) {
+            if (standingOnGrass(world) == true) {
+                eatGrass(world);
+                energy = energy + 5;
+                if (energy > maxEnergy) {
+                    energy = maxEnergy;
+                }
+            } else {
+                moveTowardsGrass(world);
+            }
+            } else {
+                super.moveRandomly(world);
+            }
+        }
+
+
+    }
+
+    protected void nightBehaviour(World world) {
+        if (world.isNight()) {
+            inHole(world);
+        }
+
+        if (world.isNight() && inHole == false) {
+            moveToHole(world);
+            
+        }
+
     }
 
     // her starter funcktions kald

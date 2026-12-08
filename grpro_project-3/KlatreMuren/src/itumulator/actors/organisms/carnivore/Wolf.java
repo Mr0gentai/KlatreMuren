@@ -23,7 +23,7 @@ public class Wolf extends Animals {
     private Random rn = new Random();
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, 30);
+        super(world, location, isRandom, age, energy, 30, 6);
         this.old = 12;
         this.viewDistance = 3;
         this.maxEnergy = 50 - age;

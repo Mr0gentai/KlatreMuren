@@ -50,6 +50,8 @@ public abstract class Animals extends Organism {
         }
     }
 
+    protected abstract void eat(World world);
+
     protected abstract void dayBehaviour(World world);
 
     protected abstract void nightBehaviour(World world);

@@ -21,13 +21,13 @@ public abstract class Animals extends Organism {
         this.viewDistance = viewDistance;
     }
 
-    /*private void moveRandomly(World world) {
+    private void moveRandomly(World world) {
         Location current = world.getLocation(this);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
         available.add(current);
 
             world.move(this, available.get(this.rn.nextInt(available.size())));
-        } */
+        }
     
     public void act(World world) {
 
@@ -35,5 +35,10 @@ public abstract class Animals extends Organism {
             aging();
         }
 
+        if (shouldDie() == true) {
+            die(world);
+        } else {
+            moveRandomly(world);
+        }
     }
 }

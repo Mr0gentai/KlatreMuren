@@ -9,7 +9,7 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
 
-public class Wolf extends animals implements Actor, DynamicDisplayInformationProvider {
+public class Wolf extends Animals {
     private int old;
     private int viewDistance;
     private int maxEnergy;

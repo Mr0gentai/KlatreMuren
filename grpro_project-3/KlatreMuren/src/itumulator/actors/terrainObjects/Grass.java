@@ -45,7 +45,11 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
             } else if (emptyTiles.size() == occupiedLocations.size()) {
                 break;
                 //Hvis alle nærliggende felter er optaget, så stopper spredningen
-                //Kan overvejes at lave en boolean der hedder "isSpreadable" som tjekker om der er plads til at sprede sig, og hvis ikke, så stopper spredningen
+
+                /* 
+                Kan overvejes at lave en boolean der hedder "isSpreadable",
+                som tjekker om der er plads til at sprede sig, og hvis ikke, så stopper spredningen
+                */
             } else {
                 occupiedLocations.add(l);
                 i++;

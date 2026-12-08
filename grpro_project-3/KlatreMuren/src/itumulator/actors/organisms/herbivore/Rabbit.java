@@ -60,13 +60,13 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
         if (age > old) {
             for (int i = 0 ; i < rn.nextInt(age-old)+1; i++) {
-                animalDie(world);
+                die(world);
             }
             
         }
 
         if (energy <= 0) {
-            animalDie(world);
+            die(world);
             return;
         }
 

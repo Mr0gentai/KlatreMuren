@@ -16,10 +16,11 @@ public class Wolf extends Animals {
     private int maxEnergy;
     private boolean hasPack;
     private boolean isAlpha;
+    private Wolfpack pack;
     private Random rn = new Random();
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, 50);
+        super(world, location, isRandom, age, 30);
         this.old = 12;
         this.viewDistance = 3;
         this.maxEnergy = 50 - age;
@@ -61,14 +62,31 @@ public class Wolf extends Animals {
     } 
 
     public void startPack(String packName) {
-        if (hasPack == false) {
-            for (Location tile : world.getSurroundingTiles) {
-                if (tile.Contains(ObejctActor instanceof Wolf) || !hasPack()) {
-                    Wolfpack<Wolf> wolfpack = new Wolfpack<>();
-                    add(wolf).wolfpack();
-                    add(this).wolfpack();
+        if (hasPack) {
+            return;
+        }
+
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object occupant = world.getTile(tile);
+            if (occupant instanceof Wolf) {
+                Wolf otherWolf = (Wolf) occupant;
+                Wolfpack newPack = otherWolf.pack;
+                if (newPack == null) {
+                    newPack = new Wolfpack(packName);
                 }
-                    
+
+                newPack.addMember(this);
+                newPack.addMember(otherWolf);
+                this.pack = newPack;
+                otherWolf.pack = newPack;
+                this.hasPack = true;
+                otherWolf.hasPack = true;
+                return;
+            }
+        }
+    }
+
     public void joinPack() {
 
     }

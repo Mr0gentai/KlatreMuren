@@ -5,18 +5,14 @@ import itumulator.world.Location;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.Color;
+import itumulator.actors.ObjectActor;
 //import java.util.ArrayList;
 
 public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayInformationProvider {
     //ArrayList<Object> inhabitants = new ArrayList<Object>();
 
     public Wolfden(World world, Location location, Boolean isRandom){
-        super(world, location, isRandom);
-        if (isRandom) {
-            randomPlace(world);
-        } else if (location != null) {
-            place(world, location, this);
-        }
+        super(world, location, isRandom, true);
     }
 
     @Override

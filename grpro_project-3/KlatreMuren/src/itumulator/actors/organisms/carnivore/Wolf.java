@@ -3,11 +3,12 @@ package itumulator.actors.organisms.carnivore;
 import java.awt.Color;
 import java.util.Random;
 
+import itumulator.world.Location;
+import itumulator.world.World;
 import itumulator.actors.organisms.Animals;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
-import itumulator.world.World;
 
 public class Wolf extends Animals {
     private int old;
@@ -16,8 +17,8 @@ public class Wolf extends Animals {
     private boolean hasPack;
     private boolean alpha;
     
-    public Wolf() {
-        super();
+    public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
+        super(world, location, isRandom, age, energy, 50, 6);
         this.old = 12;
         this.viewDistance = 3;
         this.maxEnergy = 50 - age;

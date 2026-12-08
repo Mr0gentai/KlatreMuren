@@ -82,6 +82,18 @@ public class Rabbit extends Animals {
         }
     }
 
+    protected void eat(World world) {
+        Location current = world.getLocation(this);
+        Object grass = world.getNonBlocking(current);
+        if (grass instanceof Grass) {
+            world.delete(grass);
+            energy = energy + 5;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+        }
+    }
+
     protected void dayBehaviour(World world) {
 
         // skal kun grave et hul hvis den ikke allerede ejer et hul.

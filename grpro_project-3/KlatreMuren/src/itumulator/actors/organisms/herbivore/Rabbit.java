@@ -20,7 +20,6 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         super(world, location, isRandom, age, energy);
         this.inHole = false;
         this.sleeping = false;
-        this.old = 10;
         this.viewDistance = 2;
         this.maxEnergy = 30-age; // Assuming a default energy level
     }
@@ -50,19 +49,14 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     her i void act*/
     @Override
     public void act(World world) {
+        super.act(world);
+        
         if (inHole == false) {
             energy = energy - 1;
         }
 
         if (world.getCurrentTime() == 0) {
             aging();
-        }
-        // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
-        if (age > old) {
-            for (int i = 0 ; i < rn.nextInt(age-old)+1; i++) {
-                die(world);
-            }
-            
         }
 
         if (energy <= 0) {

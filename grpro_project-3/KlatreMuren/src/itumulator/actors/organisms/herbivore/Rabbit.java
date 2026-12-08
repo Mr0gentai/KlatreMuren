@@ -10,14 +10,14 @@ import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
 
-public class Rabbit extends Animals implements Actor, DynamicDisplayInformationProvider {
+public class Rabbit extends Animals {
     
     private RabbitHole home;
     private boolean inHole;
     private boolean sleeping;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, energy);
+        super(world, location, isRandom, age, energy, 50, 3);
         this.inHole = false;
         this.sleeping = false;
         this.old = 10;
@@ -52,22 +52,6 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     public void act(World world) {
         if (inHole == false) {
             energy = energy - 1;
-        }
-
-        if (world.getCurrentTime() == 0) {
-            aging();
-        }
-        // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
-        if (age > old) {
-            for (int i = 0 ; i < rn.nextInt(age-old)+1; i++) {
-                die(world);
-            }
-            
-        }
-
-        if (energy <= 0) {
-            die(world);
-            return;
         }
 
         if (inHole) {
@@ -236,17 +220,15 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     }
 
     // kaniner parrer sig og skaber nye kaniner
-    public void breed(World world) {
-        if (age > 1 && hunger < 5) {
-            Location current = world.getLocation(this);
-            List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
-            if (!emptyTiles.isEmpty()) {
-                Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 10);
-                world.setTile(availablespot, babyRabbit);
-            }
-        }
+    @Override 
+    public Location animalBreed(World world) {
+
+        Location availablespot = super.animalBreed(world);
+        Animals babyAnimal = new Rabbit(world, null, false, 0, energyConsumption);
+        world.setTile(availablespot, babyAnimal);
+        return null;
     }
+    
     
     void eatGrass(World world) {
         hunger = hunger - 8;

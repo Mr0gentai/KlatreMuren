@@ -14,6 +14,8 @@ public abstract class Animals extends Organism {
     protected int maxEnergy;
     protected int viewDistance;
 
+    protected int energyConsumption = 10;
+
     public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance) {
         super(world, location, isRandom, false, age);
         this.energy = energy;
@@ -63,23 +65,24 @@ public abstract class Animals extends Organism {
     }
     
     
-    public void animalBreed(World world) {
-        int energyConsumption = 10; // Energy consumed by the parent when breeding
+    public Location animalBreed(World world) {
 
         if (age > 1 && energy > energyConsumption) {
             energy = energy - energyConsumption; 
 
-
-            Animals babyAnimal = new Animals(world, null, false, 0, energyConsumption, maxEnergy, viewDistance);
             Location current = world.getLocation(this);
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                world.setTile(availablespot, babyAnimal);
+                return availablespot;
             }
         }
+        return null;
     }
-
+    
+    //world.setTile(availablespot, babyAnimal);
+    //Animals babyAnimal = new Animals(world, null, false, 0, energyConsumption, maxEnergy, viewDistance);
+    
     protected void increaseEnergy(int amount) {
         energy = Math.min(energy + amount, maxEnergy);
     }

@@ -23,7 +23,7 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
         this.sleeping = false;
         this.old = 10;
         this.viewDistance = 2;
-        this.maxEnergy = 30-age; // Assuming a default energy level
+        this.maxEnergy = maxEnergy - age; // Assuming a default energy level
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover

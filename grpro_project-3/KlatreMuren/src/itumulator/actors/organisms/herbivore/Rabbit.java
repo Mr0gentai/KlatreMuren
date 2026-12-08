@@ -234,7 +234,7 @@ public class Rabbit extends Animals {
     
     
     void eatGrass(World world) {
-        hunger = hunger - 8;
+        energy = energy + 8;
         Location current = world.getLocation(this);
         Object grass = world.getNonBlocking(current);
         if (grass instanceof Grass) {

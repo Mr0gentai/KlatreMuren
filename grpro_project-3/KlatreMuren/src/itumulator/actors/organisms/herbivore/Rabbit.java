@@ -6,22 +6,19 @@ import itumulator.executable.*;
 import itumulator.actors.organisms.Animals;
 import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
-import itumulator.simulator.Actor;
 import itumulator.world.World;
 import itumulator.world.Location;
 
-
-public class Rabbit extends Animals implements Actor, DynamicDisplayInformationProvider {
+public class Rabbit extends Animals {
     
     private RabbitHole home;
     private boolean inHole;
     private boolean sleeping;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, energy);
+        super(world, location, isRandom, age, energy, 50, 3);
         this.inHole = false;
         this.sleeping = false;
-        this.old = 10;
         this.viewDistance = 2;
         this.maxEnergy = maxEnergy - age; // Assuming a default energy level
     }
@@ -33,16 +30,16 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     public DisplayInformation getInformation() {
         if (age > 1) {
         if (sleeping == false) {
-            return new DisplayInformation(Color.gray, "rabbit-large.png"); }
+            return new DisplayInformation(Color.gray, "rabbit-large"); }
             else {
-                return new DisplayInformation(Color.gray, "rabbit-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-sleeping");
             }
     }
         else {
             if (sleeping == false)
-            return new DisplayInformation(Color.gray, "rabbit-small.png");
+            return new DisplayInformation(Color.gray, "rabbit-small");
             else {
-                return new DisplayInformation(Color.gray, "rabbit-small-sleeping.png");
+                return new DisplayInformation(Color.gray, "rabbit-small-sleeping");
             }
         }
     }
@@ -51,26 +48,54 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     her i void act*/
     @Override
     public void act(World world) {
+        super.act(world);
+
         if (inHole == false) {
             energy = energy - 1;
         }
 
-        if (world.getCurrentTime() == 0) {
-            aging();
-        }
-        // kanin dør hvis den er ældre end 10 år, og der er en tilfældig chance for at den dør
-        if (age > old) {
-            for (int i = 0 ; i < rn.nextInt(age-old)+1; i++) {
-                animalDie(world);
+        if (inHole) {
+            if (world.isNight()) {
+                return;
             }
-            
+            outofHole(world);
         }
 
-        if (energy <= 0) {
-            animalDie(world);
-            return;
+        // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object neighbour = world.getTile(tile);
+            if (neighbour instanceof Rabbit) {
+                Rabbit otherRabbit = (Rabbit) neighbour;
+                if (otherRabbit.getAge() > 1) {
+
+                    // 10% chance to breed
+
+                    if (rn.nextInt(100) < 10) { 
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
+                        animalBreed(world);
+                        }
+                    }
+                }
+                break;
+            }
         }
-    
+    }
+
+    protected void dayBehaviour(World world) {
+
+        // skal kun grave et hul hvis den ikke allerede ejer et hul.
+        if (world.isDay() && home == null) {
+            digsHole(world);
+        }
+
+        if (world.isDay()) {
+            energy = energy + 25;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+        }
+
         if (world.isDay()) {
             awake();
             if (energy > 10) {
@@ -87,50 +112,37 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
                 super.moveRandomly(world);
             }
         }
- 
-        // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
-        Location current = world.getLocation(this);
-        for (Location tile : world.getSurroundingTiles(current)) {
-            Object neighbour = world.getTile(tile);
-            if (neighbour instanceof Rabbit) {
-                Rabbit otherRabbit = (Rabbit) neighbour;
-                if (otherRabbit.getAge() > 1) {
 
-                    // 10% chance to breed
-
-                    if (rn.nextInt(100) < 10) { 
-                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
-                        breed(world);
-                        }
-                    }
+        if (world.isDay()) {
+            awake();
+            if (energy > 10) {
+            if (standingOnGrass(world) == true) {
+                eatGrass(world);
+                energy = energy + 5;
+                if (energy > maxEnergy) {
+                    energy = maxEnergy;
                 }
-                break;
+            } else {
+                moveTowardsGrass(world);
+            }
+            } else {
+                super.moveRandomly(world);
             }
         }
 
+
+    }
+
+    protected void nightBehaviour(World world) {
         if (world.isNight()) {
+            inHole(world);
+        }
+
+        if (world.isNight() && inHole == false) {
             moveToHole(world);
             
         }
 
-        if (world.isNight()) {
-            inHole(world);
-            inHole = true;
-        }
-
-        if (world.isDay()) {
-            outofHole(world);
-            inHole = false;
-            energy = energy + 10;
-            if (energy > maxEnergy) {
-                energy = maxEnergy;
-            }
-        }
-
-        if (world.isDay()) {
-            digsHole(world);
-        }
-        
     }
 
     // her starter funcktions kald
@@ -190,25 +202,32 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     }
     
     private void inHole(World world) {
+            if (home == null) {
+                return;
+            }
+
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
                 world.remove(this);
+                inHole = true;
             }
         
     }
 
     private void outofHole(World world) {
-    
-        Location current = world.getLocation(this);
-        Location holeLocation = world.getLocation(home);
-        if (current.equals(holeLocation)) {
-            List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
-            if (!available.isEmpty()) {
-                world.move(this, available.get(rn.nextInt(available.size())));
-            }
-            
+        if (home == null || !inHole) {
+            return;
         }
+
+        Location holeLocation = world.getLocation(home);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
+        if (available.isEmpty()) {
+            return;
+        }
+
+        world.setTile(available.get(rn.nextInt(available.size())), this);
+        inHole = false;
     }
 
 
@@ -219,24 +238,28 @@ public class Rabbit extends Animals implements Actor, DynamicDisplayInformationP
     }
 
     public void digsHole(World world) {
-        Location location = world.getLocation(this);
-        home = new RabbitHole(world, location, false);
+        if (home == null && world.containsNonBlocking(world.getLocation(this)) == false) {
+            Location location = world.getLocation(this);
+            home = new RabbitHole(world, location, false);
+        }
     }
 
     // kaniner parrer sig og skaber nye kaniner
-    public void breed(World world) {
-        if (age > 1 && hunger < 5) {
-            Location current = world.getLocation(this);
-            List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
-            if (!emptyTiles.isEmpty()) {
-                Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
-                Rabbit babyRabbit = new Rabbit(world, availablespot, true, 0, 10);
-                world.setTile(availablespot, babyRabbit);
-            }
-        }
-    }
     @Override 
-    public void eat(World world) {
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null) {
+            return null;
+        }
+
+        Animals babyAnimal = new Rabbit(world, availablespot, false, 0, energyConsumption);
+        world.setTile(availablespot, babyAnimal);
+        return availablespot;
+    }
+    
+    
+    void eatGrass(World world) {
+        energy = energy + 8;
         Location current = world.getLocation(this);
         Object grass = world.getNonBlocking(current);
         if (grass instanceof Grass) {

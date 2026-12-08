@@ -16,7 +16,7 @@ import java.util.Random;
 public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
     private double spreadRate = 0.2; // 20% chance to spread each tick
 
-    Grass(World world, Location location, Boolean isRandom){ 
+    public Grass(World world, Location location, Boolean isRandom){ 
         super(world, location, isRandom, true);
     }
 

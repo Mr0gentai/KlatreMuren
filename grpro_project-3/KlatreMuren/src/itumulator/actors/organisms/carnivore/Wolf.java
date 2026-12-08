@@ -27,10 +27,10 @@ public class Wolf extends Animals {
     
     @Override
     public DisplayInformation getInformation() {
-        if (age > 2) {
-            return new DisplayInformation(Color.gray, "wolf-large.png");
+        if (age > 0) {
+            return new DisplayInformation(Color.gray, "wolf-large");
         } else {
-            return new DisplayInformation(Color.gray, "wolf-small.png");
+            return new DisplayInformation(Color.gray, "wolf-small");
         }
     }
 
@@ -73,7 +73,6 @@ public class Wolf extends Animals {
                     add(wolf).wolfpack();
                     add(this).wolfpack();
                 }
-                    
     public void joinPack() {
 
     }

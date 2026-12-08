@@ -4,6 +4,7 @@ import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
+import itumulator.actors.terrainObjects.Berry;
 import itumulator.world.World;
 //import itumulator.world.Location;
 
@@ -58,6 +59,8 @@ public class FileReader {
                     new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else if (actor.equals("wolf")){
                     new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
+                } else if (actor.equals("berry")) {
+                    new Berry(world, null, true);
                 } else {
                     continue;
                 }

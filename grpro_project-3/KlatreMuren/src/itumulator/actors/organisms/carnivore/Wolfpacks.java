@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class Wolfpacks {
-    private static final ArrayList<Wolfpack> wolfpacks = new ArrayList<>();
+    private static ArrayList<Wolfpack> wolfpacks = new ArrayList<>();
 
     private Wolfpacks() {
     }

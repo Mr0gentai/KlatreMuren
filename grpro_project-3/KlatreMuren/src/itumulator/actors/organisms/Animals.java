@@ -32,27 +32,20 @@ public abstract class Animals extends Organism {
         @Override
         public void act(World world) {
 
-        if (world.getCurrentTime() == 0) {
-            aging();
-            energy--;
+        if(world.getCurrentTime() == 0) {
+            ageingAndEnergyConsumption();
         }
 
         if (shouldDie()) {
             die(world);
             return;
         }
-        
-        /*
-        Code needed for day/night behaviour, but not implemented yet!!!
-
-        if(world.isNight() {
-            nightBehaviour(world))
+    
+        if(world.isNight()) {
+            nightBehaviour(world);
         } else { 
-            dayBehaviour(world)
+            dayBehaviour(world);
         }
-        */
-
-        moveRandomly(world);
     }
 
     protected abstract void dayBehaviour(World world);
@@ -62,6 +55,11 @@ public abstract class Animals extends Organism {
     @Override
     protected boolean shouldDie() {
         return energy <= 0;
+    }
+
+    protected void ageingAndEnergyConsumption() {
+        aging();
+        energy--;
     }
 
 

@@ -4,35 +4,36 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
 
-import itumulator.executable.DynamicDisplayInformationProvider;
-import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-public abstract class Animals extends Organism implements Actor, DynamicDisplayInformationProvider {
-    protected int old;
-    protected int viewDistance;
+public abstract class Animals extends Organism {
     private Random rn = new Random();
 
-    public Animals(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, false, age, energy);
+    protected int energy;
+    protected int maxEnergy;
+    protected int viewDistance;
+
+    public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance) {
+        super(world, location, isRandom, false, age);
+        this.energy = energy;
+        this.maxEnergy = maxEnergy;
+        this.viewDistance = viewDistance;
     }
 
-    private void moveRandomly(World world) {
+    /*private void moveRandomly(World world) {
         Location current = world.getLocation(this);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
         available.add(current);
 
             world.move(this, available.get(this.rn.nextInt(available.size())));
-        }
+        } */
     
     public void act(World world) {
+
         if (world.getCurrentTime() == 0) {
             aging();
-            hungerGrows();
         }
 
-
-        
     }
 }

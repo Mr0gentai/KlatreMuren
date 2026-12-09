@@ -29,6 +29,5 @@ public class Wolfpack {
     
     public Wolfden getDen() {
         return den;
-
     }
 }

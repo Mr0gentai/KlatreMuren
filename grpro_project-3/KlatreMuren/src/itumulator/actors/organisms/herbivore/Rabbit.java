@@ -228,8 +228,7 @@ public class Rabbit extends Animals {
         if (availablespot == null) {
             return null;
         }
-        Animals babyAnimal = new Rabbit(world, availablespot, false, 0, energyConsumption);
-        world.setTile(availablespot, babyAnimal);
+        new Rabbit(world, availablespot, false, 0, energyConsumption);
         return availablespot;
     }
 

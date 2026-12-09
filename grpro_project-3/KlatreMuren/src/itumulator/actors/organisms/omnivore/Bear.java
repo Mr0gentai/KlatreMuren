@@ -31,7 +31,7 @@ public class Bear extends Animals {
         preyList.add(Rabbit.class);
     }
 
-    //spise 
+    //breed
 
     public DisplayInformation getInformation() {
         if (getAge() > 0) {
@@ -100,11 +100,14 @@ public class Bear extends Animals {
         return false;
     }
 
-    // If the bear doesn't have a territory center yet, set it to the current location.
-    public void initializeTerritory(World world) {
-        if (this.territoryCenter == null) {
-        this.territoryCenter = world.getLocation(this);
+    @Override 
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null) {
+            return null;
         }
+        new Bear(world, availablespot, false, 0, energyConsumption);
+        return availablespot;
     }
 }
 

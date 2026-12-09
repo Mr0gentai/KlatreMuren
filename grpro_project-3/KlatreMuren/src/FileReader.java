@@ -64,9 +64,7 @@ public class FileReader {
                     new Berry(world, null, true);
                 } else if (actor.equals("wolfden")) {
                     new Wolfden(world, null, true);
-                } else {
-                    continue;
-                }
+                } 
                     //int x = random.nextInt(size);
                     //int y = random.nextInt(size);
 

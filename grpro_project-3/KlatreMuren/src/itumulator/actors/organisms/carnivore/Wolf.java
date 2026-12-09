@@ -14,9 +14,7 @@ public class Wolf extends Animals {
     private Wolfpack pack;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, 30, 30, 100);
-        this.viewDistance = 3;
-        this.maxEnergy = 100 - age;
+        super(world, location, isRandom, age, 30, 50, 5);
         this.hasPack = false;
         this.isAlpha = false;
     }
@@ -48,28 +46,23 @@ public class Wolf extends Animals {
 
     public boolean hasPack() {
         return hasPack;
-    } 
-
-    public void startPack(World world, String packName) {
+    }
+    
+    public void formPack(World world, String packName) {
         if (hasPack) {
             return;
         }
-
-        joinPack();
-        if (hasPack) {
-            return;
-        }
-
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
             Object occupant = world.getTile(tile);
             if (occupant instanceof Wolf) {
                 Wolf otherWolf = (Wolf) occupant;
+                
                 Wolfpack newPack = otherWolf.pack;
                 if (newPack == null) {
-                    newPack = new Wolfpack(packName);
+                    newPack = new Wolfpack();
                 }
-
+                if (otherWolf.hasPack() == false) {
                 newPack.addMember(this);
                 newPack.addMember(otherWolf);
                 this.pack = newPack;
@@ -78,25 +71,11 @@ public class Wolf extends Animals {
                 otherWolf.hasPack = true;
                 return;
             }
-        }
-    }
-
-    public void joinPack() {
-        if (hasPack) {
-            return;
-        }
-
-        Location current = world.getLocation(this);
-        for (Location tile : world.getSurroundingTiles(current)) {
-            Object occupant = world.getTile(tile);
-            if (occupant instanceof Wolf) {
-                Wolf otherWolf = (Wolf) occupant;
-                if (otherWolf.hasPack && otherWolf.pack != null) {
-                    otherWolf.pack.addMember(this);
-                    this.pack = otherWolf.pack;
-                    this.hasPack = true;
-                    return;
-                }
+            else {
+                newPack.addMember(this);
+                this.pack = newPack;
+                this.hasPack = true;
+            }
             }
         }
     }

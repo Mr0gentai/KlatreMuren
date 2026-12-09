@@ -102,6 +102,7 @@ public class Bear extends Animals {
         }
     }
 
+    // bear should only track grown berries, not bushes without berries.
     private void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {

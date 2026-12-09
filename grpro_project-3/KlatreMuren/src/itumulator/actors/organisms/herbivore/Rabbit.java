@@ -10,7 +10,6 @@ import itumulator.world.World;
 import itumulator.world.Location;
 
 public class Rabbit extends Animals {
-    
     private RabbitHole home;
     private boolean inHole;
     private boolean sleeping;

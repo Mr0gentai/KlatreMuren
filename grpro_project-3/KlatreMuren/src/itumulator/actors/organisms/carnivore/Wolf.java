@@ -104,9 +104,12 @@ public class Wolf extends Animals {
         }
     }
 
-    // returns true if the wolves are member of the same pack  
-    public boolean isPackMember() {
-        return pack != null;
+    public boolean isPackMember(Wolf otherWolf) {
+        return otherWolf != null
+                && pack != null
+                && pack == otherWolf.pack
+                && pack.getMembers().contains(this)
+                && pack.getMembers().contains(otherWolf);
     }
 
     // returnere true hvis der er pack member ulv nær
@@ -123,7 +126,7 @@ public class Wolf extends Animals {
 
     // wolfes likes to stay near eachhother, uses this for their general behavior when far away
     public void moveTowardsPackemember(World world) {
-        if (isPackMember() == false) {
+        if (!hasPack()) {
             return;
         }
 

@@ -91,6 +91,7 @@ public class Bear extends Animals {
 
     @Override
     protected void dayBehaviour(World world) {
+        sleeping = false;
         if (energy < maxEnergy*0.75) {
             hunt(world);
         }
@@ -107,27 +108,72 @@ public class Bear extends Animals {
 
     @Override
     public void eat(World world) {
-        Set<Location> surroundingTiles = world.getSurroundingTiles();
-        for (Location tile : surroundingTiles) {
-            if (preyList.contains(world.getTile(tile))) {
-                if (world.getTile(tile) instanceof Berry) {
-                    ((Berry) world.getTile(tile)).eatBerry();
-                } else {
-                    world.delete(world.getTile(tile));
-                    //change for carcass later.
-                }
-                this.energy = energy + 20; 
+        Location current = world.getLocation(this);
+
+        Object berry = world.getNonBlocking(current);
+        if (berry instanceof Berry && ((Berry) berry).hasBerry()) {
+            ((Berry) berry).eatBerry();
+            increaseEnergy(20);
+        }
+
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object nonBlocking = world.getNonBlocking(tile);
+            if (nonBlocking instanceof Berry && ((Berry) nonBlocking).hasBerry()) {
+                ((Berry) nonBlocking).eatBerry();
+                increaseEnergy(20);
+            }
+
+            Object blocking = world.getTile(tile);
+            if (blocking != null && blocking != this
+                    && preyList.contains(blocking.getClass())) {
+                world.delete(blocking);
+                increaseEnergy(20);
             }
         }
     }
 
     // bear should only track grown berries, not bushes without berries.
     private void hunt(World world) {
-        Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
+        Location current = world.getLocation(this);
+        Set<Location> range = world.getSurroundingTiles(current, viewDistance);
+
         for (Location tile : range) {
-            if (preyList.contains(world.getTile(tile))) {
+            Object prey = world.getTile(tile);
+            if (prey == null || !preyList.contains(prey.getClass())) {
+                continue;
+            }
+
+            if (prey instanceof Berry) {
+                if (!((Berry) prey).hasBerry()) {
+                    continue;
+                }
+
                 world.move(this, tile);
                 eat(world);
+                return;
+            }
+
+            if (distance(current, tile) <= 1) {
+                eat(world);
+                return;
+            }
+
+            Location nearestEmpty = null;
+            int nearestDistance = Integer.MAX_VALUE;
+            for (Location adjacent : world.getEmptySurroundingTiles(tile)) {
+                int adjacentDistance = distance(current, adjacent);
+                if (adjacentDistance < nearestDistance) {
+                    nearestEmpty = adjacent;
+                    nearestDistance = adjacentDistance;
+                }
+            }
+
+            if (nearestEmpty != null) {
+                world.move(this, nearestEmpty);
+                if (distance(world.getLocation(this), tile) == 1) {
+                    eat(world);
+                }
+                return;
             }
         }
     }

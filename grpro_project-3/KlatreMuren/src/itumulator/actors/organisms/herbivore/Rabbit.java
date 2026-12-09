@@ -147,13 +147,12 @@ public class Rabbit extends Animals {
     }
 
     protected void nightBehaviour(World world) {
-        if (world.isNight()) {
-            inHole(world);
-        }
-
         if (world.isNight() && inHole == false) {
             moveToHole(world);
-            
+        }
+
+        if (world.isNight()) {
+            inHole(world);
         }
 
     }

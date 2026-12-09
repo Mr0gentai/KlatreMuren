@@ -39,7 +39,7 @@ public class Wolfpack {
             }
             den = null;
         }
-    
+    }
 
     public Wolfden getDen() {
         return den;

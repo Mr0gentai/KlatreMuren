@@ -55,11 +55,10 @@ public class Wolf extends Animals {
         return hasPack;
     } 
 
-    public void startPack(String packName) {
+    public void startPack(World world, String packName) {
         if (hasPack) {
             return;
         }
-
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
             Object occupant = world.getTile(tile);

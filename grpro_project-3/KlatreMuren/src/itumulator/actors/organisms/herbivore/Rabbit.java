@@ -176,7 +176,6 @@ public class Rabbit extends Animals {
             if (home == null) {
                 return;
             }
-
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
@@ -190,13 +189,11 @@ public class Rabbit extends Animals {
         if (home == null || !inHole) {
             return;
         }
-
         Location holeLocation = world.getLocation(home);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
         if (available.isEmpty()) {
             return;
         }
-
         world.setTile(available.get(rn.nextInt(available.size())), this);
         inHole = false;
     }

@@ -1,7 +1,6 @@
 package itumulator.actors.organisms.omnivore;
 
 import java.awt.Color;
-import java.util.Random;
 import java.util.Set;
 import java.util.ArrayList;
 
@@ -16,7 +15,6 @@ import itumulator.actors.terrainObjects.Berry;
 
 public class Bear extends Animals {
     private boolean sleeping;
-    private Random random = new Random();
     private Location territoryCenter;
     private int territoryRadius = 5; 
     private ArrayList<Class<? extends ObjectActor>> preyList;
@@ -33,7 +31,7 @@ public class Bear extends Animals {
         preyList.add(Rabbit.class);
     }
 
-    //bjørne skal jage og spise 
+    //spise 
 
     public DisplayInformation getInformation() {
         if (getAge() > 0) {
@@ -72,16 +70,22 @@ public class Bear extends Animals {
 
     @Override
     public void eat(World world) {
-        // Implement eating logic for the bear
+        Set<Location> surroundingTiles = world.getSurroundingTiles();
+        for (Location tile : surroundingTiles) {
+            if (preyList.contains(world.getTile(tile))) {
+                world.delete(world.getTile(tile));
+                //change for carcass later.
+                this.energy = energy + 20; 
+            }
+        }
     }
 
     public void hunt(World world) {
-        // Implement hunting logic for the bear
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
-            // Check if there's prey on the tile
-            if (world.getTile(tile)){
-
+            if (preyList.contains(world.getTile(tile))) {
+                world.move(this, tile);
+                eat(world);
             }
         }
     }

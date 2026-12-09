@@ -1,17 +1,12 @@
 package itumulator.actors.organisms.carnivore;
 
 import java.awt.Color;
-import java.util.Random;
 
 import itumulator.world.Location;
 import itumulator.world.World;
-import java.util.*;
 import itumulator.executable.*;
 import itumulator.actors.organisms.Animals;
 import itumulator.actors.organisms.herbivore.Rabbit;
-import itumulator.actors.terrainObjects.Grass;
-import itumulator.actors.terrainObjects.RabbitHole;
-import itumulator.simulator.Actor;
 
 public class Wolf extends Animals {
     private boolean hasPack;

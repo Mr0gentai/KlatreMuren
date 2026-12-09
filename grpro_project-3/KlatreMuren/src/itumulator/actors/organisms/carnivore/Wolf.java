@@ -142,10 +142,12 @@ public class Wolf extends Animals {
             if (member == this) {
                 continue;
             }
+
             Location memberLocation = world.getLocation(member);
             if (memberLocation == null) {
                 continue;
             }
+
             int memberDistance = distance(current, memberLocation);
             if (memberDistance < nearestDistance) {
                 target = memberLocation;
@@ -193,12 +195,8 @@ public class Wolf extends Animals {
 
     @Override
     protected void nightBehaviour(World world) {
-
+        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
     }
-
-    private void inHole(World world) {
-        
 }
-
         

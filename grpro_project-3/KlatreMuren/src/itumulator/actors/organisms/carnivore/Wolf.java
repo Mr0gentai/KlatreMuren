@@ -21,10 +21,9 @@ public class Wolf extends Animals {
     private boolean isAlpha;
     private Wolfden home;
     private boolean inDen;
-    private double weight;
     
-    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
-        super(world, location, isRandom, age, 30, 50, 5);
+    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, double weight, boolean forcePack, Wolfpack pack) {
+        super(world, location, isRandom, age, 30, 50, 5, 1+40*(1 - Math.pow(Math.E, -0.6*age)));
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
@@ -32,7 +31,6 @@ public class Wolf extends Animals {
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
-        this.weight = 1+40*(1 - Math.pow(Math.E, -0.6*age));
 
         if (forcePack) {
             pack.addMember(this);

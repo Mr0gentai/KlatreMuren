@@ -51,13 +51,10 @@ public Carcass(World world, int weight) {
     public void act(World world) {
         if (setTimer % 10 == 0) {
             bitesLeft--;
-            }
-
+        }
 
         if (bitesLeft <= 0) {
             world.delete(this);
-        
-        setTimer++;
         }
     }
 

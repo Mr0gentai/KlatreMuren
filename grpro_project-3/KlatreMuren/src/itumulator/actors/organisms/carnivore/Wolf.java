@@ -109,12 +109,15 @@ public class Wolf extends Animals {
         }
     }
 
-    // returns true if the wolves are member of the same pack  
-    public boolean isPackMember() {
-        return pack != null;
+    public boolean isPackMember(Wolf otherWolf) {
+        return otherWolf != null
+                && pack != null
+                && pack == otherWolf.pack
+                && pack.getMembers().contains(this)
+                && pack.getMembers().contains(otherWolf);
     }
 
-    // returnere true hvis der er pack member ulve nær
+    // returnere true hvis der er pack member ulv nær
     public boolean checkNeabymembers(World world) {
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -128,7 +131,7 @@ public class Wolf extends Animals {
 
     // wolfes likes to stay near eachhother, uses this for their general behavior when far away
     public void moveTowardsPackemember(World world) {
-        if (isPackMember() == false) {
+        if (!hasPack()) {
             return;
         }
 
@@ -173,6 +176,15 @@ public class Wolf extends Animals {
         this.isAlpha = true;
     }
 
+    @Override
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null || !hasPack()) {
+            return null;
+        }
+        new Wolf(world, availablespot, false, 0, energyConsumption);
+        return availablespot;
+    }
     @Override
     protected void dayBehaviour(World world) {
         

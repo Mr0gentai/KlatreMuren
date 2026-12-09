@@ -109,7 +109,7 @@ public class Wolf extends Animals {
         return pack != null;
     }
 
-    // returnere true hvis der er pack member ulve nær
+    // returnere true hvis der er pack member ulv nær
     public boolean checkNeabymembers(World world) {
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -164,6 +164,15 @@ public class Wolf extends Animals {
         }
     }
 
+    @Override
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null || !hasPack()) {
+            return null;
+        }
+        new Wolf(world, availablespot, false, 0, energyConsumption);
+        return availablespot;
+    }
     @Override
     protected void dayBehaviour(World world) {
         

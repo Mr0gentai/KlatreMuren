@@ -12,12 +12,14 @@ import itumulator.actors.ObjectActor;
 import itumulator.actors.organisms.Animals;
 import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.omnivore.Bear;
+import itumulator.actors.terrainObjects.Wolfden;
 
 public class Wolf extends Animals {
     private boolean hasPack;
     private Wolfpack pack;
     private ArrayList<Class<? extends ObjectActor>> preyList;
     private boolean isAlpha;
+    private Wolfden home;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
         super(world, location, isRandom, age, 30, 50, 5);
@@ -195,7 +197,15 @@ public class Wolf extends Animals {
 
     @Override
     protected void nightBehaviour(World world) {
-        // TODO Auto-generated method stub
+        
+        if(world.isNight()){ 
+            Location current = world.getLocation(this);
+            Location denLocation = world.getLocation(home);
+            if (current.equals(denLocation)) {
+                world.remove(this);
+            }
+        }
+        
         throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
     }
 }

@@ -17,13 +17,20 @@ public class Wolf extends Animals {
     private boolean hasPack;
     private Wolfpack pack;
     private ArrayList<Class<? extends ObjectActor>> preyList;
+    private boolean isAlpha;
     
-    public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
+    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
         super(world, location, isRandom, age, 30, 50, 5);
         this.hasPack = false;
+        this.pack = pack;
+        this.isAlpha = false;
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
+
+        if (forcePack) {
+            pack.addMember(this);
+        }
     }
     
     @Override
@@ -38,8 +45,6 @@ public class Wolf extends Animals {
     @Override
     public void act(World world) {
         super.act(world);
-
-
     }
 
     public boolean hasPack() {
@@ -83,7 +88,7 @@ public class Wolf extends Animals {
                 
                 Wolfpack newPack = otherWolf.pack;
                 if (newPack == null) {
-                    newPack = new Wolfpack();
+                    newPack = new Wolfpack(world);
                 }
                 if (otherWolf.hasPack() == false) {
                 newPack.addMember(this);
@@ -162,6 +167,10 @@ public class Wolf extends Animals {
         if (!steps.isEmpty()) {
             world.move(this, steps.get(rn.nextInt(steps.size())));
         }
+    }
+
+    public void setAlpha() {
+        this.isAlpha = true;
     }
 
     @Override

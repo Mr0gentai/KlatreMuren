@@ -60,7 +60,7 @@ public class Bear extends Animals {
                     // 10% chance to breed
 
                     if (rn.nextInt(100) < 10) { 
-                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-2 baby bears
                         animalBreed(world);
                         }
                     }

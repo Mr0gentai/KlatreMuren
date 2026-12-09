@@ -66,6 +66,10 @@ public abstract class Animals extends Organism {
         aging();
         energy--;
     }
+
+    protected void kill() {
+        
+    }
     
     public Location animalBreed(World world) {
 

@@ -15,6 +15,8 @@ public class Wolfpack {
         Wolfpacks.register(this);
     }
 
+    //aura
+
     public int getSize() {
         return members.size();
     }
@@ -43,5 +45,14 @@ public class Wolfpack {
 
     public Wolfden getDen() {
         return den;
+    }
+
+    public Wolf getAlpha() {
+        for (Wolf wolf : members) {
+            if (wolf.isAlpha()) {
+                return wolf;
+            }
+        }
+        return null;
     }
 }

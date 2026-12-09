@@ -13,7 +13,7 @@ public class RabbitHole extends ObjectActor implements NonBlocking, DynamicDispl
     //ArrayList<Object> inhabitants = new ArrayList<Object>();
 
     public RabbitHole(World world, Location location, Boolean isRandom){
-        super(world, location, isRandom);
+        super(world, location, isRandom, true);
     }
 
     @Override

@@ -29,6 +29,6 @@ public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayI
     }
 
     public void removeDen() {
-        world.delete(world.getLocation(this));
+        world.delete(this);
     }
 }

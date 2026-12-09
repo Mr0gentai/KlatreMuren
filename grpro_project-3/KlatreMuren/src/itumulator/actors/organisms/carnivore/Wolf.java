@@ -170,9 +170,12 @@ public class Wolf extends Animals {
             world.move(this, steps.get(rn.nextInt(steps.size())));
         }
     }
+    public boolean isAlpha() {
+        return isAlpha;
+    }
 
     public void setAlpha() {
-        this.isAlpha = true;
+        isAlpha = true;
     }
 
     @Override

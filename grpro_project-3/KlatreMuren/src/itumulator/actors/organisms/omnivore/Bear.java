@@ -91,14 +91,18 @@ public class Bear extends Animals {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
             if (preyList.contains(world.getTile(tile))) {
-                world.delete(world.getTile(tile));
-                //change for carcass later.
+                if (world.getTile(tile) instanceof Berry) {
+                    ((Berry) world.getTile(tile)).eatBerry();
+                } else {
+                    world.delete(world.getTile(tile));
+                    //change for carcass later.
+                }
                 this.energy = energy + 20; 
             }
         }
     }
 
-    public void hunt(World world) {
+    private void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
             if (preyList.contains(world.getTile(tile))) {

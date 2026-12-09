@@ -252,7 +252,7 @@ public class Rabbit extends Animals {
         if (availablespot == null) {
             return null;
         }
-        new Rabbit(world, availablespot, false, 0, energyConsumption);
+        new Rabbit(world, availablespot, false, 0, energyConsumption, weight);
         return availablespot;
     }
 

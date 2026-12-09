@@ -213,7 +213,7 @@ public class Wolf extends Animals {
         if (availablespot == null || !hasPack()) {
             return null;
         }
-        new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
+        new Wolf(world, availablespot, false, 0, energyConsumption, weight, true, pack);
         return availablespot;
     }
     @Override

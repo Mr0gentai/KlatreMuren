@@ -19,13 +19,13 @@ public abstract class Animals extends Organism {
 
     protected int energyConsumption = 10;
 
-    public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance) {
+    public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance, double weight) {
         super(world, location, isRandom, false, age);
         this.energy = energy;
         this.maxEnergy = maxEnergy;
         this.viewDistance = viewDistance;
         this.infected = false;
-        this.weight = 0;
+        this.weight = weight;
     }
 
     protected void moveRandomly(World world) {

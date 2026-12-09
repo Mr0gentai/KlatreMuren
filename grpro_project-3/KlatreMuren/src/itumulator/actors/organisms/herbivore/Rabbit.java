@@ -82,18 +82,6 @@ public class Rabbit extends Animals {
         }
     }
 
-    protected void eat(World world) {
-        Location current = world.getLocation(this);
-        Object grass = world.getNonBlocking(current);
-        if (grass instanceof Grass) {
-            world.delete(grass);
-            energy = energy + 5;
-            if (energy > maxEnergy) {
-                energy = maxEnergy;
-            }
-        }
-    }
-
     protected void dayBehaviour(World world) {
 
         // skal kun grave et hul hvis den ikke allerede ejer et hul.
@@ -118,7 +106,7 @@ public class Rabbit extends Animals {
                     energy = maxEnergy;
                 }
             } else {
-                moveTowardsGrass(world);
+                // moveTowardsGrass(world);
             }
             } else {
                 super.moveRandomly(world);
@@ -165,36 +153,7 @@ public class Rabbit extends Animals {
     }
 
     private void moveTowardsGrass(World world) {
-        Location current = world.getLocation(this);
-        Location target = null;
-        int nearestDistance = Integer.MAX_VALUE;
-        for (Location tile : world.getSurroundingTiles(current, viewDistance)) {
-            if (world.containsNonBlocking(tile) && world.getNonBlocking(tile) instanceof Grass) {
-                int distance = distance(tile, current);
-                if (distance < nearestDistance || (distance == nearestDistance && rn.nextBoolean())) {
-                    target = tile;
-                    nearestDistance = distance;
-                }
-            }
-        }
-
-        if (target == null) {
-            super.moveRandomly(world);
-            return;
-        }
-
-        List<Location> steps = new ArrayList<>();
-        for (Location tile : world.getEmptySurroundingTiles(current)) {
-            if (distance(tile, target) < distance(current, target)) {
-                steps.add(tile);
-            }
-        }
-
-        if (!steps.isEmpty()) {
-            world.move(this, steps.get(rn.nextInt(steps.size())));
-        } else {
-            super.moveRandomly(world);
-        }
+        super.moveTowards(world, Grass.class);
     }
 
     private void moveToHole(World world) {
@@ -240,13 +199,6 @@ public class Rabbit extends Animals {
 
         world.setTile(available.get(rn.nextInt(available.size())), this);
         inHole = false;
-    }
-
-
-    private int distance(Location first, Location second) {
-        return Math.max(
-                Math.abs(first.getX() - second.getX()),
-                Math.abs(first.getY() - second.getY()));
     }
 
     public void digsHole(World world) {

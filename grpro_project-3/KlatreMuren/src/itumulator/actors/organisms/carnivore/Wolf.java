@@ -71,6 +71,19 @@ public class Wolf extends Animals {
             }
         }
     }
+
+    // returnere true hvis der er pack member ulve nær
+    public boolean checkNeabymembers(World world) {
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object occupant = world.getTile(tile);
+            if (occupant instanceof Wolf) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // wolfes likes to stay near eachhother, uses this for their general behavior when far away
     public void moveTowardsPackemember(World world) {
         if (pack == null) {

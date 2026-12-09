@@ -80,6 +80,19 @@ public class Rabbit extends Animals {
                 break;
             }
         }
+        
+    }
+
+    protected void eat(World world) {
+        Location current = world.getLocation(this);
+        Object grass = world.getNonBlocking(current);
+        if (grass instanceof Grass) {
+            world.delete(grass);
+            energy = energy + 5;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+        }
     }
 
     protected void dayBehaviour(World world) {
@@ -176,6 +189,7 @@ public class Rabbit extends Animals {
             if (home == null) {
                 return;
             }
+
             Location current = world.getLocation(this);
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
@@ -189,11 +203,13 @@ public class Rabbit extends Animals {
         if (home == null || !inHole) {
             return;
         }
+
         Location holeLocation = world.getLocation(home);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(holeLocation));
         if (available.isEmpty()) {
             return;
         }
+
         world.setTile(available.get(rn.nextInt(available.size())), this);
         inHole = false;
     }

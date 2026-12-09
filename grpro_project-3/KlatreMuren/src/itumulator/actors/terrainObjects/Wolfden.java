@@ -4,24 +4,24 @@ import itumulator.world.World;
 import itumulator.world.Location;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
-import java.awt.Color;
 import itumulator.actors.ObjectActor;
-//import java.util.ArrayList;
+import itumulator.actors.organisms.carnivore.Wolfpack;
+import java.awt.Color;
 
 public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayInformationProvider {
-    //ArrayList<Object> inhabitants = new ArrayList<Object>();
+    Wolfpack ownerPack;
 
-    public Wolfden(World world, Location location, Boolean isRandom){
+    public Wolfden(World world, Location location, Boolean isRandom, Wolfpack ownerPack) {
         super(world, location, isRandom, true);
+        this.ownerPack = ownerPack;
     }
 
     @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.gray, "wolfden.png");
+        return new DisplayInformation(Color.blue, "hole");
     }
 
     public void addInhabitant(Object inhabitant) {
         // Add the inhabitant to the list of inhabitants
-        //inhabitants.add(inhabitant);
     }
 }

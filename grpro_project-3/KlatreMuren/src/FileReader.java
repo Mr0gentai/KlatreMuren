@@ -1,5 +1,6 @@
 import itumulator.executable.Program;
 import itumulator.actors.organisms.carnivore.Wolf;
+import itumulator.actors.organisms.carnivore.Wolfpack;
 import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.actors.terrainObjects.Grass;
@@ -45,7 +46,11 @@ public class FileReader {
 
                 amount = random.nextInt(min, max + 1);
             }
-        
+            
+             Wolfpack pack = null;
+            if (actor.equals("wolf")) {
+                pack = new Wolfpack(world);
+            }
 
             for(int i = 0; i < amount; i++) {
                 //Object worldObject;
@@ -59,11 +64,9 @@ public class FileReader {
                 } else if(actor.equals("bear")) {
                     new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else if (actor.equals("wolf")){
-                    new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
+                    new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15,21), true, pack);
                 } else if (actor.equals("berry")) {
                     new Berry(world, null, true);
-                } else if (actor.equals("wolfden")) {
-                    new Wolfden(world, null, true);
                 } 
                     //int x = random.nextInt(size);
                     //int y = random.nextInt(size);

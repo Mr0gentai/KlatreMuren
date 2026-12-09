@@ -18,7 +18,7 @@ public class RabbitHole extends ObjectActor implements NonBlocking, DynamicDispl
 
     @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.darkGray, "hole");
+        return new DisplayInformation(Color.darkGray, "hole-small");
     }
 
     public void addInhabitant(Object inhabitant) {

@@ -17,13 +17,21 @@ public class Wolf extends Animals {
     private boolean hasPack;
     private Wolfpack pack;
     private ArrayList<Class<? extends ObjectActor>> preyList;
+    private boolean isAlpha;
     
-    public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
+    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
         super(world, location, isRandom, age, 30, 50, 5);
         this.hasPack = false;
+        this.pack = pack;
+        this.isAlpha = false;
+        this.preyList = new ArrayList<>();
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
+
+        if (forcePack) {
+            pack.addMember(this);
+        }
     }
     
     @Override
@@ -38,8 +46,6 @@ public class Wolf extends Animals {
     @Override
     public void act(World world) {
         super.act(world);
-
-
     }
 
     public boolean hasPack() {
@@ -49,13 +55,10 @@ public class Wolf extends Animals {
     public void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
-            if (preyList.contains(world.getTile(tile))) {
-                Object prey = world.getTile(tile);
-                
-                if(!((Wolf)prey).isPackMember()) {
-                    world.move(this, tile);
-                    eat(world);
-                }
+            Object prey = world.getTile(tile);
+            if (!isPackMember((Wolf) prey) && prey != null) {
+                world.move(this, tile);
+                eat(world);
             }
         }
     }
@@ -63,19 +66,14 @@ public class Wolf extends Animals {
     public void eat(World world) {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
-            if (preyList.contains(world.getTile(tile))) {
-                Object prey = world.getTile(tile);
-                
-                if(!((Wolf)prey).isPackMember()) {
-                    world.delete(world.getTile(tile));
-                    //change for carcass later.
-                    this.energy = energy + 20; 
-            } else {
-                moveRandomly(world);
+            Object prey = world.getTile(tile);
+            if (prey != null && preyList.contains(prey.getClass())) {
+                world.delete(prey);
+                //change for carcass later.
+                this.energy = energy + 20; 
             }
         }
     }
-}
     
     public void formPack(World world, String packName) {
         if (hasPack) {
@@ -89,7 +87,7 @@ public class Wolf extends Animals {
                 
                 Wolfpack newPack = otherWolf.pack;
                 if (newPack == null) {
-                    newPack = new Wolfpack();
+                    newPack = new Wolfpack(world);
                 }
                 if (otherWolf.hasPack() == false) {
                 newPack.addMember(this);
@@ -110,12 +108,15 @@ public class Wolf extends Animals {
         }
     }
 
-    // returns true if the wolves are member of the same pack  
-    public boolean isPackMember() {
-        return pack != null;
+    public boolean isPackMember(Wolf otherWolf) {
+        return otherWolf != null
+                && pack != null
+                && pack == otherWolf.pack
+                && pack.getMembers().contains(this)
+                && pack.getMembers().contains(otherWolf);
     }
 
-    // returnere true hvis der er pack member ulve nær
+    // returnere true hvis der er pack member ulv nær
     public boolean checkNeabymembers(World world) {
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -129,7 +130,7 @@ public class Wolf extends Animals {
 
     // wolfes likes to stay near eachhother, uses this for their general behavior when far away
     public void moveTowardsPackemember(World world) {
-        if (isPackMember() == false) {
+        if (!hasPack()) {
             return;
         }
 
@@ -170,6 +171,19 @@ public class Wolf extends Animals {
         }
     }
 
+    public void setAlpha() {
+        this.isAlpha = true;
+    }
+
+    @Override
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null || !hasPack()) {
+            return null;
+        }
+        new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
+        return availablespot;
+    }
     @Override
     protected void dayBehaviour(World world) {
         

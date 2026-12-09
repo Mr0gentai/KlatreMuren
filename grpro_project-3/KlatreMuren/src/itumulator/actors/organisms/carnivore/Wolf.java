@@ -96,6 +96,7 @@ public class Wolf extends Animals {
                 otherWolf.pack = newPack;
                 this.hasPack = true;
                 otherWolf.hasPack = true;
+                this.isAlpha = true;
                 return;
             }
             else {
@@ -105,6 +106,15 @@ public class Wolf extends Animals {
                 return;
             }
             }
+        }
+    }
+    // if a pack consist of 1 member, that member will leave.
+    public void leavePack() {
+        if (hasPack && Wolfpack().getSize() == 1) {
+            pack.removeMember(this);
+            this.pack = null;
+            this.hasPack = false;
+            this.isAlpha = false;
         }
     }
 

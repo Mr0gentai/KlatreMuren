@@ -31,12 +31,21 @@ public Carcass(World world, int weight) {
 }
 
     public DisplayInformation getInformation() {
-       if (weight > 10) 
-        return new DisplayInformation(Color.red, "carcass");
+       if (weight > 10) {
+        if (infected) {
+            return new DisplayInformation((new Color(139, 69, 19)), "carcass-infected");
+        } else {
+            return new DisplayInformation(Color.red, "carcass");
+        }
+    }
        else {
+        if (infected) {
+            return new DisplayInformation((new Color(139, 69, 19)), "carcass-small-infected");
+        } else {  
         return new DisplayInformation(Color.red, "carcass-small");
        }
     }
+}
 
     @Override
     public void act(World world) {
@@ -68,6 +77,10 @@ public Carcass(World world, int weight) {
         if (bitesLeft > 0) {
             bitesLeft--;
         }
+    }
+
+    public void setInfected(boolean infected) {
+        this.infected = infected;
     }
 
     public boolean isInfected() {

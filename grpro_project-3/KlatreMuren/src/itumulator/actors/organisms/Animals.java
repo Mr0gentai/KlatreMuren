@@ -13,6 +13,7 @@ public abstract class Animals extends Organism {
     protected int energy;
     protected int maxEnergy;
     protected int viewDistance;
+    private boolean infected;
 
     protected int energyConsumption = 10;
 
@@ -83,6 +84,14 @@ public abstract class Animals extends Organism {
     
     protected void increaseEnergy(int amount) {
         energy = Math.min(energy + amount, maxEnergy);
+    }
+
+    public boolean isInfected() {
+        return infected;
+    }
+
+    public void setInfected(boolean infected) {
+        this.infected = infected;
     }
 
     protected void moveTowards(World world, Object object) {

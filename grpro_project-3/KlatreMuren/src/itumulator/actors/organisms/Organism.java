@@ -28,7 +28,7 @@ public abstract class Organism extends ObjectActor implements Actor, DynamicDisp
 
     public void die(World world) {
         if(world.getLocation(this) != null) {
-            world.remove(this);
+            world.delete(this);
         }
     }
     

@@ -6,7 +6,6 @@ import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
 import itumulator.actors.terrainObjects.Berry;
-import itumulator.actors.terrainObjects.Wolfden;
 import itumulator.world.World;
 //import itumulator.world.Location;
 

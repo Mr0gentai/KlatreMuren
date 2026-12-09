@@ -50,11 +50,12 @@ public class Wolf extends Animals {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
             if (preyList.contains(world.getTile(tile))) {
-                if() {
-                    
+                Object prey = world.getTile(tile);
+                
+                if(!((Wolf)prey).isPackMember()) {
+                    world.move(this, tile);
+                    eat(world);
                 }
-                world.move(this, tile);
-                eat(world);
             }
         }
     }
@@ -160,26 +161,6 @@ public class Wolf extends Animals {
 
         if (!steps.isEmpty()) {
             world.move(this, steps.get(rn.nextInt(steps.size())));
-        }
-    }
-
-    
-    @Override 
-    public void eat(World world) {
-        if (energy < maxEnergy*0.75) {
-            Location current = world.getLocation(this);
-            for (Location tile : world.getSurroundingTiles(current)) {
-                Object occupant = world.getTile(tile);
-                if (occupant instanceof Rabbit) {
-                    Rabbit rabbit = (Rabbit) occupant;
-                    world.delete(rabbit);
-                    energy += 20;
-                    if (energy > maxEnergy) {
-                        energy = maxEnergy;
-                    }
-                    return;
-                }
-            }
         }
     }
 

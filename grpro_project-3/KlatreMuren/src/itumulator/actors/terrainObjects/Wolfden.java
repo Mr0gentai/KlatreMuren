@@ -17,7 +17,7 @@ public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayI
 
     @Override
     public DisplayInformation getInformation() {
-        return new DisplayInformation(Color.gray, "wolfden.png");
+        return new DisplayInformation(Color.gray, "wolfden");
     }
 
     public void addInhabitant(Object inhabitant) {

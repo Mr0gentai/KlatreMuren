@@ -120,10 +120,8 @@ public abstract class Animals extends Organism {
             world.delete(world.getNonBlocking(location));
         }
 
-        int carcassWeight = (int) Math.round(weight);
         if (weight > 0) {
-            carcassWeight = Math.max(1, carcassWeight);
-            Carcass carcass = new Carcass(world, carcassWeight);
+            Carcass carcass = new Carcass(world, weight);
             carcass.setInfected(isInfected());
             world.setTile(location, carcass);
         }
@@ -167,7 +165,5 @@ public abstract class Animals extends Organism {
                 Math.abs(first.getX() - second.getX()),
                 Math.abs(first.getY() - second.getY()));
     }
-    
-
 
 }

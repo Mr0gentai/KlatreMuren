@@ -8,7 +8,7 @@ import java.util.Set;
 
 public abstract class ObjectActor {
     //superklasse for alle objekter, som deler fælles egenskaber.
-    World world;
+    protected World world;
 
     protected ObjectActor(World world, Location location, Boolean isRandom, boolean isNonBlocking) {
         this.world = world;

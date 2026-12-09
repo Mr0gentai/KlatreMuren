@@ -13,7 +13,11 @@ public class Wolfpack {
         this.members = new HashSet<>();
         this.world = world;
         Wolfpacks.register(this);
-}
+    }
+
+    public int getSize() {
+        return members.size();
+    }
 
     public Set<Wolf> getMembers() {
         return members;
@@ -24,11 +28,20 @@ public class Wolfpack {
             wolf.setAlpha();
             this.den = new Wolfden(world, world.getLocation(wolf), false, this);
         }
-     members.add(wolf);
+        members.add(wolf);
     }
-    
+
+    public void removeMember(Wolf wolf) {
+        members.remove(wolf);
+        if (members.size() == 0) {
+            if (den != null) {
+                den.remove();
+            }
+            den = null;
+        }
+    }
+
     public Wolfden getDen() {
         return den;
-
     }
 }

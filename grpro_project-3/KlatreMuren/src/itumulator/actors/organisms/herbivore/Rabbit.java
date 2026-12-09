@@ -157,6 +157,8 @@ public class Rabbit extends Animals {
         }
         else {
             moveRandomly(world);
+
+            digsHole(world);
         }
 
     }

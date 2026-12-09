@@ -3,9 +3,7 @@ package itumulator.actors.organisms;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.function.ObjIntConsumer;
 
-import itumulator.actors.terrainObjects.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 

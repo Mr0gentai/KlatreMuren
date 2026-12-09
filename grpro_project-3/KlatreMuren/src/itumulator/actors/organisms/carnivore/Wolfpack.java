@@ -37,7 +37,7 @@ public class Wolfpack {
         members.remove(wolf);
         if (members.size() == 0) {
             if (den != null) {
-                den.removeDen();
+                den.deleteTerrain(world);
             }
             den = null;
         }

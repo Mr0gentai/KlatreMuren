@@ -66,4 +66,12 @@ public abstract class ObjectActor {
             }
         }
     }
+
+    public void deleteTerrain(World world) {
+        //Fjerner ObjectActor fra verden
+        Location location = world.getLocation(this);
+        if (location != null) {
+            world.delete(this);
+        }
+    }
 }

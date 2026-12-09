@@ -54,6 +54,12 @@ public class Wolf extends Animals {
         if (hasPack) {
             return;
         }
+
+        joinPack();
+        if (hasPack) {
+            return;
+        }
+
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
             Object occupant = world.getTile(tile);
@@ -71,6 +77,26 @@ public class Wolf extends Animals {
                 this.hasPack = true;
                 otherWolf.hasPack = true;
                 return;
+            }
+        }
+    }
+
+    public void joinPack() {
+        if (hasPack) {
+            return;
+        }
+
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object occupant = world.getTile(tile);
+            if (occupant instanceof Wolf) {
+                Wolf otherWolf = (Wolf) occupant;
+                if (otherWolf.hasPack && otherWolf.pack != null) {
+                    otherWolf.pack.addMember(this);
+                    this.pack = otherWolf.pack;
+                    this.hasPack = true;
+                    return;
+                }
             }
         }
     }

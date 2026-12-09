@@ -212,7 +212,11 @@ public class Wolf extends Animals {
     protected void dayBehaviour(World world) {
         if(inDen)
             outOfDen();
-
+        if (energy < maxEnergy * 0.75){
+            hunt(world);
+        } else {
+            seakAlpha(world);
+        }
 
     }
 

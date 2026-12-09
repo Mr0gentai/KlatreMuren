@@ -34,7 +34,9 @@ public class Wolfpack {
     public void removeMember(Wolf wolf) {
         members.remove(wolf);
         if (members.size() == 0) {
-            den.remove();
+            if (den != null) {
+                den.remove();
+            }
             den = null;
         }
     }

@@ -114,6 +114,7 @@ public class Wolf extends Animals {
             this.pack = null;
             this.hasPack = false;
             this.isAlpha = false;
+            pack.getDen().removeDen();
         }
     }
 

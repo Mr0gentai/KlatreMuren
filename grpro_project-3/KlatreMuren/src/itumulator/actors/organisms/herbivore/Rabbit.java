@@ -27,6 +27,25 @@ public class Rabbit extends Animals {
 
     @Override
     public DisplayInformation getInformation() {
+        if (isInfected()) {
+            if (age > 1) {
+        if (sleeping == false) {
+            return new DisplayInformation(Color.gray, "rabbit-large-fungi"); }
+            else {
+                return new DisplayInformation(Color.gray, "rabbit-fungi-sleeping");
+            }
+        }
+        else {
+            if (sleeping == false) {
+            return new DisplayInformation(Color.gray, "rabbit-fungi-small");
+        }
+            else {
+                return new DisplayInformation(Color.gray, "rabbit-fungi-small-sleeping");
+            }
+        }
+    }
+        else {
+
         if (age > 1) {
         if (sleeping == false) {
             return new DisplayInformation(Color.gray, "rabbit-large"); }
@@ -41,6 +60,7 @@ public class Rabbit extends Animals {
                 return new DisplayInformation(Color.gray, "rabbit-small-sleeping");
             }
         }
+    }
     }
 
     /* alt der sker i tic i verden skal skrives 

@@ -34,15 +34,34 @@ public class Bear extends Animals {
     //breed
 
     public DisplayInformation getInformation() {
-        if (getAge() > 0) {
-            if (sleeping) {
-                return new DisplayInformation(Color.black, "bear-sleeping");
-            } else return new DisplayInformation(Color.black, "bear");
+        if (isInfected()) {
+            if (getAge() > 0) {
+                if (sleeping) {
+                    return new DisplayInformation(Color.gray, "bear-fungi-sleeping");
+                } else {
+                    return new DisplayInformation(Color.gray, "bear-fungi");
+                }
+            } else {
+                if (sleeping) {
+                    return new DisplayInformation(Color.gray, "bear-fungi-small-sleeping");
+                } else {
+                    return new DisplayInformation(Color.gray, "bear-fungi-small");
+                }
+            }
         } else {
-            if (sleeping) {
-                return new DisplayInformation(Color.black, "bear-small-sleeping");
-            } else return new DisplayInformation(Color.black, "bear-small");
-            
+            if (getAge() > 0) {
+                if (sleeping) {
+                    return new DisplayInformation(Color.black, "bear-sleeping");
+                } else {
+                    return new DisplayInformation(Color.black, "bear");
+                }
+            } else {
+                if (sleeping) {
+                    return new DisplayInformation(Color.black, "bear-small-sleeping");
+                } else {
+                    return new DisplayInformation(Color.black, "bear-small");
+                }
+            }
         }
     }
     // The bear's act method.

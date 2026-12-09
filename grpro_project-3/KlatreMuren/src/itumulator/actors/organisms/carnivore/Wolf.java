@@ -39,10 +39,18 @@ public class Wolf extends Animals {
     
     @Override
     public DisplayInformation getInformation() {
-        if (age > 0) {
-            return new DisplayInformation(Color.gray, "wolf-large");
+        if (isInfected()) {
+            if (age > 0) {
+                return new DisplayInformation(Color.gray, "wolf-fungi");
+            } else {
+                return new DisplayInformation(Color.gray, "wolf-fungi-small");
+            }
         } else {
-            return new DisplayInformation(Color.gray, "wolf-small");
+            if (age > 0) {
+                return new DisplayInformation(Color.gray, "wolf-large");
+            } else {
+                return new DisplayInformation(Color.gray, "wolf-small");
+            }
         }
     }
 

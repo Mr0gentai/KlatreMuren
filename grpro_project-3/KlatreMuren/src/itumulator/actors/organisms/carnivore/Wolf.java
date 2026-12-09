@@ -64,12 +64,18 @@ public class Wolf extends Animals {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
             if (preyList.contains(world.getTile(tile))) {
-                world.delete(world.getTile(tile));
-                //change for carcass later.
-                this.energy = energy + 20; 
+                Object prey = world.getTile(tile);
+                
+                if(!((Wolf)prey).isPackMember()) {
+                    world.delete(world.getTile(tile));
+                    //change for carcass later.
+                    this.energy = energy + 20; 
+            } else {
+                moveRandomly(world);
             }
         }
     }
+}
     
     public void formPack(World world, String packName) {
         if (hasPack) {

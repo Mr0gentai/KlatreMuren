@@ -1,6 +1,8 @@
 package itumulator.actors.organisms.carnivore;
 
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 
 import itumulator.world.Location;
 import itumulator.world.World;
@@ -10,13 +12,11 @@ import itumulator.actors.organisms.herbivore.Rabbit;
 
 public class Wolf extends Animals {
     private boolean hasPack;
-    private boolean isAlpha;
     private Wolfpack pack;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, age, 30, 50, 5);
         this.hasPack = false;
-        this.isAlpha = false;
     }
     
     @Override
@@ -75,18 +75,55 @@ public class Wolf extends Animals {
                 newPack.addMember(this);
                 this.pack = newPack;
                 this.hasPack = true;
+                return;
             }
             }
         }
     }
-
+    // wolfes likes to stay near eachhother, uses this for their general behavior when far away
     public void moveTowardsPackemember(World world) {
+        if (pack == null) {
+            return;
+        }
 
+        Location current = world.getLocation(this);
+        Location target = null;
+        int nearestDistance = Integer.MAX_VALUE;
+
+        for (Wolf member : pack.getMembers()) {
+            if (member == this) {
+                continue;
+            }
+
+            Location memberLocation = world.getLocation(member);
+            if (memberLocation == null) {
+                continue;
+            }
+
+            int memberDistance = distance(current, memberLocation);
+            if (memberDistance < nearestDistance) {
+                target = memberLocation;
+                nearestDistance = memberDistance;
+            }
+        }
+
+        if (target == null) {
+            return;
+        }
+
+        List<Location> steps = new ArrayList<>();
+        for (Location tile : world.getEmptySurroundingTiles(current)) {
+            if (distance(tile, target) < nearestDistance) {
+                steps.add(tile);
+            }
+        }
+
+        if (!steps.isEmpty()) {
+            world.move(this, steps.get(rn.nextInt(steps.size())));
+        }
     }
 
-    public void hunt() {
-
-    }
+    
     @Override 
     public void eat(World world) {
         if (energy < maxEnergy*0.75) {
@@ -105,18 +142,5 @@ public class Wolf extends Animals {
             }
         }
     }
-
-    @Override
-    protected void dayBehaviour(World world) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
-    }
-
-    @Override
-    protected void nightBehaviour(World world) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
-    }
-
 }
         

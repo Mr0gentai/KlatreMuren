@@ -50,6 +50,24 @@ public class Bear extends Animals {
     public void act(World world) {
         super.act(world);
 
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object neighbour = world.getTile(tile);
+            if (neighbour instanceof Bear) {
+                Bear otherBear = (Bear) neighbour;
+                if (otherBear.getAge() > 1) {
+
+                    // 10% chance to breed
+
+                    if (rn.nextInt(100) < 10) { 
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-2 baby bears
+                        animalBreed(world);
+                        }
+                    }
+                }
+                break;
+            }
+        }
     }
 
     @Override
@@ -73,14 +91,18 @@ public class Bear extends Animals {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
             if (preyList.contains(world.getTile(tile))) {
-                world.delete(world.getTile(tile));
-                //change for carcass later.
+                if (world.getTile(tile) instanceof Berry) {
+                    ((Berry) world.getTile(tile)).eatBerry();
+                } else {
+                    world.delete(world.getTile(tile));
+                    //change for carcass later.
+                }
                 this.energy = energy + 20; 
             }
         }
     }
 
-    public void hunt(World world) {
+    private void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
             if (preyList.contains(world.getTile(tile))) {

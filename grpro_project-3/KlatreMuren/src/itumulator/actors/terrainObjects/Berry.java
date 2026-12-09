@@ -38,6 +38,16 @@ public class Berry extends ObjectActor implements Actor, NonBlocking, DynamicDis
         }
     }
 
+    public boolean hasBerry() {
+        return hasBerry;
+    }
+
+    public void eatBerry() {
+        if (hasBerry) {
+            hasBerry = false;
+        }
+    }
+
     private void growBerries() {
         counter++; 
         if (counter >= 6) { // Regrow berries after 6 ticks

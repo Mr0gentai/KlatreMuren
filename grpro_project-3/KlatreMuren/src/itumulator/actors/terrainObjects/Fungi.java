@@ -1,5 +1,6 @@
 package itumulator.actors.terrainObjects;
 
+import itumulator.actors.Animals;
 import itumulator.actors.ObjectActor;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
@@ -20,6 +21,8 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
 
     public Fungi(World world, Location location, Boolean isRandom){
         super(world, location, isRandom, true);
+        this.spreadRate = 0.05; // Default spread rate
+        this.infectionRate = 0.05; // Default infection rate
         this.spreadRadius = 2; // Default spread radius
     }
 
@@ -33,7 +36,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
             spread(world);
         }
     }
-
+    // spreads fungi to surrounding tiles within the spread radius, replacing grass if present.
     public void spread(World world){
         Set<Location> surroundingTiles = world.getSurroundingTiles(world.getLocation(this), spreadRadius);
         Set<Location> availableTiles = new HashSet<>();
@@ -55,5 +58,21 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
             world.delete(terrain);
         }
         place(world, target, new Fungi(world, null, false));
+    }
+
+    // Chance to infect animals if on the same tile and carcasses next to fungis.
+    
+    public void infect(World world){
+        Location location = world.getLocation(this);
+        Set<Location> surroundingTiles = world.getSurroundingTiles(location, 1);
+        for (Location tile : surroundingTiles) {
+            Object actor = world.getTile(tile);
+            if (actor instanceof Animals) {
+                Animals animal = (Animals) actor;
+                if (new Random().nextDouble() < infectionRate) {
+                    animal.setInfected(true);
+                }
+            }
+        }
     }
 }

@@ -27,7 +27,6 @@ public class Wolf extends Animals {
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
-        this.sleeping = false;
         this.preyList = new ArrayList<>();
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);

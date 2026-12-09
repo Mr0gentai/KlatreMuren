@@ -15,7 +15,8 @@ import java.util.Set;
 import java.util.Random;
 
 public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
-    private double spreadRate = 0.05; // 5% chance to spread each tick
+    private double spreadRate;
+    private double infectionRate;
     private int spreadRadius;
 
 

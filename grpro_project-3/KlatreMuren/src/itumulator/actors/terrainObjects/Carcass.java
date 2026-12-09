@@ -49,6 +49,7 @@ public Carcass(World world, int weight) {
 
     @Override
     public void act(World world) {
+        setTimer++;
         if (setTimer % 10 == 0) {
             bitesLeft--;
         }

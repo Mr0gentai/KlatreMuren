@@ -32,16 +32,7 @@ public class Wolf extends Animals {
     public void act(World world) {
         super.act(world);
 
-        if (shouldDie()) {
-            die(world);
-            return;
-        }
 
-        if (world.isNight()) {
-            nightBehaviour(world);
-        } else {
-            dayBehaviour(world);
-        }
     }
 
     public boolean hasPack() {
@@ -145,7 +136,7 @@ public class Wolf extends Animals {
 
     @Override
     protected void dayBehaviour(World world) {
-        // TODO Auto-generated method stub
+        
         throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
     }
 

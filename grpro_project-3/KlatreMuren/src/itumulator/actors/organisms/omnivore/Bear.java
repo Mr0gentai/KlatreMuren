@@ -50,6 +50,24 @@ public class Bear extends Animals {
     public void act(World world) {
         super.act(world);
 
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object neighbour = world.getTile(tile);
+            if (neighbour instanceof Bear) {
+                Bear otherBear = (Bear) neighbour;
+                if (otherBear.getAge() > 1) {
+
+                    // 10% chance to breed
+
+                    if (rn.nextInt(100) < 10) { 
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
+                        animalBreed(world);
+                        }
+                    }
+                }
+                break;
+            }
+        }
     }
 
     @Override

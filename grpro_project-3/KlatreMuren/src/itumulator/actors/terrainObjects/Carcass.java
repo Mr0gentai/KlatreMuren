@@ -1,0 +1,77 @@
+package itumulator.actors.terrainObjects;
+
+import itumulator.actors.ObjectActor;
+import itumulator.world.NonBlocking;
+import itumulator.world.World;
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
+import itumulator.simulator.Actor;
+
+import java.awt.Color;
+
+public class Carcass extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
+
+int weight;
+int bitesLeft;
+boolean infected;
+int setTimer;
+
+public Carcass(World world, int weight) {
+    super(world, null, false, true);
+    this.weight = weight;
+    this.infected = false;
+    if (weight <= 0) {
+        this.bitesLeft = 0;
+    } else if (weight < 10) {
+        this.bitesLeft = 1;
+    } else {
+        this.bitesLeft = weight / 10;
+    }
+    this.setTimer = 0;
+}
+
+    public DisplayInformation getInformation() {
+       if (weight > 10) 
+        return new DisplayInformation(Color.red, "carcass");
+       else {
+        return new DisplayInformation(Color.red, "carcass-small");
+       }
+    }
+
+    @Override
+    public void act(World world) {
+        if (setTimer % 10 == 0) {
+            bitesLeft--;
+            }
+
+
+        if (bitesLeft <= 0) {
+            world.delete(this);
+        
+        setTimer++;
+        }
+    }
+
+    public Carcass createCarcass(World world, int weight) {
+        return new Carcass(world, weight);
+    }
+
+    public void removeCarcass() {
+        world.delete(this);
+    }
+
+    public int getBitesLeft() {
+        return bitesLeft;
+    }
+
+    public void Takebite() {
+        if (bitesLeft > 0) {
+            bitesLeft--;
+        }
+    }
+
+    public boolean isInfected() {
+        return infected;
+    }
+
+}

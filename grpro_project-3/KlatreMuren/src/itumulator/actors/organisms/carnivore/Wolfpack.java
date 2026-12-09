@@ -15,16 +15,20 @@ public class Wolfpack {
         Wolfpacks.register(this);
 }
 
-public Set<Wolf> getMembers() {
-    return members;
-}
-
-public void addMember(Wolf wolf) {
-    if (getMembers().size() == 0) {
-        wolf.setAlpha();
-        this.den = new Wolfden(world, world.getLocation(wolf), false, this);
+    public Set<Wolf> getMembers() {
+        return members;
     }
-    members.add(wolf);
-}
 
+    public void addMember(Wolf wolf) {
+        if (getMembers().size() == 0) {
+            wolf.setAlpha();
+            this.den = new Wolfden(world, world.getLocation(wolf), false, this);
+        }
+     members.add(wolf);
+    }
+    
+    public Wolfden getDen() {
+        return den;
+
+    }
 }

@@ -78,6 +78,7 @@ public abstract class Animals extends Organism {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
                 return availablespot;
             }
+            energy = energy - energyConsumption; 
         }
         return null;
     }
@@ -94,7 +95,7 @@ public abstract class Animals extends Organism {
         this.infected = infected;
     }
 
-    protected void moveTowards(World world, Object object) {
+    protected void moveTowards(World world, Location location) {
         Location current = world.getLocation(this);
         Location target = null;
         int nearestDistance = Integer.MAX_VALUE;

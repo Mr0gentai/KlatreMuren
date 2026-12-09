@@ -13,6 +13,7 @@ public class Rabbit extends Animals {
     private RabbitHole home;
     private boolean inHole;
     private boolean sleeping;
+    private double weight;
     
     public Rabbit(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, age, energy, 50, 3);
@@ -20,6 +21,7 @@ public class Rabbit extends Animals {
         this.sleeping = false;
         this.viewDistance = 2;
         this.maxEnergy = maxEnergy - age; // Assuming a default energy level
+        this.weight = 0.1+4*(1 - Math.pow(Math.E, -0.6*age));
     }
         /* hvis kanin er ældre end 1 år sætte
         den til stor kanin samt checker om den sover

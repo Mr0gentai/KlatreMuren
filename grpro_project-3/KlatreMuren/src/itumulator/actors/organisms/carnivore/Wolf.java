@@ -12,13 +12,11 @@ import itumulator.actors.organisms.herbivore.Rabbit;
 
 public class Wolf extends Animals {
     private boolean hasPack;
-    private boolean isAlpha;
     private Wolfpack pack;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, age, 30, 50, 5);
         this.hasPack = false;
-        this.isAlpha = false;
     }
     
     @Override

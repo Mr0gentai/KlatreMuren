@@ -77,6 +77,14 @@ public class Wolf extends Animals {
         }
     }
     
+    private void seakAlpha(World world){
+        if (hasPack() && !isAlpha ){
+            if(distance(world.getLocation(pack.getAlpha()), world.getLocation(this)) > 5){
+                moveTowards(world, world.getLocation(pack.getAlpha()));
+            }
+        }
+    }
+
     public void formPack(World world, String packName) {
         if (hasPack) {
             return;
@@ -201,13 +209,15 @@ public class Wolf extends Animals {
     }
     @Override
     protected void dayBehaviour(World world) {
-        
-        throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
+        if (energy < maxEnergy * 0.75){
+            hunt(world);
+        } else {
+            seakAlpha(world);
+        }
     }
 
     @Override
     protected void nightBehaviour(World world) {
-        
         if(world.isNight()){ 
             Location current = world.getLocation(this);
             Location denLocation = world.getLocation(home);
@@ -215,8 +225,6 @@ public class Wolf extends Animals {
                 world.remove(this);
             }
         }
-        
-        throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
     }
 }
         

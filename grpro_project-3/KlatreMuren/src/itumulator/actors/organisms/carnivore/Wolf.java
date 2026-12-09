@@ -20,6 +20,7 @@ public class Wolf extends Animals {
     private ArrayList<Class<? extends ObjectActor>> preyList;
     private boolean isAlpha;
     private Wolfden home;
+    private boolean inDen;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
         super(world, location, isRandom, age, 30, 50, 5);
@@ -201,22 +202,42 @@ public class Wolf extends Animals {
     }
     @Override
     protected void dayBehaviour(World world) {
+        if(inDen)
+            outOfDen();
+
         
-        throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
     }
 
     @Override
     protected void nightBehaviour(World world) {
-        
         if(world.isNight()){ 
-            Location current = world.getLocation(this);
-            Location denLocation = world.getLocation(home);
-            if (current.equals(denLocation)) {
-                world.remove(this);
-            }
+            inDen();
         }
-        
-        throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
+    }
+
+    private void inDen() {
+        if(home == null) {
+            return;
+        }
+        Location current = world.getLocation(this);
+        Location holeLocation = world.getLocation(home);
+        if (current.equals(holeLocation)) {
+            world.remove(this);
+            inDen = true;
+        }
+    }
+    private void outOfDen() {
+    if (home == null || !inDen) {
+            return;
+        }
+        Location denLocation = world.getLocation(home);
+        List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(denLocation));
+        if (available.isEmpty()) {
+            return;
+        }
+
+        world.setTile(available.get(rn.nextInt(available.size())), this);
+        inDen = false;
     }
 }
         

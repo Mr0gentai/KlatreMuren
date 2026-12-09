@@ -24,6 +24,7 @@ public class Wolf extends Animals {
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
+        this.preyList = new ArrayList<>();
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
@@ -54,22 +55,26 @@ public class Wolf extends Animals {
     public void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
-            if (preyList.contains(world.getTile(tile))) {
-                Object prey = world.getTile(tile);
-                
-                if(!((Wolf)prey).isPackMember()) {
-                    world.move(this, tile);
-                    eat(world);
-                }
+            Object prey = world.getTile(tile);
+            if (prey == null || !preyList.contains(prey.getClass())) {
+                continue;
             }
+
+            if (prey instanceof Wolf && isPackMember((Wolf) prey)) {
+                continue;
+            }
+
+            world.move(this, tile);
+            eat(world);
         }
     }
 
     public void eat(World world) {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
-            if (preyList.contains(world.getTile(tile))) {
-                world.delete(world.getTile(tile));
+            Object prey = world.getTile(tile);
+            if (prey != null && preyList.contains(prey.getClass())) {
+                world.delete(prey);
                 //change for carcass later.
                 this.energy = energy + 20; 
             }
@@ -182,7 +187,7 @@ public class Wolf extends Animals {
         if (availablespot == null || !hasPack()) {
             return null;
         }
-        new Wolf(world, availablespot, false, 0, energyConsumption);
+        new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
         return availablespot;
     }
     @Override

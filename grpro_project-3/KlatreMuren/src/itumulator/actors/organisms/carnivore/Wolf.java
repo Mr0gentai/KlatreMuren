@@ -8,25 +8,20 @@ import itumulator.world.World;
 import java.util.*;
 import itumulator.executable.*;
 import itumulator.actors.organisms.Animals;
+import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
 import itumulator.simulator.Actor;
-import itumulator.world.World;
 
 public class Wolf extends Animals {
-    private int old;
-    private int viewDistance;
-    private int maxEnergy;
     private boolean hasPack;
     private boolean isAlpha;
     private Wolfpack pack;
-    private Random rn = new Random();
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, energy, 30, 6);
-        this.old = 12;
+        super(world, location, isRandom, age, 30, 30, 100);
         this.viewDistance = 3;
-        this.maxEnergy = 50 - age;
+        this.maxEnergy = 100 - age;
         this.hasPack = false;
         this.isAlpha = false;
     }
@@ -42,22 +37,18 @@ public class Wolf extends Animals {
 
     @Override
     public void act(World world) {
+        super.act(world);
 
-        energy -= 1; // Decrease energy each tick
-        if (world.getCurrentTime() == 0) {
-            aging();
+        if (shouldDie()) {
+            die(world);
+            return;
         }
 
-        if (energy <= 0) {
-            super.die(world);
+        if (world.isNight()) {
+            nightBehaviour(world);
+        } else {
+            dayBehaviour(world);
         }
-
-        if (age > old) {
-            for (int i = 0; i < rn.nextInt(age - old) + 1; i++) {
-                super.die(world);
-            }
-        }
-
     }
 
     public boolean hasPack() {
@@ -90,10 +81,6 @@ public class Wolf extends Animals {
         }
     }
 
-    public void joinPack() {
-
-    }
-
     public void moveTowardsPackemember(World world) {
 
     }
@@ -103,12 +90,33 @@ public class Wolf extends Animals {
     }
     @Override 
     public void eat(World world) {
-        if (world.getSurroundingTiles().contains(Organism.class instanceof Rabbit)) {
-            energy += 10;
-            if (energy > maxEnergy) { 
-                energy = maxEnergy;
+        if (energy < maxEnergy*0.75) {
+            Location current = world.getLocation(this);
+            for (Location tile : world.getSurroundingTiles(current)) {
+                Object occupant = world.getTile(tile);
+                if (occupant instanceof Rabbit) {
+                    Rabbit rabbit = (Rabbit) occupant;
+                    world.delete(rabbit);
+                    energy += 20;
+                    if (energy > maxEnergy) {
+                        energy = maxEnergy;
+                    }
+                    return;
+                }
             }
         }
+    }
+
+    @Override
+    protected void dayBehaviour(World world) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
+    }
+
+    @Override
+    protected void nightBehaviour(World world) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
     }
 
 }

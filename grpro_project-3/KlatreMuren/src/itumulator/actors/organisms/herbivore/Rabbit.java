@@ -100,7 +100,7 @@ public class Rabbit extends Animals {
             awake();
             if (energy > 10) {
             if (standingOnGrass(world) == true) {
-                eatGrass(world);
+                eat(world);
                 energy = energy + 5;
                 if (energy > maxEnergy) {
                     energy = maxEnergy;
@@ -117,7 +117,7 @@ public class Rabbit extends Animals {
             awake();
             if (energy > 10) {
             if (standingOnGrass(world) == true) {
-                eatGrass(world);
+                eat(world);
                 energy = energy + 5;
                 if (energy > maxEnergy) {
                     energy = maxEnergy;
@@ -215,20 +215,9 @@ public class Rabbit extends Animals {
         if (availablespot == null) {
             return null;
         }
-
         Animals babyAnimal = new Rabbit(world, availablespot, false, 0, energyConsumption);
         world.setTile(availablespot, babyAnimal);
         return availablespot;
-    }
-    
-    
-    void eatGrass(World world) {
-        energy = energy + 8;
-        Location current = world.getLocation(this);
-        Object grass = world.getNonBlocking(current);
-        if (grass instanceof Grass) {
-            world.delete(grass);
-        }
     }
 
     // call funktions for hole 

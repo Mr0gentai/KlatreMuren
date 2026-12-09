@@ -142,5 +142,17 @@ public class Wolf extends Animals {
             }
         }
     }
+
+    @Override
+    protected void dayBehaviour(World world) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'dayBehaviour'");
+    }
+
+    @Override
+    protected void nightBehaviour(World world) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'nightBehaviour'");
+    }
 }
         

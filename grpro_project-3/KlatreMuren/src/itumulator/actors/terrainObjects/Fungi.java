@@ -39,7 +39,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
         }
         infect(world);
     }
-    
+
     public void spread(World world){
         Set<Location> surroundingTiles = world.getSurroundingTiles(world.getLocation(this), spreadRadius);
         Set<Location> availableTiles = new HashSet<>();

@@ -80,10 +80,12 @@ public class FileReader {
                     new Berry(world, null, true);
                 } else if (actor.equals("carcass")) {
                     new Carcass(world, 1+40*(1 - Math.pow(Math.E, -0.6*random.nextInt(1,11))));
+                } else if (actor.equals("carcass fungi")) {
+                    new Carcass(world, 1+40*(1 - Math.pow(Math.E, -0.6*random.nextInt(1,11)))).setInfected(true);;
                 }
-            }
         }
         scanner.close();
         p.show();
+    }
     }
 }

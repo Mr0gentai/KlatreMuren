@@ -175,6 +175,7 @@ public class Bear extends Animals {
         if (berry instanceof Berry && ((Berry) berry).hasBerry()) {
             ((Berry) berry).eatBerry();
             increaseEnergy(10);
+            return;
         }
 
         for (Location tile : world.getSurroundingTiles(current)) {
@@ -182,6 +183,7 @@ public class Bear extends Animals {
             if (nonBlocking instanceof Berry && ((Berry) nonBlocking).hasBerry()) {
                 ((Berry) nonBlocking).eatBerry();
                 increaseEnergy(10);
+                return;
             }
 
             Object blocking = world.getTile(tile);
@@ -189,6 +191,7 @@ public class Bear extends Animals {
                     && preyList.contains(blocking.getClass())) {
                 world.delete(blocking);
                 increaseEnergy(10);
+                return;
             }
         }
     }

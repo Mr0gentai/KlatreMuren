@@ -47,7 +47,7 @@ public class Wolf extends Animals {
             }
         } else {
             if (age > 0) {
-                return new DisplayInformation(Color.gray, "wolf-large");
+                return new DisplayInformation(Color.gray, "wolf");
             } else {
                 return new DisplayInformation(Color.gray, "wolf-small");
             }

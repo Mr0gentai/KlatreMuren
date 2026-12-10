@@ -190,7 +190,12 @@ public class Rabbit extends Animals {
     }
 
     private void moveTowardsGrass(World world) {
-        super.moveTowards(world, Grass.class);
+        Grass grass = findClosest(world, Grass.class);
+        if (grass != null) {
+            moveTowards(world, world.getLocation(grass));
+        } else {
+            super.moveRandomly(world);
+        }
     }
 
     private void moveToHole(World world) {

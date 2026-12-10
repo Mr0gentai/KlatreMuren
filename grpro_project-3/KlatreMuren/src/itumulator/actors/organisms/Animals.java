@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
 
+import itumulator.actors.ObjectActor;
 import itumulator.actors.terrainObjects.Carcass;
 import itumulator.world.Location;
 import itumulator.world.World;
@@ -16,6 +17,7 @@ public abstract class Animals extends Organism {
     protected int viewDistance;
     private boolean infected;
     protected double weight;
+    protected ArrayList<Class<? extends ObjectActor>> preyList = new ArrayList<>();
 
     protected int energyConsumption = 10;
 
@@ -84,14 +86,13 @@ public abstract class Animals extends Organism {
         world.delete(this);
         if(location == null) {
             return;
-        } else { 
-            if (world.containsNonBlocking(location)) {
-                world.delete(world.getNonBlocking(location));
-            }
-            if (weight > 0) {
-                Carcass carcass = new Carcass(world, weight);
-                carcass.setInfected(isInfected());
-                world.setTile(location, carcass);
+        }
+
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object prey = world.getTile(tile);
+            if (prey != null && prey != this && preyList.contains(prey.getClass())&& prey instanceof Animals) {
+                ((Animals) prey).die(world);
+                return; // return makes it so it only goes for 1 kill.
             }
         }
     }
@@ -127,11 +128,24 @@ public abstract class Animals extends Organism {
         return weight;
     }
 
+    // Animal removes itself from the world and spawns a corpse with its weight
     @Override
     public void die(World world) {
-        kill(world);
+        Location location = world.getLocation(this);
+
+        world.delete(this);
+        if(location == null) {
+            return;
+        } else {
+            if (world.containsNonBlocking(location)) {
+                world.delete(world.getNonBlocking(location));
+            }
+            if (weight > 0) {
+                Carcass carcass = new Carcass(world, weight);
+                world.setTile(location, carcass);
+            }
+        }
     }
-    
 
     protected void moveTowards(World world, Location location) {
         Location current = world.getLocation(this);

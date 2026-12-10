@@ -8,7 +8,6 @@ import java.util.Set;
 import itumulator.world.Location;
 import itumulator.world.World;
 import itumulator.executable.*;
-import itumulator.actors.ObjectActor;
 import itumulator.actors.organisms.Animals;
 import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.omnivore.Bear;
@@ -17,7 +16,6 @@ import itumulator.actors.terrainObjects.Wolfden;
 public class Wolf extends Animals {
     private boolean hasPack;
     private Wolfpack pack;
-    private ArrayList<Class<? extends ObjectActor>> preyList;
     private boolean isAlpha;
     private Wolfden home;
     private boolean inDen;
@@ -28,7 +26,6 @@ public class Wolf extends Animals {
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
-        this.preyList = new ArrayList<>();
         this.hasBred = false;
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
@@ -93,9 +90,9 @@ public class Wolf extends Animals {
         for (Location tile : surroundingTiles) {
             Object prey = world.getTile(tile);
             if (prey != null && preyList.contains(prey.getClass())) {
-                world.delete(prey);
-                //change for carcass later.
+                kill(world);
                 this.energy = energy + 20; 
+                return;
             }
         }
     }

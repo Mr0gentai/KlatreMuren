@@ -2,7 +2,6 @@ package itumulator.actors.organisms.omnivore;
 
 import java.awt.Color;
 import java.util.Set;
-import java.util.ArrayList;
 import java.util.Random;
 
 import itumulator.actors.ObjectActor;
@@ -18,7 +17,6 @@ public class Bear extends Animals {
     private boolean sleeping;
     private Location territoryCenter;
     private int territoryRadius = 5; 
-    private ArrayList<Class<? extends ObjectActor>> preyList;
     private boolean matingSeason;
 
     public Bear(World world, Location location, Boolean isRandom, int age, int energy) {
@@ -26,7 +24,6 @@ public class Bear extends Animals {
         this.energy = energy;
         this.sleeping = false;
         this.territoryCenter = world.getLocation(this);
-        this.preyList = new ArrayList<>();
         this.weight = 20 + 280 * (1 - Math.pow(Math.E, -0.6 * age));
         this.matingSeason = false;
         preyList.add(Berry.class);
@@ -189,7 +186,7 @@ public class Bear extends Animals {
             Object blocking = world.getTile(tile);
             if (blocking != null && blocking != this
                     && preyList.contains(blocking.getClass())) {
-                world.delete(blocking);
+                kill(world);
                 increaseEnergy(10);
                 return;
             }

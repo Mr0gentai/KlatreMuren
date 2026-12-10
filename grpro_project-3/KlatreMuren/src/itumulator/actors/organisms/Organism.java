@@ -25,13 +25,9 @@ public abstract class Organism extends ObjectActor implements Actor, DynamicDisp
     protected boolean shouldDie() {
         return false;
     }
-    // thing can die, if animal leave a carcass with the approiate weight.
+
     public void die(World world) {
-        if(world.getLocation(this) != null) {
             world.delete(this);
-            
-            
-        }
     }
     
     protected boolean isOnMap(World world) {

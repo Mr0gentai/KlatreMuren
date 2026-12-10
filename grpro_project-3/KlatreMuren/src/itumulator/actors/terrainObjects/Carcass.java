@@ -70,11 +70,11 @@ public Carcass(World world, double weight) {
         }
     }
 
-    public Carcass createCarcass(World world, int weight) {
+    public Carcass createCarcass(World world, double weight) {
         return new Carcass(world, weight);
     }
 
-    public Carcass createCarcassFungi(World world, int weight) {
+    public Carcass createCarcassFungi(World world, double weight) {
         Carcass carcass = new Carcass(world, weight);
         carcass.setInfected(true);
         return carcass;

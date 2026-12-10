@@ -53,7 +53,7 @@ public class FileReader {
 
             for(int i = 0; i < amount; i++) {
                 //Object worldObject;
-
+ //world, availablespot, false, 0, energyConsumption, weight, true, pack
                 if(actor.equals("rabbit")) {
                     new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {

@@ -19,12 +19,13 @@ public class Bear extends Animals {
     private int territoryRadius = 5; 
     private ArrayList<Class<? extends ObjectActor>> preyList;
 
-    public Bear(World world, Location location, Boolean isRandom, int age, int energy, double weight) {
-        super(world, location, isRandom, age, energy, 60, 4, 20 + 280 * (1 - Math.pow(Math.E, -0.6 * age)));
+    public Bear(World world, Location location, Boolean isRandom, int age, int energy) {
+        super(world, location, isRandom, age, energy, 60, 4);
         this.energy = energy;
         this.sleeping = false;
         this.territoryCenter = world.getLocation(this);
         this.preyList = new ArrayList<>();
+        this.weight = 20 + 280 * (1 - Math.pow(Math.E, -0.6 * age));
         preyList.add(Berry.class);
         preyList.add(Wolf.class);
         preyList.add(Rabbit.class);
@@ -193,7 +194,7 @@ public class Bear extends Animals {
         if (availablespot == null) {
             return null;
         }
-        new Bear(world, availablespot, false, 0, energyConsumption, weight);
+        new Bear(world, availablespot, false, 0, energyConsumption);
         return availablespot;
     }
 }

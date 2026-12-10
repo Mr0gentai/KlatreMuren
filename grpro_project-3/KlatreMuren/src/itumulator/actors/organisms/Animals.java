@@ -19,13 +19,12 @@ public abstract class Animals extends Organism {
 
     protected int energyConsumption = 10;
 
-    public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance, double weight) {
+    public Animals(World world, Location location, Boolean isRandom,int age, int energy, int maxEnergy, int viewDistance) {
         super(world, location, isRandom, false, age);
         this.energy = energy;
         this.maxEnergy = maxEnergy;
         this.viewDistance = viewDistance;
         this.infected = false;
-        this.weight = weight;
     }
 
     protected void moveRandomly(World world) {
@@ -76,13 +75,17 @@ public abstract class Animals extends Organism {
         Location location = world.getLocation(this);
         if (location == null) {
             return;
-        } 
+        }
+
+        world.delete(this);
         if (world.containsNonBlocking(location)) {
             world.delete(world.getNonBlocking(location));
         }
 
         if (weight > 0) {
-            world.setTile(location, new Carcass(world, weight));
+            Carcass carcass = new Carcass(world, weight);
+            carcass.setInfected(isInfected());
+            world.setTile(location, carcass);
         }
     }
     
@@ -120,10 +123,8 @@ public abstract class Animals extends Organism {
 
     @Override
     public void die(World world) {
-        weight = this.getWeight();
-        world.delete(this);
         kill(world);
-        }
+    }
     
 
     protected void moveTowards(World world, Location location) {

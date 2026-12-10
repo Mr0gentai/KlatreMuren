@@ -165,4 +165,22 @@ public abstract class Animals extends Organism {
                 Math.abs(first.getY() - second.getY()));
     }
 
+    //Finds the closest given object. Takes all objects.
+    protected <FoodSource> FoodSource findClosest(World world, Class<FoodSource> type) {
+        Location current = world.getLocation(this);
+        FoodSource best = null;
+        int bestDist = Integer.MAX_VALUE;
+        for(Location tile : world.getSurroundingTiles(current, viewDistance)) {
+            for(Object o : new Object[] {
+                world.getTile(tile), world.getNonBlocking(tile)
+            }) {
+                if(type.isInstance(o) && distance(current, tile) < bestDist) {
+                   best = type.cast(o);
+                   bestDist = distance(current, tile);
+                }
+            }
+        }
+    
+        return best;
+    }
 }

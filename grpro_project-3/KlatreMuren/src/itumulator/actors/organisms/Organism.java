@@ -22,7 +22,7 @@ public abstract class Organism extends ObjectActor implements Actor, DynamicDisp
         return age;
     }
 
-    protected boolean shouldDie() {
+    protected boolean shouldDie(World world) {
         return false;
     }
 

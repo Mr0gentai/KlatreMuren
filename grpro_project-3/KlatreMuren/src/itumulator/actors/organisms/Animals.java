@@ -51,7 +51,7 @@ public abstract class Animals extends Organism {
             ageingAndEnergyConsumption();
         }
 
-        if (shouldDie()) {
+        if (shouldDie(world)) {
             die(world);
             return;
         }
@@ -70,12 +70,16 @@ public abstract class Animals extends Organism {
     protected abstract void nightBehaviour(World world);
 
     @Override
-    protected boolean shouldDie() {
-        boolean shouldDie;
-        if(energy <= 0 || rn.nextInt(1, 101) >= 99 - age && world.getCurrentTime()==0){
-            shouldDie = true;
-        } else shouldDie = false;
-        return shouldDie;
+    protected boolean shouldDie(World world) {
+        if (energy <= 0) {
+            return true;
+        }
+
+        if (world.getCurrentTime() != 0) {
+            return false;
+        }
+
+        return rn.nextInt(1, 101) >= 99 - age;
     }
 
     protected void ageingAndEnergyConsumption() {

@@ -191,12 +191,15 @@ public class Rabbit extends Animals {
         }
     }
     
-    private void inHole(World world) {
+    private void inHole(World world) {  
+            Location current = null;
             if (home == null) {
                 return;
             }
 
-            Location current = world.getLocation(this);
+            if(isOnMap(world)){
+               current = world.getLocation(this);  
+            }
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {
                 world.remove(this);

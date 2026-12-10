@@ -59,6 +59,8 @@ public class Wolf extends Animals {
     public void act(World world) {
         super.act(world);
 
+        energy = energy - 2;
+
         if (!world.contains(this)) {
             return;
         }

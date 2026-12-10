@@ -109,7 +109,7 @@ public class Rabbit extends Animals {
 
         if (world.isDay()) {
             awake();
-            if (energy < maxEnergy*0.75) {
+            if (energy < maxEnergy*0.9) {
                 if (standingOnGrass(world) == true) {
                     eat(world);
                     energy = energy + 5;

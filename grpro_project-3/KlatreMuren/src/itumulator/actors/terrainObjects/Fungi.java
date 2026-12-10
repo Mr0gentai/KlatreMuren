@@ -14,18 +14,16 @@ import java.util.Set;
 import java.util.Random;
 
 public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
-    private double spreadRate;
     private double infectionRate;
-    private int spreadRadius;
     private int expirationTimer;
+    private int sporeRadius;
 
 
     public Fungi(World world, Location location, Boolean isRandom, int expirationTimer){
         super(world, location, isRandom, true);
-        this.spreadRate = 0.02; // Default spread rate
-        this.infectionRate = 0.1; // Default infection rate
-        this.spreadRadius = 2; // Default spread radius
+        this.infectionRate = 0.1; // Default infection rate every tick
         this.expirationTimer = expirationTimer;
+        this.sporeRadius = 3;
     }
 
     @Override
@@ -34,10 +32,6 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
     }
 
     public void act(World world){
-        Random random = new Random();
-        if (world.isDay() && random.nextDouble() < spreadRate) {
-            spread(world);
-        }
         infect(world);
 
         if (expirationTimer == 0) {
@@ -46,33 +40,9 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
         expirationTimer--;
     }
 
-    public void spread(World world){
-        Set<Location> surroundingTiles = world.getSurroundingTiles(world.getLocation(this), spreadRadius);
-        Set<Location> availableTiles = new HashSet<>();
-        for (Location tile : surroundingTiles) {
-            Object terrain = world.getNonBlocking(tile);
-            if (terrain == null || terrain instanceof Grass) {
-                availableTiles.add(tile);
-            }
-        }
-
-        if (availableTiles.isEmpty()) {
-            return;
-        }
-
-        Location[] tiles = availableTiles.toArray(new Location[0]);
-        Location target = tiles[new Random().nextInt(tiles.length)];
-        Object terrain = world.getNonBlocking(target);
-        if (terrain instanceof Grass) {
-            world.delete(terrain);
-        }
-
-        place(world, target, new Fungi(world, null, false, 20));
-    }
-
     public void infect(World world){
         Location location = world.getLocation(this);
-        Set<Location> affectedTiles = new HashSet<>(world.getSurroundingTiles(location, 2));
+        Set<Location> affectedTiles = new HashSet<>(world.getSurroundingTiles(location, sporeRadius));
         affectedTiles.add(location);
         Random random = new Random();
 

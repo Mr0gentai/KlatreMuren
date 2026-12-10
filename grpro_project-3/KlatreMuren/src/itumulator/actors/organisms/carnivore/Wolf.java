@@ -22,8 +22,8 @@ public class Wolf extends Animals {
     private Wolfden home;
     private boolean inDen;
     
-    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
-        super(world, location, isRandom, age, 30, 50, 5);
+    public Wolf(World world, Location location, Boolean isRandom, int age, int energy, double weight, boolean forcePack, Wolfpack pack) {
+        super(world, location, isRandom, age, 30, 50, 5, 1+40*(1 - Math.pow(Math.E, -0.6*age)));
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
@@ -213,7 +213,7 @@ public class Wolf extends Animals {
         if (availablespot == null || !hasPack()) {
             return null;
         }
-        new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
+        new Wolf(world, availablespot, false, 0, energyConsumption, weight, true, pack);
         return availablespot;
     }
     @Override

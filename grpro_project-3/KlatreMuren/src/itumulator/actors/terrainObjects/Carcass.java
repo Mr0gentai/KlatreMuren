@@ -11,12 +11,12 @@ import java.awt.Color;
 
 public class Carcass extends ObjectActor implements Actor, NonBlocking, DynamicDisplayInformationProvider {
 
-int weight;
+double weight;
 int bitesLeft;
 boolean infected;
 int setTimer;
 
-public Carcass(World world, int weight) {
+public Carcass(World world, double weight) {
     super(world, null, false, true);
     this.weight = weight;
     this.infected = false;
@@ -25,7 +25,8 @@ public Carcass(World world, int weight) {
     } else if (weight < 10) {
         this.bitesLeft = 1;
     } else {
-        this.bitesLeft = weight / 10;
+        int carcassWeight = (int) Math.round(weight);
+        this.bitesLeft = carcassWeight / 10;
     }
     this.setTimer = 0;
 }
@@ -49,15 +50,13 @@ public Carcass(World world, int weight) {
 
     @Override
     public void act(World world) {
+        setTimer++;
         if (setTimer % 10 == 0) {
             bitesLeft--;
-            }
-
+        }
 
         if (bitesLeft <= 0) {
             world.delete(this);
-        
-        setTimer++;
         }
     }
 

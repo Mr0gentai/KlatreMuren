@@ -23,7 +23,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
     public Fungi(World world, Location location, Boolean isRandom){
         super(world, location, isRandom, true);
         this.spreadRate = 0.05; // Default spread rate
-        this.infectionRate = 0.05; // Default infection rate
+        this.infectionRate = 0.1; // Default infection rate
         this.spreadRadius = 2; // Default spread radius
     }
 

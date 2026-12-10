@@ -14,8 +14,8 @@ public class Rabbit extends Animals {
     private boolean inHole;
     private boolean sleeping;
     
-    public Rabbit(World world, Location location, Boolean isRandom, int age, int energy) {
-        super(world, location, isRandom, age, energy, 50, 3);
+    public Rabbit(World world, Location location, Boolean isRandom, int age, int energy, double weight) {
+        super(world, location, isRandom, age, energy, 50, 3, 0.1+4*(1 - Math.pow(Math.E, -0.6*age)));
         this.inHole = false;
         this.sleeping = false;
         this.viewDistance = 2;
@@ -252,7 +252,7 @@ public class Rabbit extends Animals {
         if (availablespot == null) {
             return null;
         }
-        new Rabbit(world, availablespot, false, 0, energyConsumption);
+        new Rabbit(world, availablespot, false, 0, energyConsumption, weight);
         return availablespot;
     }
 

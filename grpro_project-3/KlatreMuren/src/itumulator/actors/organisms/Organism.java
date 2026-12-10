@@ -35,6 +35,6 @@ public abstract class Organism extends ObjectActor implements Actor, DynamicDisp
     }
     
     protected boolean isOnMap(World world) {
-        return world.getLocation(this) != null;
+        return world.contains(this) && world.isOnTile(world);
     }
 }

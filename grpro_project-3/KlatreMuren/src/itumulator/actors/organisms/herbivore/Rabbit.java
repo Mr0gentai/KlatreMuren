@@ -126,20 +126,13 @@ public class Rabbit extends Animals {
             if (neighbour instanceof Rabbit) {
                 Rabbit otherRabbit = (Rabbit) neighbour;
                 if (otherRabbit.getAge() > 1) {
-
-                    // 10% chance to breed
-
                     if (rn.nextInt(100) < 10) { 
-                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
                         animalBreed(world);
                         }
                     }
                 }
                 break;
             }
-        }
-
-
     }
 
     protected void nightBehaviour(World world) {

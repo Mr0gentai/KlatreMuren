@@ -74,6 +74,7 @@ public abstract class Animals extends Organism {
     protected void ageingAndEnergyConsumption() {
         aging();
         energy--;
+        maxEnergy -= 2;
     }
 
     // Animals will hunt to secure food

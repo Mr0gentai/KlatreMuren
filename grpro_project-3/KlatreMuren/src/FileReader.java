@@ -47,12 +47,14 @@ public class FileReader {
                 int max = Integer.parseInt(interval[1]);
 
                 amount = random.nextInt(min, max + 1);
-
+                
+                if(actor.equals("bear")) {   
                 String[] coordinateSet = scanner.next().split(",");
                 int dx = Integer.parseInt(coordinateSet[0]);
                 int dy = Integer.parseInt(coordinateSet[1]);
                 
                 bearSpawnPoint = new Location(dx, dy);
+                }
                 
             }
             
@@ -84,8 +86,8 @@ public class FileReader {
                     new Carcass(world, 1+40*(1 - Math.pow(Math.E, -0.6*random.nextInt(1,11)))).setInfected(true);;
                 }
         }
+    }
         scanner.close();
         p.show();
-    }
     }
 }

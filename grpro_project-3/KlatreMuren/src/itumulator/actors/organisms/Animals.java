@@ -71,8 +71,19 @@ public abstract class Animals extends Organism {
         energy--;
     }
 
-    protected void kill() {
-        
+    // Animals will hunt to secure food
+    protected void kill(World world) { 
+        Location location = world.getLocation(this);
+        if (location == null) {
+            return;
+        } 
+        if (world.containsNonBlocking(location)) {
+            world.delete(world.getNonBlocking(location));
+        }
+
+        if (weight > 0) {
+            world.setTile(location, new Carcass(world, weight));
+        }
     }
     
     public Location animalBreed(World world) {
@@ -109,23 +120,11 @@ public abstract class Animals extends Organism {
 
     @Override
     public void die(World world) {
-        Location location = world.getLocation(this);
-        if (location == null) {
-            return;
-        }
-
+        weight = this.getWeight();
         world.delete(this);
-
-        if (world.containsNonBlocking(location)) {
-            world.delete(world.getNonBlocking(location));
+        kill(world);
         }
-
-        if (weight > 0) {
-            Carcass carcass = new Carcass(world, weight);
-            carcass.setInfected(isInfected());
-            world.setTile(location, carcass);
-        }
-    }
+    
 
     protected void moveTowards(World world, Location location) {
         Location current = world.getLocation(this);

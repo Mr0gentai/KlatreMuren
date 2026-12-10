@@ -98,6 +98,7 @@ public class Bear extends Animals {
         
         //Morning or no?
         if(matingSeason) {
+            morningWoodBehaviour();
         } else {
             if (energy < maxEnergy*0.75) {
                 hunt(world);
@@ -143,6 +144,27 @@ public class Bear extends Animals {
         if (world.getCurrentTime() == 0 && random.nextInt(1,10+1) == 10) {
             matingSeason = true;
         }
+    }
+
+    private void morningWoodBehaviour() {
+        int viewSave = viewDistance;
+        Bear bear = null;
+        for(int i= 0; i < world.getSize(); i++) {
+            viewDistance = viewDistance + i;
+            bear = findClosest(world, Bear.class);
+            if(bear != null) {
+                break;
+            }
+        }
+        for(Location tile : world.getSurroundingTiles()) {
+            if(world.getTile(tile) instanceof Bear) {
+                animalBreed(world);
+                viewDistance = viewSave;
+                return;
+            }
+        }
+        moveTowards(world, world.getLocation(bear));
+        viewDistance = viewSave;
     }
 
     @Override

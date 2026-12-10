@@ -255,6 +255,8 @@ public class Wolf extends Animals {
         if (current.equals(holeLocation)) {
             world.remove(this);
             inDen = true;
+        } else {
+            moveTowards(world, holeLocation);
         }
     }
     private void outOfDen() {

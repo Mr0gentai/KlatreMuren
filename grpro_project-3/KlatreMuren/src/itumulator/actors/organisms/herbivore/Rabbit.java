@@ -88,7 +88,12 @@ public class Rabbit extends Animals {
 
         // skal kun grave et hul hvis den ikke allerede ejer et hul.
         if (world.isDay() && home == null) {
-            digsHole(world);
+            RabbitHole potentialHole = findClosest(world, RabbitHole.class);
+            if(potentialHole != null) {
+                home = potentialHole;
+            } else {
+                digsHole(world);
+            }
         }
 
         if (inHole) {

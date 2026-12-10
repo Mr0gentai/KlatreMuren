@@ -152,26 +152,14 @@ public abstract class Animals extends Organism {
 
     protected void moveTowards(World world, Location location) {
         Location current = world.getLocation(this);
-        Location target = null;
-        int nearestDistance = Integer.MAX_VALUE;
-        for (Location tile : world.getSurroundingTiles(current, viewDistance)) {
-            if (world.containsNonBlocking(tile) && world.getNonBlocking(tile) instanceof Object) {
-                int distance = distance(tile, current);
-                if (distance < nearestDistance || (distance == nearestDistance && rn.nextBoolean())) {
-                    target = tile;
-                    nearestDistance = distance;
-                }
-            }
-        }
-
-        if (target == null) {
+        if (location == null || current == null) {
             moveRandomly(world);
             return;
         }
 
         List<Location> steps = new ArrayList<>();
         for (Location tile : world.getEmptySurroundingTiles(current)) {
-            if (distance(tile, target) < distance(current, target)) {
+            if (distance(tile, location) < distance(current, location)) {
                 steps.add(tile);
             }
         }

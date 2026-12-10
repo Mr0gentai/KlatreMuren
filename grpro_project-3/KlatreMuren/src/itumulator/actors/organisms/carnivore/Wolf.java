@@ -22,7 +22,7 @@ public class Wolf extends Animals {
     private boolean hasBred;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
-        super(world, location, isRandom, age, 30, 50, 5);
+        super(world, location, isRandom, age, energy, 50, 5);
         this.hasPack = false;
         this.pack = pack;
         this.isAlpha = false;
@@ -34,6 +34,7 @@ public class Wolf extends Animals {
 
         if (forcePack) {
             pack.addMember(this);
+            this.hasPack = true;
         }
     }
     
@@ -58,6 +59,10 @@ public class Wolf extends Animals {
     public void act(World world) {
         super.act(world);
 
+        if (!world.contains(this)) {
+            return;
+        }
+
         if(this.hasPack() && home == null) {
             setHome();
         }
@@ -71,6 +76,18 @@ public class Wolf extends Animals {
         if(pack == null) {
            return false; 
         } else return true;
+    }
+
+    void setPack(Wolfpack pack) {
+        this.pack = pack;
+        this.hasPack = pack != null;
+        if (pack == null) {
+            this.isAlpha = false;
+        }
+    }
+
+    void clearAlpha() {
+        this.isAlpha = false;
     }
     
 
@@ -92,24 +109,31 @@ public class Wolf extends Animals {
         Set<Location> surroundingTiles = world.getSurroundingTiles();
         for (Location tile : surroundingTiles) {
             Object prey = world.getTile(tile);
+            if (prey instanceof Wolf && isPackMember((Wolf) prey)) {
+                continue;
+            }
             if (prey != null && preyList.contains(prey.getClass())) {
                 kill(world);
-                this.energy = energy + 20; 
+                increaseEnergy(20);
                 return;
             }
         }
     }
     
     private void seakAlpha(World world){
-        if (hasPack() && !isAlpha && isOnMap(world) && pack.getAlpha().isOnMap(world)){
-            if(distance(world.getLocation(pack.getAlpha()), world.getLocation(this)) > 5){
-                moveTowards(world, world.getLocation(pack.getAlpha()));
+        if (hasPack() && !isAlpha && isOnMap(world)) {
+            Wolf alpha = pack.getAlpha();
+            if (alpha != null && alpha.isOnMap(world)) {
+                Location alphaLocation = world.getLocation(alpha);
+                if (distance(alphaLocation, world.getLocation(this)) > 5) {
+                    moveTowards(world, alphaLocation);
+                }
             }
         }
     }
 
     public void formPack(World world, String packName) {
-        if (hasPack) {
+        if (hasPack()) {
             return;
         }
         Location current = world.getLocation(this);
@@ -122,21 +146,11 @@ public class Wolf extends Animals {
                 if (newPack == null) {
                     newPack = new Wolfpack(world);
                 }
-                if (otherWolf.hasPack() == false) {
                 newPack.addMember(this);
-                newPack.addMember(otherWolf);
-                this.pack = newPack;
-                otherWolf.pack = newPack;
-                this.hasPack = true;
-                otherWolf.hasPack = true;
+                if (!otherWolf.hasPack()) {
+                    newPack.addMember(otherWolf);
+                }
                 return;
-            }
-            else {
-                newPack.addMember(this);
-                this.pack = newPack;
-                this.hasPack = true;
-                return;
-            }
             }
         }
     }
@@ -144,10 +158,6 @@ public class Wolf extends Animals {
     public void leavePack() {
         if (hasPack && pack.getSize() == 1) {
             pack.removeMember(this);
-            this.pack = null;
-            this.hasPack = false;
-            this.isAlpha = false;
-            pack.getDen().deleteTerrain(world);
         }
     }
 
@@ -228,6 +238,7 @@ public class Wolf extends Animals {
             return null;
         } else {
             new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
+            hasBred = true;
             return availablespot;
         }
     }
@@ -247,7 +258,7 @@ public class Wolf extends Animals {
     protected void nightBehaviour(World world) {
         inDen();
         
-        if(inDen && home.getResiding() > 1 && hasBred == false) {
+        if (inDen && isAlpha && home != null && home.getResiding() > 1 && hasBred == false) {
             animalBreed(world);
         }
     }

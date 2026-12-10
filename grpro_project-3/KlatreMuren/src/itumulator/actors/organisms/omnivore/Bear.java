@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.util.Set;
 import java.util.Random;
 
-import itumulator.actors.ObjectActor;
 import itumulator.actors.organisms.Animals;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;

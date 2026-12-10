@@ -28,24 +28,34 @@ public class Wolfpack {
 
     public void addMember(Wolf wolf) {
         if (getMembers().size() == 0) {
-
             wolf.setAlpha();
             Location wolfLocation = world.getLocation(wolf);
-
-            if (world.containsNonBlocking(world.getLocation(wolf))) {
-
-                world.remove(wolf);
-                world.delete(world.getTile(wolfLocation));
-                world.setTile(wolfLocation, wolf);
+            if (wolfLocation == null) {
+                wolf.setPack(this);
+                members.add(wolf);
+                return;
+            }
+            if (world.containsNonBlocking(wolfLocation)) {
+                world.delete(world.getNonBlocking(wolfLocation));
             }
 
             this.den = new Wolfden(world, wolfLocation, false, this);
         }
+        wolf.setPack(this);
         members.add(wolf);
     }
 
     public void removeMember(Wolf wolf) {
+        boolean removingAlpha = wolf.isAlpha();
         members.remove(wolf);
+        wolf.setPack(null);
+        if (removingAlpha) {
+            Wolf newAlpha = getAlpha();
+            if (newAlpha == null && !members.isEmpty()) {
+                newAlpha = members.iterator().next();
+                newAlpha.setAlpha();
+            }
+        }
         if (members.size() == 0) {
             if (den != null) {
                 den.deleteTerrain(world);

@@ -149,7 +149,7 @@ public class Canvas extends JPanel {
                 
                 /** draw each of the images with the appropriate background using isomorphic helpers */
                 for (Future<BufferedImage> future : queue) {
-                    Image img = createImage(size, size);
+                    Image img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
                     graphics = img.getGraphics();
                     graphics.drawImage(isoBackgroundImage, 0,IsomorphicCoordinateFactory.Instance().getDisplaySize()/2, null);
                     graphics.setColor(new Color(150, 210, 131));
@@ -176,7 +176,7 @@ public class Canvas extends JPanel {
         } else {
             /** For the non isomorphic view we simply use the colors to paint each square */
             try { 
-                Image img = createImage(size, size);
+                Image img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
                 this.queue.add(img);
                 graphics = img.getGraphics();
 

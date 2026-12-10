@@ -113,7 +113,11 @@ public abstract class Animals extends Organism {
     // Animal removes itself from the world and spawns a corpse with its weight
     @Override
     public void die(World world) {
-        Location location = world.getLocation(this);
+        Location location = null;
+
+        if (isOnMap(world)) {
+            location = world.getLocation(this);
+        }
 
         world.delete(this);
         if(location == null) {

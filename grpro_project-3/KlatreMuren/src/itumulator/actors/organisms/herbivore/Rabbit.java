@@ -104,7 +104,7 @@ public class Rabbit extends Animals {
         }
 
         if (inHole == false) {
-            energy = energy - 3;
+            energy = energy - 1;
         }
 
         if (world.isDay()) {

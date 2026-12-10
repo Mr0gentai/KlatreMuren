@@ -78,7 +78,10 @@ public class Wolf extends Animals {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
             Object prey = world.getTile(tile);
-            if (!isPackMember((Wolf) prey) && prey != null) {
+            if (prey instanceof Wolf && isPackMember((Wolf) prey)) {
+                continue;
+            }
+            if (prey != null && preyList.contains(prey.getClass())) {
                 moveTowards(world, tile);
                 eat(world);
             }

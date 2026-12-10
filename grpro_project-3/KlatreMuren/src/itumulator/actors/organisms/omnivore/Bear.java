@@ -174,21 +174,21 @@ public class Bear extends Animals {
         Object berry = world.getNonBlocking(current);
         if (berry instanceof Berry && ((Berry) berry).hasBerry()) {
             ((Berry) berry).eatBerry();
-            increaseEnergy(20);
+            increaseEnergy(10);
         }
 
         for (Location tile : world.getSurroundingTiles(current)) {
             Object nonBlocking = world.getNonBlocking(tile);
             if (nonBlocking instanceof Berry && ((Berry) nonBlocking).hasBerry()) {
                 ((Berry) nonBlocking).eatBerry();
-                increaseEnergy(20);
+                increaseEnergy(10);
             }
 
             Object blocking = world.getTile(tile);
             if (blocking != null && blocking != this
                     && preyList.contains(blocking.getClass())) {
                 world.delete(blocking);
-                increaseEnergy(20);
+                increaseEnergy(10);
             }
         }
     }

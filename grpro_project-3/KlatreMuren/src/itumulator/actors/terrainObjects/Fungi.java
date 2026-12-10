@@ -34,7 +34,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
     public void act(World world){
         infect(world);
 
-        if (expirationTimer == 0) {
+        if (expirationTimer <= 0) {
             world.delete(this);
         }
         expirationTimer--;

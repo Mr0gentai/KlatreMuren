@@ -38,6 +38,12 @@ public abstract class Animals extends Organism {
         @Override
         public void act(World world) {
 
+        if(!world.contains(this)) {
+            return;
+        
+        }
+        
+
         if(world.getCurrentTime() == 0) {
             ageingAndEnergyConsumption();
         }
@@ -73,19 +79,19 @@ public abstract class Animals extends Organism {
     // Animals will hunt to secure food
     protected void kill(World world) { 
         Location location = world.getLocation(this);
-        if (location == null) {
-            return;
-        }
-
+        
         world.delete(this);
-        if (world.containsNonBlocking(location)) {
-            world.delete(world.getNonBlocking(location));
-        }
-
-        if (weight > 0) {
-            Carcass carcass = new Carcass(world, weight);
-            carcass.setInfected(isInfected());
-            world.setTile(location, carcass);
+        if(location == null) {
+            return;
+        } else { 
+            if (world.containsNonBlocking(location)) {
+                world.delete(world.getNonBlocking(location));
+            }
+            if (weight > 0) {
+                Carcass carcass = new Carcass(world, weight);
+                carcass.setInfected(isInfected());
+                world.setTile(location, carcass);
+            }
         }
     }
     
@@ -97,9 +103,9 @@ public abstract class Animals extends Organism {
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));
             if (!emptyTiles.isEmpty()) {
                 Location availablespot = emptyTiles.get(rn.nextInt(emptyTiles.size()));
+                energy = energy - energyConsumption; 
                 return availablespot;
             }
-            energy = energy - energyConsumption; 
         }
         return null;
     }

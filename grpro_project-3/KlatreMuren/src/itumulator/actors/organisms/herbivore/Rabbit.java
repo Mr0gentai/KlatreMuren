@@ -70,38 +70,6 @@ public class Rabbit extends Animals {
     @Override
     public void act(World world) {
         super.act(world);
-
-        if (inHole == false) {
-            energy = energy - 1;
-        }
-
-        if (inHole) {
-            if (world.isNight()) {
-                return;
-            }
-            outofHole(world);
-        }
-
-        // kanin parrer hvis de står ved siden af hinanden og der er et tomt felt.
-        Location current = world.getLocation(this);
-        for (Location tile : world.getSurroundingTiles(current)) {
-            Object neighbour = world.getTile(tile);
-            if (neighbour instanceof Rabbit) {
-                Rabbit otherRabbit = (Rabbit) neighbour;
-                if (otherRabbit.getAge() > 1) {
-
-                    // 10% chance to breed
-
-                    if (rn.nextInt(100) < 10) { 
-                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
-                        animalBreed(world);
-                        }
-                    }
-                }
-                break;
-            }
-        }
-        
     }
 
     protected void eat(World world) {
@@ -123,44 +91,51 @@ public class Rabbit extends Animals {
             digsHole(world);
         }
 
-        if (world.isDay()) {
-            energy = energy + 25;
-            if (energy > maxEnergy) {
-                energy = maxEnergy;
+        if (inHole) {
+            if (world.isNight()) {
+                return;
             }
+            outofHole(world);
+        }
+
+        if (inHole == false) {
+            energy = energy - 3;
         }
 
         if (world.isDay()) {
             awake();
-            if (energy > 10) {
-            if (standingOnGrass(world) == true) {
-                eat(world);
-                energy = energy + 5;
-                if (energy > maxEnergy) {
-                    energy = maxEnergy;
+            if (energy < maxEnergy*0.75) {
+                if (standingOnGrass(world) == true) {
+                    eat(world);
+                    energy = energy + 5;
+                    if (energy > maxEnergy) {
+                        energy = maxEnergy;
+                    }
+                } else {
+                    moveTowardsGrass(world);
                 }
             } else {
-                // moveTowardsGrass(world);
-            }
-            } else {
                 super.moveRandomly(world);
+            
             }
         }
 
-        if (world.isDay()) {
-            awake();
-            if (energy > 10) {
-            if (standingOnGrass(world) == true) {
-                eat(world);
-                energy = energy + 5;
-                if (energy > maxEnergy) {
-                    energy = maxEnergy;
+        Location current = world.getLocation(this);
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object neighbour = world.getTile(tile);
+            if (neighbour instanceof Rabbit) {
+                Rabbit otherRabbit = (Rabbit) neighbour;
+                if (otherRabbit.getAge() > 1) {
+
+                    // 10% chance to breed
+
+                    if (rn.nextInt(100) < 10) { 
+                        for (int i = 0; i < rn.nextInt(3) + 1; i++) { // 1-3 baby rabbits
+                        animalBreed(world);
+                        }
+                    }
                 }
-            } else {
-                moveTowardsGrass(world);
-            }
-            } else {
-                super.moveRandomly(world);
+                break;
             }
         }
 
@@ -168,6 +143,10 @@ public class Rabbit extends Animals {
     }
 
     protected void nightBehaviour(World world) {
+        if(inHole) {
+            return;
+        }
+
         if (world.isNight() && inHole == false) {
             inHole(world);
         }
@@ -181,7 +160,6 @@ public class Rabbit extends Animals {
 
             digsHole(world);
         }
-
     }
 
     // her starter funcktions kald

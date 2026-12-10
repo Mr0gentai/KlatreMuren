@@ -3,6 +3,7 @@ package itumulator.actors.organisms.omnivore;
 import java.awt.Color;
 import java.util.Set;
 import java.util.ArrayList;
+import java.util.Random;
 
 import itumulator.actors.ObjectActor;
 import itumulator.actors.organisms.Animals;
@@ -18,6 +19,7 @@ public class Bear extends Animals {
     private Location territoryCenter;
     private int territoryRadius = 5; 
     private ArrayList<Class<? extends ObjectActor>> preyList;
+    private boolean matingSeason;
 
     public Bear(World world, Location location, Boolean isRandom, int age, int energy) {
         super(world, location, isRandom, age, energy, 60, 4);
@@ -26,6 +28,7 @@ public class Bear extends Animals {
         this.territoryCenter = world.getLocation(this);
         this.preyList = new ArrayList<>();
         this.weight = 20 + 280 * (1 - Math.pow(Math.E, -0.6 * age));
+        this.matingSeason = false;
         preyList.add(Berry.class);
         preyList.add(Wolf.class);
         preyList.add(Rabbit.class);
@@ -92,9 +95,24 @@ public class Bear extends Animals {
     @Override
     protected void dayBehaviour(World world) {
         sleeping = false;
+        
+        //Morning or no?
+        if(matingSeason) {
+        } else {
+            if (energy < maxEnergy*0.75) {
+                hunt(world);
+            } else if(inTerritory(world)) {
+                moveRandomly(world);
+            } else moveTowards(world, territoryCenter);
+        }
+        
+        
         if (energy < maxEnergy*0.75) {
             hunt(world);
-        }
+        } else if(inTerritory(world)) {
+            moveRandomly(world);
+        } else moveTowards(world, territoryCenter);
+
     }
 
     @Override
@@ -103,6 +121,27 @@ public class Bear extends Animals {
             sleeping = true;
         } else {
             moveTowards(world, territoryCenter);
+        }
+    }
+
+    @Override 
+    public Location animalBreed(World world) {
+        Location availablespot = super.animalBreed(world);
+        if (availablespot == null) {
+            return null;
+        }
+        new Bear(world, availablespot, false, 0, energyConsumption);
+        return availablespot;
+    }
+
+    public boolean isMatingSeason() {
+        return matingSeason;
+    }
+
+    public void matingChance() {
+        Random random = new Random();
+        if (world.getCurrentTime() == 0 && random.nextInt(1,10+1) == 10) {
+            matingSeason = true;
         }
     }
 
@@ -186,16 +225,6 @@ public class Bear extends Animals {
             }
         }
         return false;
-    }
-
-    @Override 
-    public Location animalBreed(World world) {
-        Location availablespot = super.animalBreed(world);
-        if (availablespot == null) {
-            return null;
-        }
-        new Bear(world, availablespot, false, 0, energyConsumption);
-        return availablespot;
     }
 }
 

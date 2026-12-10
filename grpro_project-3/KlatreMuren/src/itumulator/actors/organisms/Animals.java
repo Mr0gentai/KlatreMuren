@@ -92,7 +92,6 @@ public abstract class Animals extends Organism {
     public Location animalBreed(World world) {
 
         if (age > 1 && energy > energyConsumption) {
-            energy = energy - energyConsumption; 
 
             Location current = world.getLocation(this);
             List<Location> emptyTiles = new ArrayList<>(world.getEmptySurroundingTiles(current));

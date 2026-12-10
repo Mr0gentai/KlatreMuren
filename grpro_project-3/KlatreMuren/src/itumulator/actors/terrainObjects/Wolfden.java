@@ -10,6 +10,7 @@ import java.awt.Color;
 
 public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayInformationProvider {
     Wolfpack ownerPack;
+    int residing;
 
     protected World world;
 
@@ -17,6 +18,7 @@ public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayI
         super(world, location, isRandom, true);
         this.ownerPack = ownerPack;
         this.world = world;
+        this.residing = 0;
     }
 
     @Override
@@ -28,8 +30,13 @@ public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayI
         // Add the inhabitant to the list of inhabitants
     }
 
-    public void getLocation() {
-        
+    public int getResiding() {
+        return residing;
     }
 
+    public void addAndRemoveResiding(boolean add) {
+        if (add == true) {
+            residing++;
+        } else residing--;
+    }
 }

@@ -65,11 +65,12 @@ public class Wolf extends Animals {
 
     }
 
- 
-
-    public boolean hasPack() {
-        return hasPack;
+    private boolean hasPack() {
+        if(pack == null) {
+           return false; 
+        } else return true;
     }
+    
 
     public void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
@@ -154,7 +155,7 @@ public class Wolf extends Animals {
     }
 
     // returnere true hvis der er pack member ulv nær
-    public boolean checkNeabymembers(World world) {
+    public boolean checkNearbymembers(World world) {
         Location current = world.getLocation(this);
         for (Location tile : world.getSurroundingTiles(current)) {
             Object occupant = world.getTile(tile);
@@ -166,7 +167,7 @@ public class Wolf extends Animals {
     }
 
     // wolfes likes to stay near eachhother, uses this for their general behavior when far away
-    public void moveTowardsPackemember(World world) {
+    public void moveTowardsPackmember(World world) {
         if (!hasPack()) {
             return;
         }
@@ -220,9 +221,10 @@ public class Wolf extends Animals {
         Location availablespot = super.animalBreed(world);
         if (availablespot == null || !hasPack()) {
             return null;
+        } else {
+            new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
+            return availablespot;
         }
-        new Wolf(world, availablespot, false, 0, energyConsumption, true, pack);
-        return availablespot;
     }
     @Override
     protected void dayBehaviour(World world) {
@@ -238,8 +240,10 @@ public class Wolf extends Animals {
 
     @Override
     protected void nightBehaviour(World world) {
-        if(world.isNight()){ 
-            inDen();
+        inDen();
+        
+        if(inDen && home.getResiding() > 1) {
+            animalBreed(world);
         }
     }
 
@@ -256,10 +260,12 @@ public class Wolf extends Animals {
         if (current.equals(holeLocation)) {
             world.remove(this);
             inDen = true;
+            home.addAndRemoveResiding(true);
         } else {
             moveTowards(world, holeLocation);
         }
     }
+
     private void outOfDen() {
     if (home == null || !inDen) {
             return;
@@ -269,9 +275,9 @@ public class Wolf extends Animals {
         if (available.isEmpty()) {
             return;
         }
-
         world.setTile(available.get(rn.nextInt(available.size())), this);
         inDen = false;
+        home.addAndRemoveResiding(false);
     }
 }
         

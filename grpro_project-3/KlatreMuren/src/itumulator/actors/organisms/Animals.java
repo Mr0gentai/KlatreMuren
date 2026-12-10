@@ -33,8 +33,9 @@ public abstract class Animals extends Organism {
         Location current = world.getLocation(this);
         List<Location> available = new ArrayList<>(world.getEmptySurroundingTiles(current));
         available.add(current);
-
+            if (isOnMap(world) == true) {
             world.move(this, available.get(this.rn.nextInt(available.size())));
+            }
         }
     
         @Override
@@ -137,7 +138,6 @@ public abstract class Animals extends Organism {
     protected void kill(World world) {
         Location location = world.getLocation(this);
 
-        world.delete(this);
         if(location == null) {
             return;
         }

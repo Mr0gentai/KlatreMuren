@@ -87,8 +87,7 @@ public abstract class Animals extends Organism {
         if(location == null) {
             return;
         }
-
-        for (Location tile : world.getSurroundingTiles(current)) {
+        for (Location tile : world.getSurroundingTiles(location)) {
             Object prey = world.getTile(tile);
             if (prey != null && prey != this && preyList.contains(prey.getClass())&& prey instanceof Animals) {
                 ((Animals) prey).die(world);

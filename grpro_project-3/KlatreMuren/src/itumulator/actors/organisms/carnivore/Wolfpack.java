@@ -1,6 +1,7 @@
 package itumulator.actors.organisms.carnivore;
 import itumulator.actors.terrainObjects.Wolfden;
 import itumulator.world.World;
+import itumulator.world.Location;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,8 +28,18 @@ public class Wolfpack {
 
     public void addMember(Wolf wolf) {
         if (getMembers().size() == 0) {
+
             wolf.setAlpha();
-            this.den = new Wolfden(world, world.getLocation(wolf), false, this);
+            Location wolfLocation = world.getLocation(wolf);
+
+            if (world.containsNonBlocking(world.getLocation(wolf))) {
+
+                world.remove(wolf);
+                world.delete(world.getTile(wolfLocation));
+                world.setTile(wolfLocation, wolf);
+            }
+
+            this.den = new Wolfden(world, wolfLocation, false, this);
         }
         members.add(wolf);
     }

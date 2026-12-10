@@ -81,9 +81,9 @@ public class FileReader {
                 } else if (actor.equals("berry")) {
                     new Berry(world, null, true);
                 } else if (actor.equals("carcass")) {
-                    new Carcass(world, null, true, 40);
+                    new Carcass(world, null, true, random.nextInt(20, 100));
                 } else if (actor.equals("carcass fungi")) {
-                    new Carcass(world, null, true, 40).setInfected(true);;
+                    new Carcass(world, null, true, random.nextInt(20, 100)).setInfected(true);;
                 }
         }
     }

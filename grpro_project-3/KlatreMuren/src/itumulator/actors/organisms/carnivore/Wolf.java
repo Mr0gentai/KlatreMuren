@@ -21,6 +21,7 @@ public class Wolf extends Animals {
     private boolean isAlpha;
     private Wolfden home;
     private boolean inDen;
+    private boolean hasBred;
     
     public Wolf(World world, Location location, Boolean isRandom, int age, int energy, boolean forcePack, Wolfpack pack) {
         super(world, location, isRandom, age, 30, 50, 5);
@@ -28,6 +29,7 @@ public class Wolf extends Animals {
         this.pack = pack;
         this.isAlpha = false;
         this.preyList = new ArrayList<>();
+        this.hasBred = false;
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
@@ -63,6 +65,9 @@ public class Wolf extends Animals {
             setHome();
         }
 
+        if (world.getCurrentTime() == 0) {
+            hasBred = false;
+        }
     }
 
     private boolean hasPack() {
@@ -242,7 +247,7 @@ public class Wolf extends Animals {
     protected void nightBehaviour(World world) {
         inDen();
         
-        if(inDen && home.getResiding() > 1) {
+        if(inDen && home.getResiding() > 1 && hasBred == false) {
             animalBreed(world);
         }
     }

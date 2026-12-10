@@ -7,6 +7,7 @@ import itumulator.actors.terrainObjects.Grass;
 import itumulator.actors.terrainObjects.RabbitHole;
 import itumulator.actors.terrainObjects.Berry;
 import itumulator.world.World;
+import itumulator.world.Location;
 //import itumulator.world.Location;
 
 import java.util.Random;
@@ -33,6 +34,7 @@ public class FileReader {
         while(scanner.hasNext()) {
             String actor = scanner.next();
             int amount;
+            Location bearSpawnPoint = null;
 
             if (scanner.hasNextInt()) {
                 amount = scanner.nextInt();
@@ -44,6 +46,13 @@ public class FileReader {
                 int max = Integer.parseInt(interval[1]);
 
                 amount = random.nextInt(min, max + 1);
+
+                String[] coordinateSet = scanner.next().split(",");
+                int dx = Integer.parseInt(coordinateSet[0]);
+                int dy = Integer.parseInt(coordinateSet[1]);
+                
+                bearSpawnPoint = new Location(dx, dy);
+                
             }
             
              Wolfpack pack = null;
@@ -52,30 +61,26 @@ public class FileReader {
             }
 
             for(int i = 0; i < amount; i++) {
-                //Object worldObject;
- //world, availablespot, false, 0, energyConsumption, weight, true, pack
                 if(actor.equals("rabbit")) {
                     new Rabbit(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
                 } else if(actor.equals("burrow")) {
                     new RabbitHole(world, null, true);
                 } else if(actor.equals("grass")) {
                     new Grass(world, null, true);
-                } else if(actor.equals("bear")) {
-                    new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
+                } else if(actor.equals("bear")) { 
+                    if(bearSpawnPoint != null) {
+                        new Bear(world, bearSpawnPoint, false, random.nextInt(1, 9), random.nextInt(15,21));
+                    } else {
+                        new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15,21));
+                    }
                 } else if (actor.equals("wolf")){
                     new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15,21), true, pack);
                 } else if (actor.equals("berry")) {
                     new Berry(world, null, true);
                 } 
-                    //int x = random.nextInt(size);
-                    //int y = random.nextInt(size);
-
-                    //Location location = new Location(x, y);
-
-                    //world.setTile(location, worldObject);
-                }
             }
-            scanner.close();
-            p.show();
         }
+        scanner.close();
+        p.show();
     }
+}

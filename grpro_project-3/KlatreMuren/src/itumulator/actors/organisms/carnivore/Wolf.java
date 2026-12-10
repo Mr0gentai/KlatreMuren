@@ -101,7 +101,7 @@ public class Wolf extends Animals {
     }
     
     private void seakAlpha(World world){
-        if (hasPack() && !isAlpha ){
+        if (hasPack() && !isAlpha && isOnMap(world) && pack.getAlpha().isOnMap(world)){
             if(distance(world.getLocation(pack.getAlpha()), world.getLocation(this)) > 5){
                 moveTowards(world, world.getLocation(pack.getAlpha()));
             }
@@ -257,10 +257,18 @@ public class Wolf extends Animals {
     }
 
     private void inDen() {
-        if(home == null) {
+        if(home == null || inDen) {
             return;
         }
+
         Location current = world.getLocation(this);
+        if(current == null ) {
+            return;
+        }
+
+        if(isOnMap(world)){
+            current = world.getLocation(this);  
+            }
         Location holeLocation = world.getLocation(home);
         if (current.equals(holeLocation)) {
             world.remove(this);

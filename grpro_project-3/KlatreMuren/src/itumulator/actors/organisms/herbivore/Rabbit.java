@@ -201,7 +201,7 @@ public class Rabbit extends Animals {
             }
 
             if(isOnMap(world)){
-               current = world.getLocation(this);  
+            current = world.getLocation(this);  
             }
             Location holeLocation = world.getLocation(home);
             if (current.equals(holeLocation)) {

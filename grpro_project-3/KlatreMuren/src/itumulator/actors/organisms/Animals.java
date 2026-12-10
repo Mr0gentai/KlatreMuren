@@ -78,23 +78,6 @@ public abstract class Animals extends Organism {
         energy--;
         maxEnergy -= 2;
     }
-
-    // Animals will hunt to secure food
-    protected void kill(World world) { 
-        Location location = world.getLocation(this);
-        
-        world.delete(this);
-        if(location == null) {
-            return;
-        }
-        for (Location tile : world.getSurroundingTiles(location)) {
-            Object prey = world.getTile(tile);
-            if (prey != null && prey != this && preyList.contains(prey.getClass())&& prey instanceof Animals) {
-                ((Animals) prey).die(world);
-                return; // return makes it so it only goes for 1 kill.
-            }
-        }
-    }
     
     public Location animalBreed(World world) {
 
@@ -142,6 +125,23 @@ public abstract class Animals extends Organism {
             if (weight > 0) {
                 Carcass carcass = new Carcass(world, weight);
                 world.setTile(location, carcass);
+            }
+        }
+    }
+
+    // Animals will hunt to secure food
+    protected void kill(World world) {
+        Location location = world.getLocation(this);
+
+        world.delete(this);
+        if(location == null) {
+            return;
+        }
+        for (Location tile : world.getSurroundingTiles(location)) {
+            Object prey = world.getTile(tile);
+            if (prey != null && prey != this && preyList.contains(prey.getClass())&& prey instanceof Animals) {
+                ((Animals) prey).die(world);
+                return; // return makes it so it only goes for 1 kill.
             }
         }
     }

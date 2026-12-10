@@ -132,8 +132,7 @@ public abstract class Animals extends Organism {
                 world.delete(world.getNonBlocking(location));
             }
             if (weight > 0) {
-                Carcass carcass = new Carcass(world, weight);
-                world.setTile(location, carcass);
+                new Carcass(world, location, false, weight);
             }
         }
     }

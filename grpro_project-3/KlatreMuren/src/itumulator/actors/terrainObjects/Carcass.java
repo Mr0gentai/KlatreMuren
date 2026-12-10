@@ -16,10 +16,10 @@ double weight;
 int bitesLeft;
 boolean infected;
 int setTimer;
-int fungiTimer;
+int timer;
 
-public Carcass(World world, double weight) {
-    super(world, null, false, true);
+public Carcass(World world, Location location, boolean isRandom, double weight) {
+    super(world, location, isRandom, true);
     this.weight = weight;
     this.infected = false;
     if (weight <= 0) {
@@ -31,7 +31,7 @@ public Carcass(World world, double weight) {
         this.bitesLeft = carcassWeight / 10;
     }
     this.setTimer = 0;
-    this.fungiTimer = (int) Math.round(weight)/3 + 20;
+    this.timer = (int) Math.round(weight)/3 + 1;
 }
 
     public DisplayInformation getInformation() {
@@ -65,17 +65,17 @@ public Carcass(World world, double weight) {
             Location location = world.getLocation(this);
             world.delete(this);
             if (infected && location != null) {
-                new Fungi(world, location, false, fungiTimer);
+                new Fungi(world, location, false, timer);
             }
         }
     }
 
-    public Carcass createCarcass(World world, double weight) {
-        return new Carcass(world, weight);
+    public Carcass createCarcass(World world, Location location, boolean isRandom, double weight) {
+        return new Carcass(world, location, isRandom, weight);
     }
 
-    public Carcass createCarcassFungi(World world, double weight) {
-        Carcass carcass = new Carcass(world, weight);
+    public Carcass createCarcassFungi(World world, Location location, boolean isRandom, double weight) {
+        Carcass carcass = new Carcass(world, location, isRandom, weight);
         carcass.setInfected(true);
         return carcass;
     }

@@ -42,6 +42,9 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
 
     public void infect(World world){
         Location location = world.getLocation(this);
+        if (location == null) {
+            return;
+        }
         Set<Location> affectedTiles = new HashSet<>(world.getSurroundingTiles(location, sporeRadius));
         affectedTiles.add(location);
         Random random = new Random();

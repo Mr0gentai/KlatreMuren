@@ -57,7 +57,14 @@ public class Wolf extends Animals {
     @Override
     public void act(World world) {
         super.act(world);
+
+        if(this.hasPack() && home == null) {
+            setHome();
+        }
+
     }
+
+ 
 
     public boolean hasPack() {
         return hasPack;
@@ -233,6 +240,10 @@ public class Wolf extends Animals {
         if(world.isNight()){ 
             inDen();
         }
+    }
+
+    private void setHome() {
+        this.home = pack.getDen();
     }
 
     private void inDen() {

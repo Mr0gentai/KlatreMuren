@@ -28,4 +28,8 @@ public class Wolfden extends ObjectActor implements NonBlocking, DynamicDisplayI
         // Add the inhabitant to the list of inhabitants
     }
 
+    public void getLocation() {
+        
+    }
+
 }

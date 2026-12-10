@@ -102,7 +102,7 @@ public class Bear extends Animals {
         if (inTerritory(world)) {
             sleeping = true;
         } else {
-            world.move(this, territoryCenter);
+            moveTowards(world, territoryCenter);
         }
     }
 

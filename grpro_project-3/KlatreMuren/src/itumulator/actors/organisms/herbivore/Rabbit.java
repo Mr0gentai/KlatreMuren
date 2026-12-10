@@ -131,7 +131,7 @@ public class Rabbit extends Animals {
             if (neighbour instanceof Rabbit) {
                 Rabbit otherRabbit = (Rabbit) neighbour;
                 if (otherRabbit.getAge() > 1) {
-                    if (rn.nextInt(100) < 10) { 
+                    if (rn.nextInt(101) < 50) { 
                         animalBreed(world);
                         }
                         

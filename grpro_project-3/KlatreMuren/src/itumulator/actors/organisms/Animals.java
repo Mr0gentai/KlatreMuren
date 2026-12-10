@@ -71,7 +71,11 @@ public abstract class Animals extends Organism {
 
     @Override
     protected boolean shouldDie() {
-        return energy <= 0;
+        boolean shouldDie;
+        if(energy <= 0 || rn.nextInt(1, 101) >= 99 - age && world.getCurrentTime()==0){
+            shouldDie = true;
+        } else shouldDie = false;
+        return shouldDie;
     }
 
     protected void ageingAndEnergyConsumption() {

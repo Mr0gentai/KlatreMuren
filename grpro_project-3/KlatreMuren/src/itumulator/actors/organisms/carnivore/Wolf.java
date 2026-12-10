@@ -12,6 +12,7 @@ import itumulator.actors.organisms.Animals;
 import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.actors.terrainObjects.Wolfden;
+import itumulator.actors.terrainObjects.Carcass;
 
 public class Wolf extends Animals {
     private boolean hasPack;
@@ -30,6 +31,7 @@ public class Wolf extends Animals {
         preyList.add(Rabbit.class);
         preyList.add(Bear.class);
         preyList.add(Wolf.class);
+        preyList.add(Carcass.class);
         this.weight = 1+40*(1 - Math.pow(Math.E, -0.6*age));
 
         if (forcePack) {
@@ -108,7 +110,12 @@ public class Wolf extends Animals {
     }
 
     public void eat(World world) {
-        Set<Location> surroundingTiles = world.getSurroundingTiles();
+        if (!isOnMap(world)) {
+            return;
+        }
+
+        Location current = world.getLocation(this);
+        Set<Location> surroundingTiles = world.getSurroundingTiles(current);
         for (Location tile : surroundingTiles) {
             Object prey = world.getTile(tile);
             if (prey instanceof Wolf && isPackMember((Wolf) prey)) {
@@ -130,7 +137,9 @@ public class Wolf extends Animals {
                 if (distance(alphaLocation, world.getLocation(this)) > 5) {
                     moveTowards(world, alphaLocation);
                 }
-            }
+            } 
+        } else {
+            moveRandomly(world);
         }
     }
 

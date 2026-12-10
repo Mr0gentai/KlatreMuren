@@ -19,7 +19,7 @@ int setTimer;
 int timer;
 
 public Carcass(World world, Location location, boolean isRandom, double weight) {
-    super(world, null, isRandom, true);
+    super(world, location, isRandom, true);
     this.weight = weight;
     this.infected = false;
     if (weight <= 0) {

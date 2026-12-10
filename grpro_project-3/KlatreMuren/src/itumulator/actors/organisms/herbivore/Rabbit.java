@@ -148,6 +148,9 @@ public class Rabbit extends Animals {
         }
         if (inHole == false) {
             inHole(world);
+            if (inHole) {
+            return;
+        }
             
             if (home != null) {
             moveToHole(world);

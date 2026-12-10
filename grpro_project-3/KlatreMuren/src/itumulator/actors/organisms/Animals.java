@@ -74,11 +74,9 @@ public abstract class Animals extends Organism {
         if (energy <= 0) {
             return true;
         }
-
         if (world.getCurrentTime() != 0) {
             return false;
         }
-
         return rn.nextInt(1, 101) >= 99 - age;
     }
 

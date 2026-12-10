@@ -85,6 +85,13 @@ public class Rabbit extends Animals {
     }
 
     protected void dayBehaviour(World world) {
+        if (inHole) {
+            if (world.isNight()) {
+                return;
+            }
+            outofHole(world);
+        }
+
 
         // skal kun grave et hul hvis den ikke allerede ejer et hul.
         if (world.isDay() && home == null) {
@@ -94,13 +101,6 @@ public class Rabbit extends Animals {
             } else {
                 digsHole(world);
             }
-        }
-
-        if (inHole) {
-            if (world.isNight()) {
-                return;
-            }
-            outofHole(world);
         }
 
         if (inHole == false) {
@@ -134,9 +134,11 @@ public class Rabbit extends Animals {
                     if (rn.nextInt(100) < 10) { 
                         animalBreed(world);
                         }
+                        
                     }
-                }
                 break;
+                }
+                
             }
     }
 
@@ -144,16 +146,13 @@ public class Rabbit extends Animals {
         if(inHole) {
             return;
         }
-
-        if (world.isNight() && inHole == false) {
+        if (inHole == false) {
             inHole(world);
-        }
-
-        if (world.isNight() && inHole == false && home != null) {
-            moveToHole(world);
             
-        }
-        else {
+            if (home != null) {
+            moveToHole(world);
+            } 
+        } else {
             moveRandomly(world);
 
             digsHole(world);

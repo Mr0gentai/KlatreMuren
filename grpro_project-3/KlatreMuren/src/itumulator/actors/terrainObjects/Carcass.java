@@ -1,6 +1,7 @@
 package itumulator.actors.terrainObjects;
 
 import itumulator.actors.ObjectActor;
+import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 import itumulator.executable.DisplayInformation;
@@ -56,7 +57,12 @@ public Carcass(World world, double weight) {
         }
 
         if (bitesLeft <= 0) {
+            Location location = world.getLocation(this);
+            int timer = (int) Math.round(weight)/3;
             world.delete(this);
+            if (infected && location != null) {
+                new Fungi(world, location, false, timer);
+            }
         }
     }
 

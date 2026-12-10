@@ -1,7 +1,6 @@
 package itumulator.actors.terrainObjects;
 
 import itumulator.actors.ObjectActor;
-import itumulator.actors.organisms.Animals;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
@@ -18,13 +17,15 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
     private double spreadRate;
     private double infectionRate;
     private int spreadRadius;
+    private int expirationTimer;
 
 
-    public Fungi(World world, Location location, Boolean isRandom){
+    public Fungi(World world, Location location, Boolean isRandom, int expirationTimer){
         super(world, location, isRandom, true);
-        this.spreadRate = 0.05; // Default spread rate
+        this.spreadRate = 0.02; // Default spread rate
         this.infectionRate = 0.1; // Default infection rate
         this.spreadRadius = 2; // Default spread radius
+        this.expirationTimer = expirationTimer;
     }
 
     @Override
@@ -38,6 +39,11 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
             spread(world);
         }
         infect(world);
+
+        if (expirationTimer == 0) {
+            world.delete(this);
+        }
+        expirationTimer--;
     }
 
     public void spread(World world){
@@ -61,24 +67,16 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
             world.delete(terrain);
         }
 
-        place(world, target, new Fungi(world, null, false));
+        place(world, target, new Fungi(world, null, false, 20));
     }
 
     public void infect(World world){
         Location location = world.getLocation(this);
-        Set<Location> affectedTiles = new HashSet<>(world.getSurroundingTiles(location, 1));
+        Set<Location> affectedTiles = new HashSet<>(world.getSurroundingTiles(location, 2));
         affectedTiles.add(location);
         Random random = new Random();
 
         for (Location tile : affectedTiles) {
-            Object actor = world.getTile(tile);
-            if (actor instanceof Animals) {
-                Animals animal = (Animals) actor;
-                if (!animal.isInfected() && random.nextDouble() < infectionRate) {
-                    animal.setInfected(true);
-                }
-            }
-
             Object terrain = world.getNonBlocking(tile);
             if (terrain instanceof Carcass) {
                 Carcass carcass = (Carcass) terrain;

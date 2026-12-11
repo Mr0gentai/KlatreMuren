@@ -24,14 +24,12 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
     this.infected = false;
     if (weight <= 0) {
         this.bitesLeft = 0;
-    } else if (weight < 10) {
-        this.bitesLeft = 1;
     } else {
-        int carcassWeight = (int) Math.round(weight);
-        this.bitesLeft = carcassWeight / 10;
+        int carcassWeight = (int) Math.round(weight); // rounding to make weight into and int counter that is used to se how much is left due to eating or decomposing
+        this.bitesLeft = carcassWeight / 10 +1; // timer for when it should remove itself
     }
     this.setTimer = 0;
-    this.timer = (int) Math.round(weight)/3 + 1;
+    this.timer = (int) Math.round(weight)/3 + 1; // En timer på svampens levetid alt efter ådslets vægt, hvis carcass er infeceret
 }
 
     public DisplayInformation getInformation() {
@@ -52,7 +50,7 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
 }
     @Override
     public void act(World world) {
-        //Decaying over time, and it increases if the carcass is infected
+        //Decaying over time, and it doubles up if the carcass is infected. "bitesLeft" er basically hitpoints for carcass før den fjerner sig
         setTimer++;
         if (setTimer % 10 == 0) {
             bitesLeft--;
@@ -64,6 +62,7 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
         if (bitesLeft <= 0) {
             Location location = world.getLocation(this);
             world.delete(this);
+            // if the carcass is infected it leaves at new fungi when disapearing, sat til timer som er regnet udfra vægt
             if (infected && location != null) {
                 new Fungi(world, location, false, timer);
             }
@@ -87,13 +86,13 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
     public int getBitesLeft() {
         return bitesLeft;
     }
-
+    // funktion dyr kan kalde på for at fjerne 1 HP fra carcass
     public void Takebite() {
         if (bitesLeft > 0) {
             bitesLeft--;
         }
     }
-
+    // funktion der bruges til at inficere ådsler
     public void setInfected(boolean infected) {
         this.infected = infected;
     }

@@ -30,7 +30,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
     public DisplayInformation getInformation() { // the color is an RGB value for brown.
         return new DisplayInformation(new Color(139, 69, 19), "Fungi");
     }
-
+    // act bruger infect og fjerner sig selv når expirationTimer rammer 0. expiration timer er sat af carcass og dermed dyrets vægt.
     public void act(World world){
         infect(world);
 
@@ -39,7 +39,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
         }
         expirationTimer--;
     }
-
+    //Swampy infect carcass i et større areal rundt om sig
     public void infect(World world){
         Location location = world.getLocation(this);
         if (location == null) {

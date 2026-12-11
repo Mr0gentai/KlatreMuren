@@ -35,14 +35,14 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
     public DisplayInformation getInformation() {
        if (weight > 10) {
         if (infected) {
-            return new DisplayInformation((new Color(139, 69, 19)), "carcass-infected");
+            return new DisplayInformation((new Color(139, 69, 19)), "carcass");
         } else {
             return new DisplayInformation(Color.red, "carcass");
         }
     }
        else {
         if (infected) {
-            return new DisplayInformation((new Color(139, 69, 19)), "carcass-small-infected");
+            return new DisplayInformation((new Color(139, 69, 19)), "carcass-small");
         } else {  
         return new DisplayInformation(Color.red, "carcass-small");
        }

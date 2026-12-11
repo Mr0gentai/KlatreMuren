@@ -96,8 +96,8 @@ public class FileReader {
                         continue;
                     }
                     bearLocation = new Location(
-                            Integer.parseInt(locationMatcher.group(1)),
-                            Integer.parseInt(locationMatcher.group(2)));
+                            Integer.parseInt(locationMatcher.group(1)) - 1,
+                            Integer.parseInt(locationMatcher.group(2)) - 1);
                 }
 
                 Wolfpack pack = null;

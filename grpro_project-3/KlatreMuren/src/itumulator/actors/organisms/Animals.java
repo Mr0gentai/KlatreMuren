@@ -6,6 +6,8 @@ import java.util.Random;
 
 import itumulator.actors.ObjectActor;
 import itumulator.actors.terrainObjects.Carcass;
+import itumulator.actors.terrainObjects.RabbitHole;
+import itumulator.actors.terrainObjects.Wolfden;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -155,7 +157,10 @@ public abstract class Animals extends Organism {
             return;
         } else {
             if (world.containsNonBlocking(location)) {
-                world.delete(world.getNonBlocking(location));
+                Object terrain = world.getNonBlocking(location);
+                if (!(terrain instanceof RabbitHole) && !(terrain instanceof Wolfden)) {
+                    world.delete(terrain);
+                }
             }
             if (weight > 0) {
                 new Carcass(world, location, false, weight);

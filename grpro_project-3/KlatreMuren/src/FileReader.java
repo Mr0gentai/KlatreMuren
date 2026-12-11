@@ -8,14 +8,18 @@ import itumulator.actors.terrainObjects.RabbitHole;
 import itumulator.actors.terrainObjects.Berry;
 import itumulator.actors.terrainObjects.Carcass;
 import itumulator.world.World;
+import itumulator.world.Location;
 
 import java.util.Random;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.io.File;
 import java.io.FileNotFoundException;
 
 
 public class FileReader { 
+    private static final Pattern LOCATION_PATTERN = Pattern.compile("\\((\\d+),(\\d+)\\)");
     int display_size = 800;
     int delay = 1000;
 
@@ -85,6 +89,18 @@ public class FileReader {
                     continue;
                 }
 
+                Location bearLocation = null;
+                if (actor.equals("bear") && parts.length > amountIndex + 1) {
+                    Matcher locationMatcher = LOCATION_PATTERN.matcher(parts[amountIndex + 1]);
+                    if (!locationMatcher.matches()) {
+                        throw new IllegalArgumentException("Invalid bear location: "
+                                + parts[amountIndex + 1]);
+                    }
+                    bearLocation = new Location(
+                            Integer.parseInt(locationMatcher.group(1)),
+                            Integer.parseInt(locationMatcher.group(2)));
+                }
+
                 Wolfpack pack = null;
                 if (actor.equals("wolf")) {
                     pack = new Wolfpack(world);
@@ -98,7 +114,9 @@ public class FileReader {
                     } else if (actor.equals("grass")) {
                         new Grass(world, null, true);
                     } else if (actor.equals("bear")) {
-                        new Bear(world, null, true, random.nextInt(1, 9), random.nextInt(15, 21));
+                        Location location = i == 0 ? bearLocation : null;
+                        new Bear(world, location, location == null,
+                                random.nextInt(1, 9), random.nextInt(15, 21));
                     } else if (actor.equals("wolf")) {
                         new Wolf(world, null, true, random.nextInt(1, 9), random.nextInt(15, 21), true, pack);
                     } else if (actor.equals("berry")) {

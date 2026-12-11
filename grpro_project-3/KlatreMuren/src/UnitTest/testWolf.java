@@ -2,11 +2,8 @@ package UnitTest;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import itumulator.actors.organisms.carnivore.Wolf;
-import itumulator.actors.organisms.herbivore.Rabbit;
-import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.world.World;
 import itumulator.world.Location;
 import itumulator.actors.terrainObjects.Carcass;

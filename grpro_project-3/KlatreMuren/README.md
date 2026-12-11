@@ -7,12 +7,12 @@ Dette er her hvor KlatreTøserne kaltre over alle de mure den står dem i vejen.
 
 | Status | Antal | Andel |
 |:---:|---:|---:|
-| **Virker** | **30** | **69.8 %** |
-| **Delvist** | **1** | **2.3 %** |
+| **Virker** | **31** | **72.1 %** |
+| **Delvist** | **0** | **0 %** |
 | **Mangler** | **12** | **27.9 %** |
 
 ```text
-Progress: [####################--------------------] 70 % virker, 2 % delvist
+Progress: [#####################-------------------] 72 % virker
 ```
 
 ### Tema 1
@@ -42,7 +42,7 @@ Progress: [####################--------------------] 70 % virker, 2 % delvist
 | **K2-2b** | **Virker**  | Ulve kan følge alfa-ulven i en flok. |
 | **K2-2c** | **Virker**  | Ulveflokken kan oprette og bruge en fælles hule. |
 | **K2-2d** | **Virker**  | Alfa-ulven kan få unger, når hulen er i brug. |
-| **K2-2e** | **Delvist** | Ulvene følger alfaen, men har ikke et samlet jagt- eller bevægelsesmønster for hele flokken i dagadfærden. |
+| **K2-2e** | **Virker**  | Ulvene følger alfaen, og flokmedlemmer kan kæmpe sammen og give hinanden kampbonus. |
 | **K2-2f** | **Virker**  | Ulve i samme flok jages ikke af hinanden. |
 | **K2-3a** | **Virker**  | Bjørne placeres fra input og har territorium. |
 | **K2-3b** | **Virker**  | Bjørne kan spise modne bær og angribe byttedyr. |

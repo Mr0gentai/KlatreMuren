@@ -86,7 +86,7 @@ public Carcass(World world, Location location, boolean isRandom, double weight) 
     public int getBitesLeft() {
         return bitesLeft;
     }
-    // funktion dyr kan kalde på for at fjerne 1 HP fra carcass
+    // funktion dyr kan kalde på for at fjerne 1 "HP" fra carcass
     public void Takebite() {
         if (bitesLeft > 0) {
             bitesLeft--;

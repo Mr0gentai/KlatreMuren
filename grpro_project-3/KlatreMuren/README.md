@@ -7,12 +7,12 @@ Dette er her hvor KlatreTøserne kaltre over alle de mure den står dem i vejen.
 
 | Status | Antal | Andel |
 |:---:|---:|---:|
-| **Virker** | **23** | **92 %** |
-| **Delvist** | **2** | **8 %** |
+| **Virker** | **24** | **96 %** |
+| **Delvist** | **1** | **4 %** |
 | **Mangler** | **0** | **0 %** |
 
 ```text
-Progress: [#####################################---] 92 % virker
+Progress: [######################################--] 96 % virker
 ```
 
 ### Tema 1
@@ -38,7 +38,7 @@ Progress: [#####################################---] 92 % virker
 | **K2-1a** | **Virker**  | Ulve kan placeres på kortet fra inputfiler. |
 | **K2-1b** | **Virker**  | Ulve kan dø og fjernes fra verden. |
 | **K2-1c** | **Virker**  | Ulve jager andre dyr og får energi ved at spise dem. |
-| **K2-2a** | **Delvist** | Ulve fra samme inputlinje samles i en flok og søger mod alfaen, men de søger kun mod alfaen, når de er mere end fem felter væk. |
+| **K2-2a** | **Delvist** | Ulve fra samme inputlinje danner flok. Når de ikke jager, søger de mod alfaen på afstand, mod andre flokmedlemmer tættere på og bevæger sig tilfældigt, når de er helt tæt sammen. |
 | **K2-3a** | **Virker**  | Ulveflokke får en fælles hule, kan formere sig i hulen, og ulve fra forskellige flokke kan kæmpe. |
 | **K2-4a** | **Virker**  | Bjørne kan placeres på kortet fra inputfiler. |
 | **K2-4b** | **Virker** | Bjørne jager dyr og spiser bær og kadavere. |
@@ -53,4 +53,4 @@ Progress: [#####################################---] 92 % virker
 | **K3-1b** | **Virker** | Dyr efterlader et kadaver ved dødsfald; kadaverets vægt afhænger af dyrets størrelse, og kødædende dyr kan spise det. |
 | **K3-1c** | **Virker** | Kadavere nedbrydes over tid og forsvinder, også når de ikke bliver spist. |
 | **K3-2a** | **Virker** | Et inficeret kadaver skaber en synlig svamp på samme sted, når kadaveret forsvinder. |
-| **K3-2b** | **Delvist** | Svampen kan smitte kadavere inden for sin sporesradius og dens levetid afhænger af kadaverets vægt, men den dør ikke tidligere, hvis der ikke er kadavere at smitte. |
+| **K3-2b** | **Virker** | Svampen spreder sig til nærliggende, ikke-inficerede kadavere. Uden mulige kadavere at smitte dør den efter tre ticks; dens maksimale levetid afhænger af kadaverets vægt. |

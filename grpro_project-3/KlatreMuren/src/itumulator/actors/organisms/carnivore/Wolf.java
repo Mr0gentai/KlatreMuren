@@ -166,17 +166,48 @@ public class Wolf extends Animals {
         return rn.nextInt(100) < killChance;
     }
 
-    private void seakAlpha(World world){
-        if (hasPack() && !isAlpha && isOnMap(world)) {
-            Wolf alpha = pack.getAlpha();
-            if (alpha != null && alpha.isOnMap(world)) {
-                Location alphaLocation = world.getLocation(alpha);
-                if (distance(alphaLocation, world.getLocation(this)) > 5) {
-                    moveTowards(world, alphaLocation);
-                }
-            } 
-        } else {
+    private void seakAlpha(World world) {
+        if (!hasPack() || isAlpha || !isOnMap(world)) {
             moveRandomly(world);
+            return;
+        }
+
+        Wolf alpha = pack.getAlpha();
+        if (alpha == null || !alpha.isOnMap(world)) {
+            moveRandomly(world);
+            return;
+        }
+
+        Location current = world.getLocation(this);
+        Location alphaLocation = world.getLocation(alpha);
+        if (distance(current, alphaLocation) > 5) {
+            moveTowards(world, alphaLocation);
+            return;
+        }
+
+        Wolf target = null;
+        int nearestDistance = Integer.MAX_VALUE;
+        for (Wolf member : pack.getMembers()) {
+            if (member == this || member == alpha) {
+                continue;
+            }
+
+            Location memberLocation = world.getLocation(member);
+            if (memberLocation == null) {
+                continue;
+            }
+
+            int memberDistance = distance(current, memberLocation);
+            if (memberDistance < nearestDistance) {
+                target = member;
+                nearestDistance = memberDistance;
+            }
+        }
+
+        if (target == null || nearestDistance <= 1) {
+            moveRandomly(world);
+        } else {
+            moveTowards(world, world.getLocation(target));
         }
     }
 

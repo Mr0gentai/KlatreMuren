@@ -93,8 +93,7 @@ public class FileReader {
                 if (actor.equals("bear") && parts.length > amountIndex + 1) {
                     Matcher locationMatcher = LOCATION_PATTERN.matcher(parts[amountIndex + 1]);
                     if (!locationMatcher.matches()) {
-                        throw new IllegalArgumentException("Invalid bear location: "
-                                + parts[amountIndex + 1]);
+                        continue;
                     }
                     bearLocation = new Location(
                             Integer.parseInt(locationMatcher.group(1)),

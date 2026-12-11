@@ -203,6 +203,12 @@ public class Bear extends Animals {
         Location current = world.getLocation(this);
         Set<Location> range = world.getSurroundingTiles(current, viewDistance);
 
+        Object currentFood = world.getNonBlocking(current);
+        if (currentFood instanceof Berry && ((Berry) currentFood).hasBerry()) {
+            eat(world);
+            return;
+        }
+
         for (Location tile : range) {
             Object carcass = world.getNonBlocking(tile);
             if (carcass instanceof Carcass) {
@@ -211,19 +217,19 @@ public class Bear extends Animals {
                 return;
             }
 
+            Object nonBlocking = world.getNonBlocking(tile);
+            if (nonBlocking instanceof Berry && ((Berry) nonBlocking).hasBerry()) {
+                if (distance(current, tile) <= 1) {
+                    eat(world);
+                } else {
+                    moveTowards(world, tile);
+                }
+                return;
+            }
+
             Object prey = world.getTile(tile);
             if (prey == null || !preyList.contains(prey.getClass())) {
                 continue;
-            }
-
-            if (prey instanceof Berry) {
-                if (!((Berry) prey).hasBerry()) {
-                    continue;
-                }
-
-                world.move(this, tile);
-                eat(world);
-                return;
             }
 
             if (distance(current, tile) <= 1) {

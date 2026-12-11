@@ -7,12 +7,12 @@ Dette er her hvor KlatreTøserne kaltre over alle de mure den står dem i vejen.
 
 | Status | Antal | Andel |
 |:---:|---:|---:|
-| **Virker** | **32** | **74.4 %** |
-| **Delvist** | **0** | **0 %** |
-| **Mangler** | **11** | **25.6 %** |
+| **Virker** | **23** | **92 %** |
+| **Delvist** | **2** | **8 %** |
+| **Mangler** | **0** | **0 %** |
 
 ```text
-Progress: [#######################----------------] 74 % virker
+Progress: [#####################################---] 92 % virker
 ```
 
 ### Tema 1
@@ -35,40 +35,22 @@ Progress: [#######################----------------] 74 % virker
 
 | Krav | Status | Beskrivelse |
 |---|:---:|---|
-| **K2-1a** | **Virker**  | Ulve placeres fra input. |
-| **K2-1b** | **Virker**  | Ulve kan jage og fange byttedyr. |
-| **K2-1c** | **Virker**  | Ulve har energi, vægt og alder, og får mindre energi over tid. |
-| **K2-2a** | **Virker**  | Ulve kan tilføjes og organiseres i en ulveflok. |
-| **K2-2b** | **Virker**  | Ulve kan følge alfa-ulven i en flok. |
-| **K2-2c** | **Virker**  | Ulveflokken kan oprette og bruge en fælles hule. |
-| **K2-2d** | **Virker**  | Alfa-ulven kan få unger, når hulen er i brug. |
-| **K2-2e** | **Virker**  | Ulvene følger alfaen, og flokmedlemmer kan kæmpe sammen og give hinanden kampbonus. |
-| **K2-2f** | **Virker**  | Ulve i samme flok jages ikke af hinanden. |
-| **K2-3a** | **Virker**  | Bjørne placeres fra input og har territorium. |
-| **K2-3b** | **Virker**  | Bjørne kan spise modne bær og angribe byttedyr. |
-| **K2-3c** | **Virker**  | Bjørne kan reproducere på ledige nærliggende felter. |
-| **K2-4a** | **Virker**  | Døde dyr efterlades som kadaver med dyrets vægt. |
-| **K2-4b** | **Virker**  | Kadavere taber bid og forsvinder, når de er for nedbrudte. |
-| **K2-4c** | **Virker** | Ulve og bjørne kan finde, bevæge sig mod og tage bid af kadaver. |
-| **K2-5a** | **Virker**  | Kadavere kan blive infekterede og nedbrydes hurtigere. |
-| **K2-5b** | **Virker**  | En infekteret kadaver kan danne svampe, når den forsvinder. |
-| **K2-6a** | **Virker**  | Svampe kan sprede infektion til nærliggende kadavere. |
-| **K2-6b** | **Mangler** | Svampe kan ikke danne nye svampe eller sprede sig som organismer. |
-| **K2-6c** | **Mangler** | Svampe smitter ikke dyr gennem aktive sporer. |
+| **K2-1a** | **Virker**  | Ulve kan placeres på kortet fra inputfiler. |
+| **K2-1b** | **Virker**  | Ulve kan dø og fjernes fra verden. |
+| **K2-1c** | **Virker**  | Ulve jager andre dyr og får energi ved at spise dem. |
+| **K2-2a** | **Delvist** | Ulve fra samme inputlinje samles i en flok og søger mod alfaen, men de søger kun mod alfaen, når de er mere end fem felter væk. |
+| **K2-3a** | **Virker**  | Ulveflokke får en fælles hule, kan formere sig i hulen, og ulve fra forskellige flokke kan kæmpe. |
+| **K2-4a** | **Virker**  | Bjørne kan placeres på kortet fra inputfiler. |
+| **K2-4b** | **Virker** | Bjørne jager dyr og spiser bær og kadavere. |
+| **K2-5a** | **Virker**  | Bjørnen har et territorium centreret omkring dens startplacering og søger tilbage, hvis den kommer udenfor. |
+| **K2-6a** | **Virker** | Når bjørnen er sulten, søger den efter modne bærbuske, bevæger sig hen til dem og spiser bær. |
 
 ### Tema 3
 
 | Krav | Status | Beskrivelse |
 |---|:---:|---|
-| **K3-1a** | **Virker** | FileReader kan læse størrelse og placere aktører fra import-filer. |
-| **K3-1b** | **Virker** | Dyrene får alder og energi ved oprettelse fra FileReader. |
-| **K3-1c** | **Virker** | Input understøtter faste antal og intervalbaseret antal. |
-| **K3-2a** | **Mangler** | Der er ikke dokumenteret eller fuldt implementeret interval for bjørnepositioner. |
-| **K3-2b** | **Mangler** | Der er ikke dokumenteret eller fuldt implementeret interval for ulveflokke. |
-| **K3-2c** | **Mangler** | Afslutningsdatoen for bjørne er ikke implementeret som en selvstændig adfærd. |
-| **K3-2d** | **Mangler** | Sværhedsgrad og variantskift er ikke implementeret. |
-| **K3-2e** | **Mangler** | Døgncyklus og inputvars kan ikke køres fleksibelt fra alle filer. |
-| **K3-3a** | **Mangler** | En samlet validering af alle importformatet findes ikke. |
-| **K3-3b** | **Mangler** | Fejl i input blev ikke håndteret ensartet og logges ikke. |
-| **K3-4a** | **Mangler** | Der findes ikke en samlet test af hele FileReader-forløbet. |
-| **K3-4b** | **Mangler** | Der findes ikke automatiserede JUnit-test for alle obligatoriske krav. |
+| **K3-1a** | **Virker** | Kadavere kan placeres på kortet fra inputfiler. |
+| **K3-1b** | **Virker** | Dyr efterlader et kadaver ved dødsfald; kadaverets vægt afhænger af dyrets størrelse, og kødædende dyr kan spise det. |
+| **K3-1c** | **Virker** | Kadavere nedbrydes over tid og forsvinder, også når de ikke bliver spist. |
+| **K3-2a** | **Virker** | Et inficeret kadaver skaber en synlig svamp på samme sted, når kadaveret forsvinder. |
+| **K3-2b** | **Delvist** | Svampen kan smitte kadavere inden for sin sporesradius og dens levetid afhænger af kadaverets vægt, men den dør ikke tidligere, hvis der ikke er kadavere at smitte. |

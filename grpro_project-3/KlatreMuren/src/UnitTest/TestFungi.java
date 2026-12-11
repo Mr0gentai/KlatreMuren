@@ -14,13 +14,14 @@ import itumulator.world.World;
 
 class TestFungi {
 
-    @Testvoid carcassSpawnsFungi() {
+    @Test
+    void carcassSpawnsFungi() {
 
         World world = new World(2);
 
         Location carcassLocation = new Location(0, 0);
 
-        new Carcass(world, carcassLocation, false, 0).setInfected(true);
+        Carcass carcass = new Carcass(world, carcassLocation, false, 0).setInfected(true);
 
         carcass.act(world);
 

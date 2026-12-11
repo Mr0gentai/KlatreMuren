@@ -16,7 +16,7 @@ import itumulator.actors.terrainObjects.Carcass;
 public class Bear extends Animals {
     private boolean sleeping;
     private Location territoryCenter;
-    private int territoryRadius = 5; 
+    private int territoryRadius = 3; 
     private boolean matingSeason;
 
     public Bear(World world, Location location, Boolean isRandom, int age, int energy) {
@@ -262,7 +262,7 @@ public class Bear extends Animals {
         return rn.nextInt(100) < 70; //chancen for at dræbe
     }
 
-    private boolean inTerritory(World world) {
+    public boolean inTerritory(World world) {
         Set<Location> territory = world.getSurroundingTiles(territoryCenter, territoryRadius);
         for (Location tile : territory) {
             if (world.getLocation(this).equals(tile)) {
@@ -275,5 +275,8 @@ public class Bear extends Animals {
     public Location getTerritoryCenter(){
         return territoryCenter;
     } 
+    public void setTerritoryCenter(Location location){
+        territoryCenter = location;
+    }
 }
 

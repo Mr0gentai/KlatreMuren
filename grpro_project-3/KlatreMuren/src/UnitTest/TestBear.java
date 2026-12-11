@@ -84,16 +84,25 @@ class TestBear{
     }
 
     @Test
-    void territoriCenter() {
+    void territoryCenter() {
         World world = new World(2);
         Location bearLocation = new Location(0, 0);
         Bear bear = new Bear(world, bearLocation, false, 2, 10);
 
         assertTrue(bear.getTerritoryCenter() == bearLocation);
     }
+
+    @Test
+    void preffersTerritory(){
+        World world = new World(4);
+        Location bearLocation = new Location(0, 0);
+        Bear bear = new Bear(world, bearLocation, false, 2, 110000);
+
+        Location newCenter = new Location(3, 3);
+        bear.setTerritoryCenter(newCenter);
+
+        bear.act(world);
+
+        assertTrue(bear.inTerritory(world));
+    }
 }
-
-
-
-// Bjørnen er meget territoriel, og har som udgangspunkt ikke et bestemt sted den ’bor’. Den knytter sig derimod til et bestemt område og bevæger sig sjældent ud herfra. Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
-// Dertil spiser bjørne også bær fra buske (såsom blåbær og hindbær) når de gror i området. Bær er en god ekstra form for næring for bjørnen (om end det ikke giver samme mængde energi som når de spiser kød), men som det er med buske går der tid før bær gror tilbage.

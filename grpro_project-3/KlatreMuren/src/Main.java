@@ -4,8 +4,8 @@ import java.nio.file.Path;
 public class Main {
 
     public static void main(String[] args) throws FileNotFoundException {
-        String week = "week-2"; // Change this to the week you want to run.
-        String fileToRead = "t2-5a.txt"; // Change this to the file you want to read.
+        String week = "week-1"; // Change this to the week you want to run.
+        String fileToRead = "t1-1ca.txt"; // Change this to the file you want to read.
 
         FileReader reader = new FileReader();
         Path filePath = args.length > 0

@@ -1,6 +1,5 @@
 
-// Græs kan blive plantet når input filerne beskriver dette. Græs skal blot tilfældigt
-placeres
+// Græs kan blive plantet når input filerne beskriver dette. Græs skal blot tilfældigt   placeres
 
 //Græs kan sprede sig
 

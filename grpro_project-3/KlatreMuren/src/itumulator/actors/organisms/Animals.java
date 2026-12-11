@@ -237,4 +237,9 @@ public abstract class Animals extends Organism {
     
         return best;
     }
+
+    public  int getEnergy(){
+        return energy;        
+    }
+
 }

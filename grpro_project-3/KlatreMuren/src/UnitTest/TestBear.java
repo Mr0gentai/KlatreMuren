@@ -1,16 +1,28 @@
 package UnitTest;
 
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import itumulator.actors.organisms.carnivore.Wolf;
 import itumulator.actors.organisms.omnivore.Bear;
 import itumulator.world.Location;
+import itumulator.world.World;
 
 class TestBear{
 
     @Test
-    void bearEatX(Object food) {
+    void bearEatWolf() {
+        World world = new World(2);
+
+        Location bearLocation = new Location(0, 0);
+        Bear bear = new Bear(world, bearLocation, false, 2, 10);
         
-        Bear bear = new Bear(world, Location,true, 2, 10);
+        Location foodLocation = new Location(1, 1);
+        new Wolf(world, foodLocation, false, 1, 100, false, null);
+         
+        bear.eat(world);
+
+        assertTrue(bear.getEnergy() > 10);
     }
     // Bjørne jager ligesom ulve, og spiser også alt.
 

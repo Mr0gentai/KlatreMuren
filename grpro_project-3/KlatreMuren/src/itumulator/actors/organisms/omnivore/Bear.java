@@ -271,5 +271,9 @@ public class Bear extends Animals {
         }
         return false;
     }
+
+    public Location getTerritoryCenter(){
+        return territoryCenter;
+    } 
 }
 

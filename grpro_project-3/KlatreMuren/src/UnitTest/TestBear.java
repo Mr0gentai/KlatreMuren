@@ -82,6 +82,15 @@ class TestBear{
         
         assertTrue(world.isOnTile(bear));
     }
+
+    @Test
+    void territoriCenter() {
+        World world = new World(2);
+        Location bearLocation = new Location(0, 0);
+        Bear bear = new Bear(world, bearLocation, false, 2, 10);
+
+        assertTrue(bear.getTerritoryCenter() == bearLocation);
+    }
 }
 
 

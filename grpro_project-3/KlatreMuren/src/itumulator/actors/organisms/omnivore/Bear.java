@@ -11,6 +11,7 @@ import itumulator.world.World;
 import itumulator.actors.organisms.herbivore.Rabbit;
 import itumulator.actors.organisms.carnivore.Wolf;
 import itumulator.actors.terrainObjects.Berry;
+import itumulator.actors.terrainObjects.Carcass;
 
 public class Bear extends Animals {
     private boolean sleeping;
@@ -167,6 +168,10 @@ public class Bear extends Animals {
     public void eat(World world) {
         Location current = world.getLocation(this);
 
+        if (eatCarcass(world, 10)) {
+            return;
+        }
+
         Object berry = world.getNonBlocking(current);
         if (berry instanceof Berry && ((Berry) berry).hasBerry()) {
             ((Berry) berry).eatBerry();
@@ -199,6 +204,13 @@ public class Bear extends Animals {
         Set<Location> range = world.getSurroundingTiles(current, viewDistance);
 
         for (Location tile : range) {
+            Object carcass = world.getNonBlocking(tile);
+            if (carcass instanceof Carcass) {
+                moveTowards(world, tile);
+                eat(world);
+                return;
+            }
+
             Object prey = world.getTile(tile);
             if (prey == null || !preyList.contains(prey.getClass())) {
                 continue;

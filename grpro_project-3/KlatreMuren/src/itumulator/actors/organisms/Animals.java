@@ -105,6 +105,30 @@ public abstract class Animals extends Organism {
         energy = Math.min(energy + amount, maxEnergy);
     }
 
+    protected boolean eatCarcass(World world, int energyAmount) {
+        Location current = world.getLocation(this);
+        if (current == null) {
+            return false;
+        }
+
+        Object currentObject = world.getNonBlocking(current);
+        if (currentObject instanceof Carcass) {
+            ((Carcass) currentObject).Takebite();
+            increaseEnergy(energyAmount);
+            return true;
+        }
+
+        for (Location tile : world.getSurroundingTiles(current)) {
+            Object object = world.getNonBlocking(tile);
+            if (object instanceof Carcass) {
+                ((Carcass) object).Takebite();
+                increaseEnergy(energyAmount);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean isInfected() {
         return infected;
     }

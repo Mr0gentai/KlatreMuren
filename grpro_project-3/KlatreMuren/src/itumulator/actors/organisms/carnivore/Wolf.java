@@ -98,6 +98,13 @@ public class Wolf extends Animals {
     public void hunt(World world) {
         Set<Location> range = world.getSurroundingTiles(world.getLocation(this), viewDistance);
         for (Location tile : range) {
+            Object carcass = world.getNonBlocking(tile);
+            if (carcass instanceof Carcass) {
+                moveTowards(world, tile);
+                eat(world);
+                return;
+            }
+
             Object prey = world.getTile(tile);
             if (prey instanceof Wolf && isPackMember((Wolf) prey)) {
                 continue;
@@ -111,6 +118,10 @@ public class Wolf extends Animals {
 
     public void eat(World world) {
         if (!isOnMap(world)) {
+            return;
+        }
+
+        if (eatCarcass(world, 20)) {
             return;
         }
 

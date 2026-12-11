@@ -7,12 +7,12 @@ Dette er her hvor KlatreTøserne kaltre over alle de mure den står dem i vejen.
 
 | Status | Antal | Andel |
 |:---:|---:|---:|
-| **Virker** | **31** | **72.1 %** |
+| **Virker** | **32** | **74.4 %** |
 | **Delvist** | **0** | **0 %** |
-| **Mangler** | **12** | **27.9 %** |
+| **Mangler** | **11** | **25.6 %** |
 
 ```text
-Progress: [#####################-------------------] 72 % virker
+Progress: [#######################----------------] 74 % virker
 ```
 
 ### Tema 1
@@ -49,7 +49,7 @@ Progress: [#####################-------------------] 72 % virker
 | **K2-3c** | **Virker**  | Bjørne kan reproducere på ledige nærliggende felter. |
 | **K2-4a** | **Virker**  | Døde dyr efterlades som kadaver med dyrets vægt. |
 | **K2-4b** | **Virker**  | Kadavere taber bid og forsvinder, når de er for nedbrudte. |
-| **K2-4c** | **Mangler** | Rovdyr har ikke en færdig logik til at spise kadaver som føde. |
+| **K2-4c** | **Virker** | Ulve og bjørne kan finde, bevæge sig mod og tage bid af kadaver. |
 | **K2-5a** | **Virker**  | Kadavere kan blive infekterede og nedbrydes hurtigere. |
 | **K2-5b** | **Virker**  | En infekteret kadaver kan danne svampe, når den forsvinder. |
 | **K2-6a** | **Virker**  | Svampe kan sprede infektion til nærliggende kadavere. |

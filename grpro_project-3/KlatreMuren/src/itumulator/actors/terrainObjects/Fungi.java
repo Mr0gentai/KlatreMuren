@@ -39,7 +39,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
         }
         expirationTimer--;
     }
-    //Swampy infect carcass i et større areal rundt om sig
+    // Swamp infect carcass i et større areal rundt om sig
     public void infect(World world){
         Location location = world.getLocation(this);
         if (location == null) {
@@ -53,7 +53,7 @@ public class Fungi extends ObjectActor implements Actor, NonBlocking, DynamicDis
             Object terrain = world.getNonBlocking(tile);
             if (terrain instanceof Carcass) {
                 Carcass carcass = (Carcass) terrain;
-                if (!carcass.isInfected() && random.nextDouble() < infectionRate) {
+                if (carcass.isInfected() == false && random.nextDouble() < infectionRate) {
                     carcass.setInfected(true);
                 }
             }

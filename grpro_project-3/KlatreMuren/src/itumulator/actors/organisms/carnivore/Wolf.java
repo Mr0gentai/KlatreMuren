@@ -171,7 +171,7 @@ public class Wolf extends Animals {
         }
 
         int killChance = Math.min(50 + allies * 5, 95);
-        return rn.nextInt(100) < killChance;
+        return rn.nextInt(101) < killChance;
     }
 
     private void seakAlpha(World world) {

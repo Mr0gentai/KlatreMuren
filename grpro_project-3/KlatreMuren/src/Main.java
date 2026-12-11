@@ -1,9 +1,8 @@
-import java.io.FileNotFoundException;
 import java.nio.file.Path;
 
 public class Main {
 
-    public static void main(String[] args) throws FileNotFoundException {
+    public static void main(String[] args) {
         String week = "week-3"; // Change this to the week you want to run.
         String fileToRead = "t3-1a.txt"; // Change this to the file you want to read.
 

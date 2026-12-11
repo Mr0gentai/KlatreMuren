@@ -257,6 +257,11 @@ public class Bear extends Animals {
         }
     }
 
+    @Override
+    protected boolean fight(World world, Object prey) {
+        return rn.nextInt(100) < 70; //chancen for at dræbe
+    }
+
     private boolean inTerritory(World world) {
         Set<Location> territory = world.getSurroundingTiles(territoryCenter, territoryRadius);
         for (Location tile : territory) {

@@ -9,7 +9,6 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 
 import java.awt.Color;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.Random;
 
@@ -34,25 +33,11 @@ public class Grass extends ObjectActor implements Actor, NonBlocking, DynamicDis
     public void spread(World world){
         //Græs spreder sig til nærliggende felter
         Set<Location> emptyTiles = world.getSurroundingTiles();
-        Location[] emptyTileArray = emptyTiles.toArray(new Location[0]);
-        Set<Location> occupiedLocations = new HashSet<>();
 
-        for(int i = emptyTileArray.length - 1; i >=0; i--){
-            Location l = emptyTileArray[new Random().nextInt(emptyTiles.size())];
-            if (!occupiedLocations.contains(l) && !world.containsNonBlocking(l)) {
+        for (Location l : emptyTiles) {
+            if (!world.containsNonBlocking(l)) {
                 place(world, l, new Grass(world, null,false));
                 break;
-            } else if (emptyTiles.size() == occupiedLocations.size()) {
-                break;
-                //Hvis alle nærliggende felter er optaget, så stopper spredningen
-
-                /* 
-                Kan overvejes at lave en boolean der hedder "isSpreadable",
-                som tjekker om der er plads til at sprede sig, og hvis ikke, så stopper spredningen
-                */
-            } else {
-                occupiedLocations.add(l);
-                i++;
             }
         }
     }   

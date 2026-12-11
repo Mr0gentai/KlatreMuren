@@ -21,10 +21,26 @@ class TestFungi {
 
         Location carcassLocation = new Location(0, 0);
 
-        Carcass carcass = new Carcass(world, carcassLocation, false, 0).setInfected(true);
+        Carcass carcass = new Carcass(world, carcassLocation, false, 0);
+        carcass.setInfected(true);
 
         carcass.act(world);
 
         assertTrue(world.getNonBlocking(carcassLocation) instanceof Fungi);
     }
+
+    @Test
+    void fungiSpreadsToCarcass() {
+
+        World world = new World(2);
+
+        Location fungiLocation = new Location(0, 0);
+        Location carcassLocation = new Location(1, 1);
+
+        Carcass carcass = new Carcass(world, carcassLocation, false, 0);
+        Fungi Fungi = new Fungi(world, fungiLocation, false, 100);
+        carcass.act(world);
+
+        assertTrue(world.getNonBlocking(carcassLocation) instanceof Fungi);
+}
 }

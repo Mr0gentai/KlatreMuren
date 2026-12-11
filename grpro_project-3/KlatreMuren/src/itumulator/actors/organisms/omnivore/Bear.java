@@ -185,8 +185,9 @@ public class Bear extends Animals {
             Object blocking = world.getTile(tile);
             if (blocking != null && blocking != this
                     && preyList.contains(blocking.getClass())) {
-                kill(world);
-                increaseEnergy(10);
+                if (kill(world)) {
+                    increaseEnergy(10);
+                }
                 return;
             }
         }

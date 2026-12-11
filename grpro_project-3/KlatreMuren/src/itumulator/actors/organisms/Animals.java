@@ -140,19 +140,27 @@ public abstract class Animals extends Organism {
     }
 
     // Animals will hunt to secure food
-    protected void kill(World world) {
+    protected boolean kill(World world) {
         Location location = world.getLocation(this);
 
         if(location == null) {
-            return;
+            return false;
         }
         for (Location tile : world.getSurroundingTiles(location)) {
             Object prey = world.getTile(tile);
             if (prey != null && prey != this && preyList.contains(prey.getClass())&& prey instanceof Animals) {
-                ((Animals) prey).die(world);
-                return; // return makes it so it only goes for 1 kill.
+                if (fight(world, prey)) {
+                    ((Animals) prey).die(world);
+                    return true;
+                }
+                return false;
             }
         }
+        return false;
+    }
+
+    protected boolean fight(World world, Object prey) {
+        return rn.nextInt(100) < 50; //chancen for at dræbe
     }
 
     protected void moveTowards(World world, Location location) {

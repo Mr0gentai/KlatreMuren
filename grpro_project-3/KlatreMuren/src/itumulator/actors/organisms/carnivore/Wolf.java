@@ -122,13 +122,39 @@ public class Wolf extends Animals {
                 continue;
             }
             if (prey != null && preyList.contains(prey.getClass())) {
-                kill(world);
-                increaseEnergy(20);
+                if (kill(world)) {
+                    increaseEnergy(20);
+                }
                 return;
             }
         }
     }
     
+    @Override
+    protected boolean fight(World world, Object prey){
+        int allies = 0;
+        Location preyLocation = world.getLocation(prey);
+        if (preyLocation == null) {
+            return false;
+        }
+
+        for (Location tile : world.getSurroundingTiles(preyLocation)) {
+            Object occupant = world.getTile(tile);
+            if (occupant instanceof Wolf) {
+                Wolf wolf = (Wolf) occupant;
+                if (wolf != this && isPackMember(wolf)) {
+                    allies++;
+                }
+            }
+        }
+        if (isOnMap(world) && world.getSurroundingTiles(world.getLocation(this)).contains(preyLocation)) {
+            allies++;
+        }
+
+        int killChance = Math.min(50 + allies * 5, 95);
+        return rn.nextInt(100) < killChance;
+    }
+
     private void seakAlpha(World world){
         if (hasPack() && !isAlpha && isOnMap(world)) {
             Wolf alpha = pack.getAlpha();

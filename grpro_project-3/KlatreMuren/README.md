@@ -3,15 +3,16 @@ Dette er her hvor KlatreTøserne kaltre over alle de mure den står dem i vejen.
 
 ## Kravliste
 
-> **Status:** `Virker` | `Mangler`
+> **Status:** `Virker` | `Delvist` | `Mangler`
 
 | Status | Antal | Andel |
 |:---:|---:|---:|
-| **Virker** | **30** | **70 %** |
-| **Mangler** | **13** | **30 %** |
+| **Virker** | **30** | **69.8 %** |
+| **Delvist** | **1** | **2.3 %** |
+| **Mangler** | **12** | **27.9 %** |
 
 ```text
-Progress: [####################--------------------] 70 %
+Progress: [####################--------------------] 70 % virker, 2 % delvist
 ```
 
 ### Tema 1
@@ -34,24 +35,24 @@ Progress: [####################--------------------] 70 %
 
 | Krav | Status | Beskrivelse |
 |---|:---:|---|
-| **K2-1a** | **Virker** | Ulve placeres fra input. |
-| **K2-1b** | **Virker** | Ulve kan jage og fange byttedyr. |
-| **K2-1c** | **Virker** | Ulve har energi, vægt og alder, og får mindre energi over tid. |
-| **K2-2a** | **Virker** | Ulve kan tilføjes og organiseres i en ulveflok. |
-| **K2-2b** | **Virker** | Ulve kan følge alfa-ulven i en flok. |
-| **K2-2c** | **Virker** | Ulveflokken kan oprette og bruge en fælles hule. |
-| **K2-2d** | **Virker** | Alfa-ulven kan få unger, når hulen er i brug. |
-| **K2-2e** | **Mangler** | Flokkens ulve har ikke et samlet jagt- eller bevægelsesmønster i dagadfærden. |
-| **K2-2f** | **Virker** | Ulve i samme flok jages ikke af hinanden. |
-| **K2-3a** | **Virker** | Bjørne placeres fra input og har territorium. |
-| **K2-3b** | **Virker** | Bjørne kan spise modne bær og angribe byttedyr. |
-| **K2-3c** | **Virker** | Bjørne kan reproducere på ledige nærliggende felter. |
-| **K2-4a** | **Virker** | Døde dyr efterlades som kadaver med dyrets vægt. |
-| **K2-4b** | **Virker** | Kadavere taber bid og forsvinder, når de er for nedbrudte. |
+| **K2-1a** | **Virker**  | Ulve placeres fra input. |
+| **K2-1b** | **Virker**  | Ulve kan jage og fange byttedyr. |
+| **K2-1c** | **Virker**  | Ulve har energi, vægt og alder, og får mindre energi over tid. |
+| **K2-2a** | **Virker**  | Ulve kan tilføjes og organiseres i en ulveflok. |
+| **K2-2b** | **Virker**  | Ulve kan følge alfa-ulven i en flok. |
+| **K2-2c** | **Virker**  | Ulveflokken kan oprette og bruge en fælles hule. |
+| **K2-2d** | **Virker**  | Alfa-ulven kan få unger, når hulen er i brug. |
+| **K2-2e** | **Delvist** | Ulvene følger alfaen, men har ikke et samlet jagt- eller bevægelsesmønster for hele flokken i dagadfærden. |
+| **K2-2f** | **Virker**  | Ulve i samme flok jages ikke af hinanden. |
+| **K2-3a** | **Virker**  | Bjørne placeres fra input og har territorium. |
+| **K2-3b** | **Virker**  | Bjørne kan spise modne bær og angribe byttedyr. |
+| **K2-3c** | **Virker**  | Bjørne kan reproducere på ledige nærliggende felter. |
+| **K2-4a** | **Virker**  | Døde dyr efterlades som kadaver med dyrets vægt. |
+| **K2-4b** | **Virker**  | Kadavere taber bid og forsvinder, når de er for nedbrudte. |
 | **K2-4c** | **Mangler** | Rovdyr har ikke en færdig logik til at spise kadaver som føde. |
-| **K2-5a** | **Virker** | Kadavere kan blive infekterede og nedbrydes hurtigere. |
-| **K2-5b** | **Virker** | En infekteret kadaver kan danne svampe, når den forsvinder. |
-| **K2-6a** | **Virker** | Svampe kan sprede infektion til nærliggende kadavere. |
+| **K2-5a** | **Virker**  | Kadavere kan blive infekterede og nedbrydes hurtigere. |
+| **K2-5b** | **Virker**  | En infekteret kadaver kan danne svampe, når den forsvinder. |
+| **K2-6a** | **Virker**  | Svampe kan sprede infektion til nærliggende kadavere. |
 | **K2-6b** | **Mangler** | Svampe kan ikke danne nye svampe eller sprede sig som organismer. |
 | **K2-6c** | **Mangler** | Svampe smitter ikke dyr gennem aktive sporer. |
 
